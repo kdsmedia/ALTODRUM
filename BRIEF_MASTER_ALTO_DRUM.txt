@@ -1,0 +1,1237 @@
+BRIEF MASTER PENGEMBANGAN ALTO DRUM
+Versi dokumen: 1.0
+Tanggal: 27 Desember 2026
+Nama aplikasi: ALTO DRUM
+Package name: com.altomedia.altodrum
+Developer: ALTOMEDIA INDONESIA
+Platform: Android
+Minimum Android: Android 8.0 Oreo (API 26)
+Orientasi: Landscape
+Status: Dokumen spesifikasi kebutuhan dan acuan implementasi
+
+======================================================================
+1. VISI DAN TUJUAN PROYEK
+======================================================================
+
+ALTO DRUM adalah aplikasi electronic drum sound module, drum sampler,
+dan MIDI controller untuk perangkat Android. Aplikasi dipasangkan
+dengan perangkat drum elektronik rakitan sendiri yang menggunakan
+piezoelectric sensor sebagai pemicu pukulan dan ESP32 sebagai
+pengendali pembacaan sensor.
+
+Tujuan utama:
+1. Mengubah pukulan pada pad drum fisik menjadi suara drum berkualitas.
+2. Menghasilkan respons pukulan yang cepat dan konsisten.
+3. Membaca kekuatan pukulan (velocity), bukan hanya mendeteksi ada/tidaknya
+   pukulan.
+4. Menyediakan sembilan pilihan drum kit dengan karakter sampel berbeda.
+5. Menyediakan mixer, efek audio, trigger calibration, metronome,
+   song player, recording, preset, dan MIDI.
+6. Menjadikan Android sebagai sound module utama.
+7. Mengirim data trigger dari ESP32 ke Android melalui USB OTG.
+8. Mengeluarkan audio melalui jack headset 3,5 mm HP menuju amplifier.
+9. Menjaga suara tetap bersih, stabil, dan bebas gangguan sejauh dapat
+   dicapai melalui rancangan hardware dan software yang benar.
+
+ALTO DRUM bukan sekadar aplikasi pemutar suara. Aplikasi harus dirancang
+sebagai instrumen musik real-time. Prioritas tertinggi adalah kualitas
+suara, respons pukulan, akurasi velocity, kestabilan, dan kemudahan
+dimainkan. Animasi dan tampilan tidak boleh mengganggu audio engine.
+
+Pernyataan kualitas:
+Target proyek adalah menghasilkan sistem yang profesional dan stabil.
+Tidak boleh menjanjikan bebas noise, bug, atau latensi 100% pada semua
+kombinasi HP, kabel, amplifier, dan rangkaian. Semua risiko harus
+dikurangi melalui desain, proteksi, pengukuran, dan pengujian nyata.
+
+======================================================================
+2. SPESIFIKASI PERANGKAT DAN KOMPATIBILITAS
+======================================================================
+
+- Sistem operasi minimum: Android 8.0 Oreo.
+- Minimum API level: 26.
+- Target SDK: versi Android terbaru yang diwajibkan dan stabil pada saat
+  rilis.
+- Orientasi aplikasi: landscape.
+- Package: com.altomedia.altodrum.
+- Nama pengembang: ALTOMEDIA INDONESIA.
+- Koneksi trigger: USB OTG.
+- Pengendali trigger: ESP32.
+- Output suara: jack headset 3,5 mm HP menuju amplifier aktif.
+- Tidak membutuhkan sound module drum eksternal.
+- Android menjalankan sound engine dan memutar sampel drum.
+- Aplikasi harus memeriksa kemampuan perangkat, izin USB, dan dukungan
+  audio sebelum memulai sesi.
+
+Kompatibilitas Android 8+ harus diuji pada perangkat nyata. Jangan
+mengasumsikan semua HP memiliki USB host, jack 3,5 mm, performa audio,
+atau implementasi driver yang sama.
+
+Arsitektur harus memisahkan:
+A. Protokol data ESP32.
+B. Trigger processing.
+C. Audio engine.
+D. MIDI.
+E. Antarmuka pengguna.
+F. Penyimpanan dan pengaturan.
+G. Update aplikasi.
+
+======================================================================
+3. KONFIGURASI PAD DAN SENSOR PIEZO
+======================================================================
+
+Konfigurasi fisik yang telah disepakati berjumlah 10 sensor piezo:
+
+1. Kick       : 1 piezo
+2. Snare      : 1 piezo
+3. Tom 1      : 1 piezo
+4. Tom 2      : 1 piezo
+5. Tom 3      : 1 piezo
+6. Floor Tom  : 1 piezo
+7. Hi-Hat     : 2 piezo
+8. Crash      : 1 piezo
+9. Ride       : 1 piezo
+
+Total: 10 sensor piezo pada 9 instrumen fisik.
+Pengguna memiliki 15 piezo; 5 sisanya merupakan cadangan.
+
+Dua piezo Hi-Hat dibaca sebagai dua input yang berbeda. Fungsi final
+masing-masing input harus ditentukan dalam konfigurasi, misalnya
+perbedaan zona/posisi pukulan atau kombinasi pad dan kontrol tambahan.
+Jangan mengasumsikan adanya pedal Hi-Hat atau sensor posisi pedal jika
+hardware tersebut belum tersedia.
+
+Jangan menambahkan rim zone, edge zone, bell zone, choke, atau pedal
+sebagai fitur hardware yang dianggap sudah ada. Fitur tersebut hanya
+boleh diaktifkan jika sensor dan rangkaian pendukungnya benar-benar
+dipasang.
+
+Setiap input harus dapat diberi nama, dikalibrasi, diuji, dan dipetakan
+ke suara yang sesuai. Penggantian Drum Kit tidak boleh mengharuskan
+pengguna mengubah kabel sensor.
+
+======================================================================
+4. ARSITEKTUR SISTEM: ESP32 DAN ANDROID
+======================================================================
+
+Alur kerja utama:
+
+PAD DRUM
+  |
+  v
+PIEZO SENSOR
+  |
+  v
+RANGKAIAN INPUT / PROTEKSI
+  |
+  v
+ESP32: ADC / PEMBACAAN INPUT
+  |
+  v
+PENGOLAHAN TRIGGER DAN VELOCITY AWAL
+  |
+  v
+USB OTG
+  |
+  v
+ANDROID: USB COMMUNICATION
+  |
+  v
+TRIGGER PROCESSOR DAN VELOCITY MAPPING
+  |
+  v
+AUDIO ENGINE / SAMPLE PLAYER
+  |
+  v
+AUDIO OUTPUT HP 3,5 mm
+  |
+  v
+AMPLIFIER
+  |
+  v
+SPEAKER
+
+Android menjadi sound module utama. ESP32 bertugas membaca sensor dan
+mengirim data trigger. ESP32 tidak perlu menghasilkan suara drum.
+
+4.1 Tugas ESP32
+- Membaca 10 input piezo.
+- Mengambil data puncak sinyal setiap pukulan.
+- Mengidentifikasi input yang terkena pukulan.
+- Menghitung peak atau nilai kekuatan pukulan.
+- Menggunakan threshold dan waktu pemulihan awal untuk mengurangi
+  trigger berulang.
+- Mengirim nomor input, nilai peak/velocity, dan informasi waktu bila
+  tersedia.
+- Mengirim status perangkat dan versi firmware.
+- Menangani koneksi USB serta kondisi koneksi ulang.
+- Tidak mengirim data debug terus-menerus pada jalur komunikasi real-time.
+- Tidak melakukan pekerjaan berat yang menyebabkan trigger terlambat.
+
+4.2 Tugas aplikasi Android
+- Meminta izin USB secara benar.
+- Mendeteksi ESP32 saat tersambung melalui USB OTG.
+- Membaca paket data dengan stabil.
+- Memvalidasi paket dan memeriksa checksum atau mekanisme validasi.
+- Mengubah data sensor menjadi event pukulan.
+- Melakukan velocity mapping dan trigger processing lanjutan.
+- Memilih sampel sesuai instrumen, kit, dan velocity.
+- Memutar suara dengan latensi serendah mungkin.
+- Menampilkan indikator input dan velocity.
+- Menyediakan kalibrasi, mixer, efek, MIDI, dan recording.
+- Menangani USB terputus tanpa membuat aplikasi crash.
+- Menyimpan konfigurasi pengguna secara lokal.
+
+4.3 USB MIDI atau USB Serial
+Pilihan komunikasi harus ditentukan berdasarkan jenis board ESP32
+yang benar-benar digunakan.
+
+Pilihan A: USB MIDI
+Gunakan hanya jika board ESP32 memiliki dukungan USB device/MIDI yang
+sesuai dan implementasinya telah diuji pada Android. Keuntungannya
+adalah kompatibilitas dengan alur MIDI standar. Perlu ditentukan
+bagaimana data velocity dan identitas input dipetakan ke MIDI Note.
+
+Pilihan B: USB Serial dengan protokol khusus
+Pilihan ini dapat digunakan pada board ESP32 yang tidak menyediakan
+USB MIDI native. ESP32 mengirim paket data trigger melalui USB serial.
+Aplikasi Android menggunakan USB Host API dan driver/protokol yang
+sesuai. Aplikasi menerjemahkan paket tersebut menjadi event drum.
+
+Jangan menyebut USB Serial sebagai USB MIDI. Keduanya berbeda.
+Jangan menganggap semua board ESP32 memiliki USB native. Board,
+chip, port USB, library, dan firmware harus diperiksa sebelum memilih
+jalur komunikasi.
+
+4.4 Format paket komunikasi yang disarankan
+Rancang protokol biner ringkas dengan sekurang-kurangnya:
+- Byte sinkronisasi/header.
+- Versi protokol.
+- Jenis pesan.
+- Nomor input sensor (0 sampai 9).
+- Nilai peak mentah atau velocity terukur.
+- Timestamp atau delta-time bila diperlukan.
+- Sequence number.
+- Checksum/CRC.
+
+Contoh struktur konseptual:
+[SYNC][VERSION][TYPE][SENSOR_ID][PEAK_H][PEAK_L]
+[TIMESTAMP...][SEQUENCE][CRC]
+
+Ini contoh struktur, bukan format final yang harus dipaksakan.
+Tetapkan ukuran paket, endianness, batas nilai, timeout, dan aturan
+pemulihan secara konsisten di firmware dan aplikasi.
+
+Komunikasi harus:
+- Memiliki framing yang jelas.
+- Dapat pulih ketika byte hilang atau paket tidak lengkap.
+- Menolak paket rusak.
+- Tidak mengirim teks debug pada stream data yang sama.
+- Memiliki nomor versi protokol.
+- Mendukung status koneksi dan firmware.
+- Tidak menyebabkan event pukulan tertahan saat USB terputus.
+
+======================================================================
+5. RANGKAIAN PIEZO DAN PROTEKSI HARDWARE
+======================================================================
+
+PERINGATAN TEKNIS PENTING:
+Piezo dapat menghasilkan tegangan transien yang tinggi ketika dipukul.
+Piezo tidak boleh langsung dihubungkan ke GPIO/ADC ESP32 tanpa
+rangkaian input dan proteksi yang sesuai. Input ESP32 memiliki batas
+tegangan. Sambungan langsung berisiko merusak board atau menghasilkan
+pembacaan yang tidak stabil.
+
+Rancangan input harus ditinjau sesuai tipe board dan karakter piezo.
+Pertimbangkan:
+- Resistor pembatas arus/seri.
+- Resistor bleeder/pull-down sesuai rancangan.
+- Proteksi clamp/diode atau TVS yang sesuai.
+- Pembagi tegangan atau rangkaian conditioning bila diperlukan.
+- Filter input yang tidak menghilangkan karakter transien pukulan.
+- Ground reference yang benar.
+- Kabel sensor yang tertata dan tidak terlalu panjang.
+- Konektor yang kuat dan tidak mudah longgar.
+
+Nilai komponen tidak boleh ditebak sebelum mengetahui board ESP32,
+rentang ADC, karakter sensor, dan hasil pengukuran osiloskop/multimeter
+yang sesuai. Rangkaian harus diuji pada pukulan paling keras sebelum
+dipakai terus-menerus.
+
+10 input analog:
+Pastikan board ESP32 yang dipilih menyediakan jumlah input ADC yang
+memadai dan pin ADC yang dapat digunakan saat USB aktif. Jika tidak,
+rancang penggunaan multiplexer atau ADC eksternal yang sesuai.
+Perhatikan bahwa multiplexer dapat menambah waktu pembacaan dan harus
+diuji untuk permainan cepat. Jangan memilih pin yang mengganggu boot,
+USB, atau fungsi board.
+
+======================================================================
+6. FIRMWARE ESP32
+======================================================================
+
+Firmware harus dibuat khusus untuk ALTO DRUM dan disertai source code
+lengkap serta dokumentasi.
+
+Modul firmware:
+1. Inisialisasi board dan pin.
+2. Inisialisasi 10 kanal sensor.
+3. Sampling sensor secara konsisten.
+4. Peak detection.
+5. Trigger threshold dasar.
+6. Pengukuran peak.
+7. Pengelompokan event pukulan.
+8. Debounce/retrigger guard awal.
+9. Crosstalk handling awal bila dapat dilakukan secara aman.
+10. Pengiriman paket USB.
+11. Status koneksi.
+12. Firmware version dan protocol version.
+13. Error handling.
+14. Debug mode terpisah dari mode performa.
+
+Sampling harus cukup cepat untuk menangkap puncak sinyal piezo.
+Implementasikan peak-hold window yang terukur: setelah trigger terdeteksi,
+firmware mengamati sinyal dalam jangka waktu singkat untuk menemukan
+peak yang mewakili kekuatan pukulan, lalu mengirim satu event yang valid.
+Durasi window dan waktu retrigger harus dapat disetel berdasarkan hasil
+pengujian, bukan angka sembarang.
+
+Firmware tidak boleh menahan event terlalu lama demi menunggu peak.
+Cari keseimbangan antara akurasi velocity dan latensi.
+
+Firmware perlu menyediakan konfigurasi awal seperti:
+- Sensor ID.
+- Threshold dasar.
+- Peak window.
+- Retrigger interval.
+- ADC scaling.
+- Protokol komunikasi.
+
+Pengaturan lanjutan sebaiknya disimpan dan dikelola dari aplikasi,
+kemudian dikirim ke ESP32 jika protokol mendukung. Aplikasi harus tetap
+memiliki konfigurasi lokal sehingga pengguna tidak kehilangan setelan
+ketika koneksi terputus.
+
+Firmware OTA tidak boleh disamakan dengan update aplikasi Android.
+Jika firmware update kelak ditambahkan, harus menjadi fitur terpisah,
+dengan konfirmasi pengguna, pemeriksaan kompatibilitas board, validasi
+file, dan prosedur pemulihan. Update aplikasi tidak boleh diam-diam
+mengubah firmware ESP32.
+
+======================================================================
+7. AUDIO ENGINE ANDROID
+======================================================================
+
+Audio engine merupakan bagian terpenting ALTO DRUM.
+
+Persyaratan:
+- Playback sample real-time.
+- Latensi rendah.
+- Polyphony yang cukup untuk permainan drum cepat.
+- Multi-voice untuk pukulan berulang pada instrumen yang sama.
+- Tidak memotong suara sebelumnya ketika pukulan baru datang.
+- Pengelolaan sample preload/cache.
+- Tidak membaca file besar dari storage pada saat trigger dimainkan.
+- Tidak menjalankan pekerjaan berat pada audio callback.
+- Tidak melakukan alokasi memori berulang pada jalur audio real-time.
+- Menghindari lock, operasi jaringan, database, dan operasi UI di audio
+  callback.
+- Pengelolaan buffer dan sample rate yang sesuai perangkat.
+- Pengelolaan volume dan headroom.
+- Penanganan lifecycle Android dan audio focus.
+- Pemulihan setelah audio route berubah atau aplikasi kembali aktif.
+
+Gunakan jalur audio Android yang sesuai untuk low-latency. Evaluasi
+AAudio/Oboe atau teknologi audio native yang kompatibel dengan target
+Android. Untuk Android 8, pastikan fallback dan kompatibilitas runtime
+benar. Jangan mengasumsikan semua HP mendukung jalur low-latency dengan
+performa yang sama.
+
+Target pengembangan:
+- Respons pukulan terasa langsung.
+- Tidak ada crackle, pop, drop-out, atau suara patah.
+- Tidak ada clipping digital.
+- Tidak ada stuck note atau suara yang terus berbunyi.
+- Pergantian kit tidak menyebabkan jeda panjang.
+- Visualizer tidak memengaruhi thread audio.
+- Performa diuji pada HP dengan spesifikasi rendah dan menengah.
+
+Angka target latensi harus diukur dari pukulan fisik sampai suara keluar,
+bukan hanya angka buffer di kode. Catat perangkat, sample rate, buffer,
+jalur USB, dan jalur output yang digunakan.
+
+======================================================================
+8. SAMPLE DAN SOUND LIBRARY
+======================================================================
+
+Semua suara drum harus menggunakan sampel yang berkualitas dan
+memiliki hak penggunaan yang jelas.
+
+Persyaratan sample:
+- WAV atau format lossless yang sesuai.
+- Sample rate dan bit depth ditetapkan secara konsisten.
+- Rekaman bersih tanpa clipping.
+- Tidak ada noise latar yang mengganggu.
+- Tidak ada potongan awal yang terlambat.
+- Tail suara tidak terpotong secara tidak wajar.
+- Level antar-sampel seimbang.
+- Setiap kit memiliki karakter suara berbeda.
+- Sampel harus memiliki lisensi yang sah atau dibuat sendiri.
+- Sertakan metadata nama, instrumen, velocity layer, sample rate,
+  durasi, dan lisensi.
+
+Jangan menggunakan satu sample yang sama untuk semua kit lalu hanya
+mengganti EQ. Setiap kit harus memiliki set sampel yang benar-benar
+berbeda.
+
+Instrumen yang wajib tersedia:
+- Kick.
+- Snare.
+- Tom 1.
+- Tom 2.
+- Tom 3.
+- Floor Tom.
+- Hi-Hat input 1.
+- Hi-Hat input 2.
+- Crash.
+- Ride.
+
+Sediakan variasi velocity untuk membedakan pukulan pelan dan keras.
+Jika tersedia, gunakan beberapa round-robin sample pada velocity yang
+sama untuk mengurangi kesan suara berulang yang identik. Round-robin
+harus tetap menjaga konsistensi level dan tidak mengacak karakter
+pukulan secara berlebihan.
+
+======================================================================
+9. SEMBILAN DRUM KIT
+======================================================================
+
+Menu Drum Kit harus menyediakan sembilan kit:
+
+1. Acoustic Rock
+2. Hard Rock
+3. Heavy Metal
+4. Jazz
+5. Pop
+6. Funk
+7. Electronic
+8. Latin
+9. Dangdut
+
+Setiap kit wajib memiliki:
+- Sampel Kick tersendiri.
+- Sampel Snare tersendiri.
+- Sampel Tom 1, Tom 2, Tom 3, dan Floor Tom.
+- Sampel Hi-Hat sesuai konfigurasi dua input.
+- Sampel Crash dan Ride.
+- Velocity layer yang sesuai.
+- Level dan karakter suara yang telah diseimbangkan.
+- Preview atau demo kit bila memungkinkan.
+
+Pergantian kit harus cepat dan tidak mengganggu audio yang sedang
+berbunyi. Gunakan preload/cache atau teknik pergantian bank yang aman.
+Sediakan indikator kit aktif dan nama kit yang jelas.
+
+======================================================================
+10. VELOCITY DAN TRIGGER PROCESSING
+======================================================================
+
+Velocity wajib menjadi fitur inti, bukan fitur tambahan.
+
+Alur:
+Piezo membaca pukulan -> peak detection -> nilai peak -> kalibrasi
+sensor -> threshold -> velocity curve -> MIDI velocity 1-127 ->
+pemilihan velocity layer/sample -> playback.
+
+Rentang MIDI velocity:
+1-127.
+
+Contoh pembagian tampilan:
+1-30   : sangat pelan
+31-60  : pelan
+61-90  : sedang
+91-110 : keras
+111-127: sangat keras
+
+Pembagian tersebut hanya panduan tampilan. Kurva sebenarnya harus
+dapat disesuaikan pengguna.
+
+Pengaturan trigger:
+- Sensitivity.
+- Threshold.
+- Minimum velocity.
+- Maximum velocity.
+- Velocity curve.
+- Linear curve.
+- Soft curve.
+- Hard curve.
+- Custom curve bila memungkinkan.
+- Peak detection.
+- Peak window.
+- Retrigger cancellation.
+- Mask time.
+- Crosstalk suppression.
+- Calibration per input.
+- Input test meter.
+- Reset to default.
+
+Velocity harus konsisten:
+- Pukulan dengan kekuatan serupa menghasilkan velocity yang relatif
+  serupa.
+- Pukulan lebih keras menghasilkan velocity lebih tinggi.
+- Pukulan pelan tetap dapat terbaca.
+- Tidak mudah melonjak ke 127 akibat noise.
+- Tidak terkunci pada satu nilai.
+- Tidak berubah drastis tanpa alasan saat kit diganti.
+
+Crosstalk suppression harus dapat diatur per kombinasi pad. Jangan
+menghilangkan pukulan sah hanya karena dua pad dipukul hampir bersamaan.
+
+Hi-Hat:
+Dua input piezo Hi-Hat harus dapat dipetakan terpisah. Jangan membuat
+open/closed hi-hat otomatis jika belum ada sensor pedal atau mekanisme
+yang benar-benar mengukur posisi pedal. Jika kemudian ditambahkan
+pedal controller, integrasikan sebagai fitur hardware terpisah.
+
+======================================================================
+11. MIXER DAN KONTROL VOLUME
+======================================================================
+
+Sediakan mixer terpisah untuk:
+- Kick.
+- Snare.
+- Tom 1.
+- Tom 2.
+- Tom 3.
+- Floor Tom.
+- Hi-Hat.
+- Crash.
+- Ride.
+- Master.
+
+Kontrol utama:
+- Master Volume.
+- Drum Volume.
+- Output Level.
+- Effect Level.
+
+Kontrol dapat ditampilkan sebagai knob 3D dengan cincin LED dan angka
+persentase. Kontrol harus responsif, halus, dan dapat digunakan dengan
+sentuhan jari.
+
+Catatan: kontrol digital aplikasi mengatur level audio software.
+Kontrol tersebut tidak dapat menjamin penguatan analog jack 3,5 mm
+melebihi kemampuan hardware HP.
+
+Sediakan meter level dan indikator clipping. Master output harus
+memiliki headroom yang cukup.
+
+======================================================================
+12. EFEK AUDIO DAN PLUGIN
+======================================================================
+
+Efek internal yang direncanakan:
+- Reverb.
+- Equalizer.
+- Compressor.
+- Limiter.
+- Delay.
+- Noise Gate.
+- Transient Shaper.
+- Pitch Control.
+- Stereo Enhancer.
+
+Semua efek harus:
+- Memiliki tombol ON/OFF.
+- Memiliki parameter yang relevan.
+- Memiliki level/mix bila sesuai.
+- Memiliki preset dasar.
+- Dapat diatur tanpa menyebabkan audio terputus.
+- Dapat disimpan dalam preset.
+- Tidak menimbulkan clipping.
+- Tidak menambah latensi berlebihan.
+- Memiliki pengaturan aman/default.
+
+Noise Gate bukan solusi untuk semua noise. Pengurangan noise harus
+dimulai dari sumber gangguan, kabel, grounding, gain staging, dan
+rangkaian input. Gate yang terlalu agresif dapat memotong pukulan pelan.
+
+Plugin eksternal:
+Jangan mengklaim kompatibilitas VST desktop secara otomatis. Jika
+dukungan plugin pihak ketiga akan dibuat, tentukan format plugin Android
+yang benar-benar didukung, arsitektur sandbox, lisensi, kompatibilitas,
+dan dampak performanya. Untuk rilis awal, utamakan efek internal yang
+stabil dan berkualitas. Struktur software boleh disiapkan agar modul
+efek dapat dikembangkan kemudian.
+
+======================================================================
+13. ANTI-GROUND NOISE DAN KEBERSIHAN SINYAL
+======================================================================
+
+Target: tidak ada dengung, desis, klik, pop, atau gangguan yang
+mengganggu permainan.
+
+Periksa sumber noise:
+- Ground loop antara HP, ESP32, amplifier, dan sumber daya.
+- Catu daya switching yang bising.
+- Kabel audio yang buruk atau terlalu panjang.
+- Kabel piezo yang menangkap interferensi.
+- Jalur USB dan audio yang berdekatan.
+- Ground yang tidak tepat.
+- Gain terlalu tinggi.
+- Input piezo yang tidak terlindungi.
+- Konektor longgar.
+- Noise dari amplifier atau speaker.
+
+Prinsip desain:
+- Grounding dirancang dengan benar.
+- Hindari membuat jalur ground berputar.
+- Pisahkan jalur sinyal sensor dan jalur daya berisik.
+- Gunakan kabel dan konektor yang sesuai.
+- Terapkan proteksi input piezo.
+- Atur gain staging dari sensor hingga output.
+- Jangan mengandalkan software untuk memperbaiki kesalahan hardware.
+- Uji dengan HP menggunakan baterai dan saat sedang diisi daya.
+- Uji dengan amplifier dan speaker yang benar-benar akan digunakan.
+
+Jika diperlukan isolasi USB/audio, tentukan berdasarkan hasil pengukuran
+dan rancangan kelistrikan. Jangan menambahkan komponen secara acak.
+Jangan menghubungkan ground atau tegangan dengan cara yang berisiko
+merusak HP, ESP32, atau amplifier.
+
+======================================================================
+14. DESAIN ANTARMUKA DAN PENGALAMAN PENGGUNA
+======================================================================
+
+Gaya:
+- Dark futuristic.
+- Metallic hardware.
+- 3D tactile buttons.
+- Knob dengan kedalaman dan bayangan realistis.
+- Aksen LED RGB/neon.
+- LCD-style full color display.
+- Tampilan profesional seperti perangkat drum elektronik.
+- Tidak terlalu padat.
+- Landscape dan responsif terhadap ukuran layar.
+
+LED:
+- Warna unik untuk setiap instrumen.
+- LED menyala atau berkedip saat pad dipukul.
+- Intensitas atau animasi dapat mengikuti velocity.
+- Status koneksi ESP32 ditampilkan dengan jelas.
+
+Display utama dapat menampilkan:
+- Nama Drum Kit aktif.
+- Tempo/BPM.
+- Status USB/ESP32.
+- Meter audio output.
+- Velocity terakhir.
+- Indikator 10 input.
+- Spectrum analyzer.
+- Waveform/visualizer.
+- Status record/play/stop.
+- Master volume.
+
+Spectrum analyzer dan waveform harus mengambil data secara aman dari
+audio engine dan berjalan pada jalur UI terpisah. Visualizer tidak boleh
+menghentikan atau memperlambat audio callback.
+
+Tombol ON/OFF:
+Ini adalah kontrol ON/OFF sesi/aplikasi sound engine, bukan sakelar
+daya fisik HP. Tampilkan animasi startup dan shutdown yang singkat.
+Pastikan audio engine benar-benar dimulai/dihentikan sesuai status.
+
+Navigasi/menu:
+1. Drum Play.
+2. Drum Kit.
+3. Sound Library.
+4. Mixer.
+5. Effects.
+6. Trigger Setup.
+7. MIDI Studio.
+8. Recording.
+9. Metronome.
+10. Song Player.
+11. Preset.
+12. Settings.
+
+Halaman utama harus mengutamakan permainan drum. Halaman pengaturan
+lanjutan dipisahkan agar layar performa tidak penuh.
+
+======================================================================
+15. FITUR APLIKASI
+======================================================================
+
+15.1 DRUM PLAY
+- Layar performa utama.
+- Menampilkan 10 input.
+- LED per instrumen.
+- Velocity real-time.
+- Drum Kit aktif.
+- BPM.
+- Status ESP32.
+- Spectrum dan waveform.
+- Play, Stop, Record.
+- Master Volume.
+- Indikator clipping dan output meter.
+
+15.2 DRUM KIT
+- Sembilan kit.
+- Pilih kit.
+- Preview/demo.
+- Nama dan deskripsi kit.
+- Pergantian cepat.
+
+15.3 SOUND LIBRARY
+- Daftar sample.
+- Kategori instrumen.
+- Preview sample.
+- Metadata.
+- Pemeriksaan file rusak.
+- Manajemen penyimpanan.
+- Lisensi dan sumber sample.
+
+15.4 MIXER
+- Volume setiap instrumen.
+- Pan bila didukung.
+- Master level.
+- Meter level.
+- Indikator clipping.
+
+15.5 EFFECTS
+- Efek internal.
+- Parameter.
+- Preset.
+- ON/OFF.
+- Effect Level.
+
+15.6 TRIGGER SETUP
+- Konfigurasi 10 input.
+- Sensitivity.
+- Threshold.
+- Velocity Curve.
+- Retrigger.
+- Crosstalk.
+- Calibration.
+- Input test.
+
+15.7 MIDI STUDIO
+- USB MIDI jika hardware/protokol mendukung.
+- MIDI Note Mapping.
+- MIDI Channel.
+- MIDI Velocity.
+- MIDI Clock bila didukung.
+- MIDI Learn bila didukung.
+- Status input/output.
+- Jangan mengklaim fitur MIDI yang tidak diuji.
+
+15.8 RECORDING
+- Rekam permainan.
+- Playback.
+- Simpan take.
+- Export WAV.
+- Export MIDI bila event MIDI tersedia.
+- Penamaan file.
+- Informasi durasi dan ukuran file.
+- Jangan melakukan operasi file berat di jalur audio real-time.
+
+15.9 METRONOME
+- BPM.
+- Time signature.
+- Beat sound.
+- Volume metronome.
+- Tap tempo bila memungkinkan.
+
+15.10 SONG PLAYER
+- Memutar backing track lokal.
+- Kontrol Play/Pause/Stop.
+- Volume terpisah.
+- Format file yang didukung dijelaskan.
+- Sinkronisasi tempo hanya jika benar-benar tersedia.
+
+15.11 PRESET
+- Simpan konfigurasi kit, mixer, efek, dan trigger.
+- Muat preset.
+- Ubah nama.
+- Hapus dengan konfirmasi.
+- Reset default.
+
+======================================================================
+16. SETTINGS DAN INFORMASI APLIKASI
+======================================================================
+
+Settings dibuka melalui ikon gear.
+
+Isi Settings:
+- Audio Settings.
+- Trigger Settings.
+- Display & LED.
+- MIDI Settings.
+- Notifications.
+- About.
+- Privacy Policy.
+- Disclaimer.
+- Contact Admin.
+- Application Updates.
+
+About:
+- Nama ALTO DRUM.
+- Developer ALTOMEDIA INDONESIA.
+- Nomor versi aplikasi.
+- Informasi singkat aplikasi.
+
+Contact Admin:
+- Tombol membuka aplikasi email/composer dengan alamat penerima
+  altomediaindonesia@gmail.com yang sudah diisi.
+- Alamat email tidak ditampilkan sebagai teks di antarmuka aplikasi.
+- Jika tidak ada aplikasi email, tampilkan alternatif penanganan yang
+  aman tanpa membeberkan alamat pada layar utama.
+
+Privacy Policy dan Disclaimer:
+- Halaman dapat dibuka dari Settings.
+- Isi harus sesuai perilaku aplikasi sebenarnya.
+- Jangan menyatakan data tidak dikumpulkan jika implementasi atau SDK
+  pihak ketiga ternyata mengumpulkan data.
+- Jelaskan penggunaan USB, file audio, penyimpanan, dan izin yang
+  diperlukan.
+
+Application Updates:
+- Memeriksa versi terbaru melalui mekanisme distribusi resmi.
+- Menampilkan popup ketika versi baru tersedia.
+- Popup memuat nomor versi, tanggal/ringkasan rilis, dan changelog.
+- Tombol Update Now dan Later.
+- Verifikasi sumber dan tanda tangan paket.
+- Tidak memasang APK sembarangan secara diam-diam.
+- Jika diterbitkan melalui Google Play, gunakan mekanisme Play In-App
+  Updates yang sesuai.
+- Jika didistribusikan di luar Play, gunakan mekanisme update resmi
+  yang aman dan memerlukan persetujuan serta izin Android yang sesuai.
+
+Update aplikasi Android dan update firmware ESP32 harus terpisah.
+Update aplikasi tidak boleh mengubah firmware ESP32 secara otomatis.
+
+======================================================================
+17. PENYIMPANAN, DATA, DAN KEANDALAN
+======================================================================
+
+- Pengaturan disimpan secara lokal.
+- Preset tidak hilang ketika aplikasi ditutup.
+- Pengaturan memiliki default yang aman.
+- Migrasi data harus ditangani saat versi aplikasi berubah.
+- File sample yang hilang/rusak ditangani dengan pesan yang jelas.
+- Jangan crash jika folder kosong atau file tidak terbaca.
+- Jangan menimpa preset pengguna tanpa persetujuan.
+- Sediakan reset konfigurasi dengan konfirmasi.
+- Log error disimpan secara terbatas dan tidak merekam data sensitif.
+- Sediakan diagnostik untuk USB, audio, dan trigger.
+
+======================================================================
+18. KODE SUMBER DAN STRUKTUR PROYEK
+======================================================================
+
+Proyek harus diserahkan dengan source code lengkap, bukan hanya APK.
+
+Pisahkan kode menjadi modul yang jelas. Contoh struktur konseptual:
+
+ALTO-DRUM/
+|
+|-- android-app/
+|   |-- app/
+|   |   |-- src/main/
+|   |   |   |-- java-or-kotlin/
+|   |   |   |   |-- ui/
+|   |   |   |   |-- audio/
+|   |   |   |   |-- usb/
+|   |   |   |   |-- trigger/
+|   |   |   |   |-- midi/
+|   |   |   |   |-- recording/
+|   |   |   |   |-- settings/
+|   |   |   |   |-- storage/
+|   |   |   |-- assets/
+|   |   |   |   |-- drumkits/
+|   |   |   |   |-- effects/
+|   |   |   |-- AndroidManifest.xml
+|   |-- build.gradle
+|
+|-- esp32-firmware/
+|   |-- src/
+|   |-- include/
+|   |-- platformio.ini atau konfigurasi build setara
+|   |-- README
+|
+|-- protocol/
+|   |-- protocol-specification
+|   |-- packet-examples
+|
+|-- documentation/
+|   |-- hardware-wiring
+|   |-- firmware-build
+|   |-- android-build
+|   |-- calibration
+|   |-- troubleshooting
+|   |-- release-notes
+|
+|-- tests/
+|   |-- audio
+|   |-- trigger
+|   |-- usb
+|   |-- stability
+
+Struktur di atas adalah contoh. Bahasa dan build system final dipilih
+berdasarkan kemampuan teknis dan target perangkat.
+
+Aturan kode:
+- Kode harus nyata dan dapat dibangun.
+- Jangan membuat tombol palsu atau fitur hanya berupa tampilan.
+- Jangan menghilangkan fitur yang sudah disepakati.
+- Jangan menaruh seluruh sistem kompleks dalam satu file tanpa alasan.
+- Beri nama modul dan fungsi yang jelas.
+- Tangani error dan null state.
+- Jangan mengabaikan permission Android.
+- Jangan menjalankan operasi berat pada audio thread.
+- Jangan menyimpan rahasia/API key di source publik.
+- Sertakan komentar pada bagian protokol dan pemrosesan sinyal yang
+  kompleks.
+- Sertakan instruksi build dan versi dependency.
+- Hindari dependency yang tidak diperlukan.
+- Pastikan semua library mendukung minimum Android 8 atau sediakan
+  fallback.
+- Setiap fitur harus terhubung ke fungsi nyata dan diuji.
+
+Kode Android dan kode ESP32 adalah dua program berbeda:
+A. Android app: antarmuka, USB receiver, trigger processing, audio,
+   sample player, MIDI, recording, pengaturan, dan update.
+B. ESP32 firmware: pembacaan piezo, peak detection awal, paket data,
+   dan komunikasi USB.
+
+Keduanya harus menggunakan spesifikasi protokol yang sama. Perubahan
+format paket wajib diubah dan diuji pada kedua sisi. Sertakan nomor
+versi protokol agar firmware dan aplikasi dapat mendeteksi
+ketidakcocokan.
+
+======================================================================
+19. KONEKSI FISIK DAN PROSEDUR PENYAMBUNGAN
+======================================================================
+
+Susunan umum:
+1. Pasang piezo pada pad drum.
+2. Hubungkan setiap piezo ke input conditioning/protection.
+3. Hubungkan output rangkaian input ke pin ADC ESP32 yang telah
+   ditetapkan.
+4. Hubungkan ESP32 ke HP menggunakan kabel USB OTG yang sesuai.
+5. Berikan daya sesuai kebutuhan board dan rancangan sistem.
+6. Hubungkan jack 3,5 mm HP ke input amplifier.
+7. Hubungkan amplifier ke speaker.
+8. Buka ALTO DRUM.
+9. Berikan izin USB saat diminta.
+10. Periksa status ESP32 Connected.
+11. Buka Trigger Setup dan pukul setiap pad satu per satu.
+12. Kalibrasi sensitivity dan velocity.
+13. Pilih Drum Kit.
+14. Uji output audio pada volume rendah dahulu.
+
+Jangan menyambungkan atau melepas kabel ketika rangkaian berisiko
+mengalami korsleting. Periksa tegangan dan polaritas sebelum memberi
+daya. Jangan memberi tegangan 5 V ke pin yang hanya menerima 3,3 V.
+Jangan menghubungkan output amplifier speaker ke jack headphone HP.
+Jack HP adalah output audio level rendah, bukan input speaker power.
+
+Daya:
+Jangan mengasumsikan HP dapat menyuplai seluruh kebutuhan ESP32 dan
+rangkaian tambahan melalui OTG. Periksa konsumsi daya dan kemampuan
+host HP. Jika diperlukan sumber daya terpisah, rancang agar tidak
+menimbulkan ground loop atau back-powering ke HP. Jangan menggabungkan
+sumber daya secara sembarangan.
+
+======================================================================
+20. PENGUJIAN DAN QUALITY ASSURANCE
+======================================================================
+
+Pengujian hardware:
+- Setiap piezo terbaca.
+- Tidak ada input yang tertukar.
+- Input terlindungi dari transien.
+- Tidak ada short.
+- Tidak ada panas berlebihan.
+- USB stabil.
+- Catu daya stabil.
+
+Pengujian trigger:
+- Pukulan pelan terbaca.
+- Pukulan keras tidak membuat ADC overload.
+- Velocity berubah secara masuk akal.
+- Pukulan berulang cepat tetap terbaca.
+- Tidak terjadi double trigger yang tidak diinginkan.
+- Crosstalk dapat dikendalikan.
+- Semua 10 input diuji satu per satu dan bersamaan.
+
+Pengujian audio:
+- Semua 9 kit.
+- Semua instrumen.
+- Velocity layer.
+- Polyphony.
+- Reverb/EQ/compressor/limiter dan efek lain.
+- Tidak clipping.
+- Tidak ada crackle, pop, atau dropout.
+- Tidak ada suara menggantung.
+- Pergantian kit saat suara masih berbunyi.
+- Output melalui jack 3,5 mm.
+- Uji dengan amplifier dan speaker yang digunakan.
+
+Pengujian koneksi:
+- ESP32 tersambung.
+- ESP32 dicabut ketika aplikasi aktif.
+- ESP32 disambungkan kembali.
+- Paket data rusak.
+- Paket terpotong.
+- USB permission ditolak.
+- HP masuk/keluar mode sleep.
+- Aplikasi masuk background dan kembali foreground.
+
+Pengujian kestabilan:
+- Sesi bermain panjang.
+- Permainan cepat.
+- Banyak pukulan bersamaan.
+- Rekaman berjalan saat bermain.
+- Visualizer aktif saat bermain.
+- Penggantian kit dan preset.
+- Kondisi storage hampir penuh.
+- File sample hilang atau rusak.
+
+Pengujian kompatibilitas:
+- Android 8 sebagai minimum.
+- Beberapa versi Android yang lebih baru.
+- HP spesifikasi rendah, menengah, dan tinggi.
+- Perangkat dengan USB OTG yang berbeda.
+- Perangkat dengan jack 3,5 mm.
+- Perangkat tanpa jack 3,5 mm harus diberi informasi keterbatasan.
+
+Buat catatan hasil tes dengan:
+- Model HP.
+- Versi Android.
+- Jenis board ESP32.
+- Versi firmware.
+- Versi aplikasi.
+- Sample rate.
+- Buffer size.
+- Jenis kabel OTG.
+- Jalur output.
+- Hasil latensi.
+- Hasil noise.
+- Error log.
+- Hasil pengujian velocity.
+
+Jangan menyatakan lulus jika hanya berhasil dibuka. Fitur harus diuji
+dalam kondisi penggunaan sebenarnya.
+
+======================================================================
+21. PENANGANAN ERROR DAN DIAGNOSTIK
+======================================================================
+
+Aplikasi harus menampilkan pesan yang jelas untuk:
+- ESP32 tidak ditemukan.
+- USB permission ditolak.
+- Protokol firmware tidak cocok.
+- Paket data rusak.
+- Input sensor tidak aktif.
+- Audio device tidak tersedia.
+- Sample tidak ditemukan.
+- Sample rusak.
+- Storage tidak cukup.
+- Recording gagal.
+- Update gagal.
+- Firmware tidak kompatibel.
+
+Jangan menampilkan pesan teknis yang membingungkan sebagai satu-satunya
+petunjuk. Sediakan tindakan yang disarankan dan halaman diagnostik.
+
+Jika USB terputus:
+- Hentikan penerimaan data dengan aman.
+- Jangan crash.
+- Hindari stuck note.
+- Tampilkan status Disconnected.
+- Izinkan koneksi ulang.
+- Pertahankan preset dan pengaturan.
+- Jangan mengubah konfigurasi sensor tanpa persetujuan.
+
+======================================================================
+22. KEAMANAN DAN PRIVASI
+======================================================================
+
+- Minta izin hanya saat diperlukan.
+- Jelaskan alasan penggunaan USB dan file.
+- Tidak mengakses mikrofon jika tidak dibutuhkan.
+- Tidak mengakses lokasi atau kontak jika tidak dibutuhkan.
+- Jangan mengirim data pribadi tanpa alasan dan persetujuan.
+- Sample dan preset lokal tidak diunggah tanpa izin.
+- Update harus berasal dari sumber resmi.
+- Verifikasi integritas dan tanda tangan paket.
+- Privacy Policy harus sesuai implementasi sebenarnya.
+
+======================================================================
+23. HASIL AKHIR / DELIVERABLE
+======================================================================
+
+Paket penyerahan proyek harus berisi:
+
+1. Source code Android lengkap.
+2. Source code firmware ESP32 lengkap.
+3. Spesifikasi protokol komunikasi.
+4. Diagram koneksi hardware.
+5. Daftar pin dan mapping 10 input.
+6. Dokumentasi rangkaian proteksi piezo.
+7. Sembilan Drum Kit dengan sampel yang sah.
+8. Audio engine dan efek internal.
+9. UI landscape lengkap.
+10. Trigger calibration dan velocity.
+11. USB OTG connection manager.
+12. MIDI Studio sesuai dukungan hardware.
+13. Recording WAV dan MIDI sesuai implementasi.
+14. Mixer, metronome, song player, preset.
+15. Settings dan halaman legal.
+16. Sistem pemeriksaan update aplikasi.
+17. APK release untuk pengujian.
+18. AAB release jika akan diterbitkan melalui Google Play.
+19. Panduan build aplikasi.
+20. Panduan upload firmware ESP32.
+21. Panduan penyambungan dan kalibrasi.
+22. Panduan troubleshooting.
+23. Daftar dependency dan lisensi.
+24. Hasil pengujian dan daftar keterbatasan yang diketahui.
+
+Jangan menyerahkan hanya mockup, desain UI, atau APK tanpa source code.
+Jangan menyatakan semua fitur selesai jika masih berupa placeholder.
+
+======================================================================
+24. KRITERIA PENERIMAAN / DEFINITION OF DONE
+======================================================================
+
+ALTO DRUM dianggap siap untuk rilis ketika:
+
+- Berjalan pada Android 8.0 dan versi yang lebih baru yang diuji.
+- Dapat terhubung ke ESP32 melalui USB OTG yang didukung.
+- Semua 10 piezo dapat dikenali dengan benar.
+- Setiap instrumen memicu suara yang benar.
+- Velocity 1-127 berfungsi dan dapat dikalibrasi.
+- Pukulan pelan hingga keras menghasilkan perubahan dinamika yang wajar.
+- Sembilan Drum Kit memiliki sampel berbeda dan lengkap.
+- Mixer dan efek bekerja nyata.
+- Audio stabil dan tidak mengalami dropout pada perangkat uji.
+- Tidak ada clipping pada konfigurasi level normal.
+- Tidak ada stuck note atau double trigger yang tidak wajar.
+- Noise telah diuji dan diminimalkan pada sistem hardware yang ditentukan.
+- UI tidak mengganggu audio real-time.
+- Recording dan ekspor berfungsi.
+- Pengaturan tersimpan.
+- USB disconnect/reconnect ditangani dengan aman.
+- Tidak ada crash pada skenario pengujian utama.
+- Update aplikasi terpisah dari firmware ESP32.
+- Source code, dokumentasi, dan paket build tersedia.
+
+======================================================================
+25. CATATAN TEKNIS YANG BELUM BOLEH DIASUMSIKAN
+======================================================================
+
+Sebelum implementasi final, pastikan:
+1. Model board ESP32 yang digunakan.
+2. Apakah board memiliki USB native atau memakai USB-to-UART bridge.
+3. Pin ADC yang tersedia dan aman digunakan.
+4. Apakah 10 input ADC tersedia atau perlu multiplexer/ADC eksternal.
+5. Rancangan proteksi input piezo.
+6. Apakah komunikasi memakai USB MIDI atau USB Serial.
+7. Apakah HP mendukung USB Host/OTG.
+8. Apakah HP memiliki jack 3,5 mm.
+9. Kebutuhan daya ESP32 dan rangkaian.
+10. Sample library dan hak penggunaannya.
+
+Jangan menulis firmware dengan pin final sebelum tipe board dan mapping
+pin ditentukan. Jangan membuat diagram kabel final yang berpotensi
+merusak perangkat berdasarkan asumsi.
+
+======================================================================
+26. ARAHAN IMPLEMENTASI UNTUK PENGEMBANG
+======================================================================
+
+Kerjakan secara bertahap:
+
+Tahap 1: Validasi hardware
+- Identifikasi board ESP32.
+- Tetapkan 10 input.
+- Rancang proteksi piezo.
+- Uji pembacaan sensor.
+
+Tahap 2: Firmware dan protokol
+- Buat firmware pembacaan sensor.
+- Buat peak detection.
+- Buat protokol USB.
+- Uji paket dan stabilitas koneksi.
+
+Tahap 3: Android USB
+- Buat deteksi USB.
+- Permission.
+- Receiver.
+- Parser paket.
+- Status koneksi dan diagnostik.
+
+Tahap 4: Trigger engine
+- Calibration.
+- Threshold.
+- Velocity.
+- Retrigger.
+- Crosstalk.
+- Pengujian 10 input.
+
+Tahap 5: Audio engine
+- Sample playback.
+- Polyphony.
+- Multi-layer velocity.
+- Mixer.
+- Pengelolaan latency.
+- Pengujian audio.
+
+Tahap 6: Sound library dan kit
+- Siapkan sembilan kit.
+- Validasi sample.
+- Mapping instrumen.
+- Level balancing.
+
+Tahap 7: Efek dan fitur musik
+- Efek internal.
+- MIDI.
+- Recording.
+- Metronome.
+- Song Player.
+- Preset.
+
+Tahap 8: UI dan integrasi
+- Desain landscape.
+- LED.
+- LCD display.
+- Knob.
+- Visualizer.
+- Integrasi seluruh modul.
+
+Tahap 9: Settings dan rilis
+- About, Privacy Policy, Disclaimer, Contact.
+- App update.
+- Pengujian Android 8+.
+- APK/AAB.
+- Dokumentasi dan paket rilis.
+
+Setiap tahap harus diuji sebelum berlanjut ke tahap berikutnya.
+Prioritaskan fungsi nyata dan kualitas audio dibanding menambah efek
+visual yang belum diperlukan.
+
+======================================================================
+AKHIR DOKUMEN
+======================================================================
+
+ALTO DRUM — ALTOMEDIA INDONESIA
+
+Prinsip utama:
+SUARA BERSIH.
+VELOCITY AKURAT.
+RESPONS CEPAT.
+KONEKSI STABIL.
+SEMBILAN DRUM KIT BERKUALITAS.
+SOURCE CODE ANDROID DAN ESP32 LENGKAP.
