@@ -1,16 +1,16 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.21",
-  "version_code": 21,
+  "version_name": "0.1.24",
+  "version_code": 24,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "8e325f2c582f0cae2a065ff636f0dbc974df9298f755ed53c464d45567d4b202",
+  "sha256": "0a66678c8a44bbc7674d7622562946df9722624b494a82cecbad44e229052730",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Panel atas baru: tombol di kiri, LCD di tengah, potensio di kanan\\n- Tombol power dan pengaturan berada di dalam LCD\\n- Posisi set drum diturunkan\\n"
+    "Semua kit memakai satu kick\\n- Set drum diperbesar dan jarak antar pad direnggangkan\\n- Tombol DRUM PLAY membuka mode main layar penuh\\n"
   ]
 }
