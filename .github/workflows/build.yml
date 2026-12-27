@@ -1,0 +1,23 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: gradle -p android-app testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: altodrum-apk, path: android-app/app/build/outputs/apk/debug/*.apk }
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install platformio==6.1.16 && pio run -d esp32-firmware
+      - uses: actions/upload-artifact@v4
+        with: { name: altodrum-firmware, path: esp32-firmware/.pio/build/esp32dev/*.bin }
