@@ -18,6 +18,11 @@ Aplikasi drum elektronik Android + firmware ESP32, terhubung lewat USB OTG.
 - `ALTOMEDIA/` - APK, AAB, firmware binary, metadata update
 - `tools/` - generator artwork + pemeriksa sinkronisasi firmware/app
 
+## Splashscreen
+Video pembuka berdurasi 5 detik diputar fullscreen oleh `SplashActivity`.
+File video: `android-app/app/src/main/res/raw/intro.mp4`.
+Audio video dimatikan saat splash; setelah selesai aplikasi masuk ke layar drum.
+
 ## Build dan verifikasi
 ```bash
 # Android (butuh Android SDK)
