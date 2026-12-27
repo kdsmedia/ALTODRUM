@@ -195,14 +195,24 @@ final class DrumView extends View {
         return new float[]{a.left + g[0] * sx, a.top + g[1] * sy, g[2] * Math.min(sx, sy)};
     }
 
-    /** Tombol bawah: 0 = sebelumnya, 1 = menu / layar penuh, 2 = berikutnya. */
+    /** Tombol di bagian bawah LCD: 0 = sebelumnya, 1 = layar penuh, 2 = berikutnya. */
     private RectF nav(int i) {
-        RectF a = area();
-        float s = Math.min(a.width() / REF_W, a.height() / REF_H);
-        float w = 140 * s, h = Math.max(34, 64 * s), gap = 8 * s;
-        float l = a.left + 800 * a.width() / REF_W - 1.5f * w - gap + i * (w + gap);
-        return new RectF(l, a.bottom - h - 6, l + w, a.bottom - 6);
+        float gap = 6, w = (2 * lcdHalf() - 44 - 2 * gap) / 3, l = mid() - lcdHalf() + 22 + i * (w + gap);
+        return new RectF(l, 242, l + w, 270);
     }
+
+    /** Gagang kecil di kiri atas (seperti di gambar contoh) untuk kembali ke menu. */
+    private RectF handle() {
+        RectF a = area();
+        float sx = a.width() / REF_W, sy = a.height() / REF_H;
+        return new RectF(a.left + 19 * sx, a.top + 64 * sy, a.left + 28 * sx, a.top + 112 * sy);
+    }
+    private boolean onHandle(float x, float y) {
+        RectF h = handle();
+        h.inset(-22, -22);
+        return h.contains(x, y);
+    }
+    private boolean swallow;                       // abaikan angkat jari setelah gagang ditekan
 
     private void disc(Canvas c, int id, float x, float y, float r, int sample) {
         dst.set(x - r * 1.047f, y - r * 1.047f, x + r * 1.047f, y + r * 1.047f);
@@ -290,10 +300,8 @@ final class DrumView extends View {
         c.save(); c.clipRect(a);
         for (float x = -600; x < 1180 + ex; x += 16) line(c, x, top, x + 600 + ey, 690 + ey, 5, 0xFF1C1E22);
         stage(c, kit, a, 1);
-        String[] t = {"\u25C0 PREV", fullMode ? "MENU" : "PENUH", "NEXT \u25B6"};
-        for (int i = 0; i < 3; i++) {
-            RectF b = nav(i);
-            button(c, t[i], b.left, b.top, b.right, b.bottom, false, 0, 0);
+        if (fullMode) {
+            p.setColor(0xCCFFFFFF); c.drawRoundRect(handle(), 4, 4, p);
         }
         c.restore();
     }
@@ -412,6 +420,11 @@ final class DrumView extends View {
         float env = age < 900 ? 1 - age / 900f : 0;            // 1 saat dipukul, lalu meluruh
         int v = lastPad < 0 ? 0 : vel[lastPad];
         frame.draw(c, l, 90, r, 282);
+        String[] t = {"\u25C0 PREV", "PENUH", "NEXT \u25B6"};
+        for (int i = 0; i < 3; i++) {
+            RectF b = nav(i);
+            button(c, t[i], b.left, b.top, b.right, b.bottom, false, 0, 0);
+        }
         if (!power) return;
 
         text(c, String.format(java.util.Locale.US, "KIT %02d / %02d", kit + 1, KITS.length), l + 22, 113, 9.5f, AMBER, Paint.Align.LEFT);
@@ -440,7 +453,7 @@ final class DrumView extends View {
         for (int i = 0; i < 40; i++) {
             float f = (i + 1) / 40f;
             p.setColor(f <= shown ? level(f) : 0x22FFFFFF);
-            c.drawRect(l + 20 + i * seg, 224, l + 20 + i * seg + seg - 1.5f, 230, p);
+            c.drawRect(l + 20 + i * seg, 216, l + 20 + i * seg + seg - 1.5f, 221, p);
         }
 
         // status koneksi; ketuk untuk menghubungkan
@@ -450,8 +463,8 @@ final class DrumView extends View {
         p.setTextSize(size); p.setFakeBoldText(true);
         while (size > 8 && p.measureText(info) > max) p.setTextSize(size -= .5f);
         while (info.length() > 8 && p.measureText(info) > max) info = info.substring(0, info.length() - 1);
-        oval(c, m - p.measureText(info) / 2 - 8, 255, 3.5f, 3.5f, ok ? GREEN : ORANGE);
-        center(c, info, m + 2, 258, size, ok ? GREEN : ORANGE);
+        oval(c, m - p.measureText(info) / 2 - 8, 232, 3.5f, 3.5f, ok ? GREEN : ORANGE);
+        center(c, info, m + 2, 235, size, ok ? GREEN : ORANGE);
     }
 
     private void panels(Canvas c) {
@@ -537,13 +550,15 @@ final class DrumView extends View {
         if (down == MotionEvent.ACTION_DOWN || down == MotionEvent.ACTION_POINTER_DOWN) {
             int i = e.getActionIndex();
             float tx = (e.getX(i) - dx) / scale + 170, ty = (e.getY(i) - dy) / scale + 85;
-            if (nav(0).contains(tx, ty)) choose(kit - 1);
-            else if (nav(2).contains(tx, ty)) choose(kit + 1);
-            else if (nav(1).contains(tx, ty)) { fullMode = !fullMode; px = py = -1; dragKnob = -1; return true; }
-            else if (ty > kitTop() || fullMode) {
+            if (fullMode && onHandle(tx, ty)) { fullMode = false; swallow = true; px = py = -1; dragKnob = -1; return true; }
+            if (ty > kitTop() || fullMode) {
                 int pad = padAt(tx, ty);
                 if (pad >= 0) hit(pad, 100, 3200);
             }
+        }
+        if (swallow) {
+            if (down == MotionEvent.ACTION_UP || down == MotionEvent.ACTION_CANCEL) swallow = false;
+            return true;
         }
         if (fullMode) return true;
         float real = ex;
@@ -563,7 +578,10 @@ final class DrumView extends View {
 
     private void tap(float x, float y) {
         float h = lcdHalf(), m = mid();
-        if (Math.hypot(x - powerX(), y - POWER_Y) < 24) {
+        if (nav(0).contains(x, y)) choose(kit - 1);
+        else if (nav(1).contains(x, y)) fullMode = true;
+        else if (nav(2).contains(x, y)) choose(kit + 1);
+        else if (Math.hypot(x - powerX(), y - POWER_Y) < 24) {
             power = !power;
             if (!power) { metro = false; removeCallbacks(click); }
             getContext().getSharedPreferences("alto", 0).edit().putBoolean("power", power).apply();
@@ -573,7 +591,7 @@ final class DrumView extends View {
         else if (power && Math.abs(x - m) < h && y > 90 && y < 282) {
             if (y < 118 && x > m) { metro = !metro; removeCallbacks(click); if (metro) click.run(); }
             else if (y > 118 && y < 155) picker = true;
-            else if (y > 240) onConnect.run();
+            else if (y > 222) onConnect.run();
         } else for (int i = 0; i < MENU.length; i++) if (key(i).contains(x, y)) {
             if (i == 1) picker = true;
             else if (!power) Toast.makeText(getContext(), "Nyalakan power dulu", Toast.LENGTH_SHORT).show();

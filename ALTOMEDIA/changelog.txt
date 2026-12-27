@@ -1,1 +1,1 @@
-- Tata letak drum mengikuti gambar contoh (dua kick), tombol PREV/NEXT di bawah
+- Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas
