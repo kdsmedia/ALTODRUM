@@ -125,8 +125,11 @@ final class DrumView extends View {
     private static final int[] CYMBALS = {10, 11, 8, 9, 7, 6};
 
     /** x, y, radius tiap pad (indeks = ID pad); dua kick memakai KICK2 untuk bass kedua. */
-    private static final float[][] SINGLE = {{405, 342, 95}, {235, 325, 72}, {222, 228, 56}, {337, 155, 60}, {476, 228, 58},
-            {575, 297, 80}, {100, 240, 62}, {100, 350, 60}, {420, 96, 62}, {582, 126, 78}, {122, 138, 70}, {253, 98, 52}};
+    private static final float[][] SINGLE = {{405, 342, 95}, {242, 325, 68}, {228, 205, 55}, {337, 156, 60}, {447, 206, 60},
+            {575, 298, 79}, {112, 264, 69}, {103, 311, 68}, {415, 101, 65}, {567, 133, 87}, {122, 143, 79}, {253, 111, 54}};
+    /** Posisi dan kemiringan teks tiap pad, sesuai gambar contoh. */
+    private static final float[][] LABEL = {{405, 347, 0}, {237, 371, 4}, {240, 238, -20}, {334, 198, 0}, {438, 244, 20},
+            {533, 339, 45}, {113, 316, 4}, {106, 353, 4}, {390, 149, 22}, {538, 196, 14}, {166, 189, -32}, {262, 151, 8}};
     private static final float[][] DOUBLE = {{300, 350, 88}, {390, 265, 64}, {285, 198, 54}, {390, 150, 58}, {495, 198, 54},
             {605, 302, 74}, {140, 252, 62}, {128, 334, 62}, {465, 95, 66}, {590, 140, 82}, {145, 135, 76}, {285, 90, 54}};
     private static final float[] KICK2 = {482, 350, 88};
@@ -187,11 +190,11 @@ final class DrumView extends View {
     private float spread(float x) { return 360 + (x - 360) * fx; }
     private float[][] layout(boolean twin) {
         float[][] src = twin ? DOUBLE : SINGLE, g = new float[src.length][];
-        for (int i = 0; i < src.length; i++) g[i] = new float[]{spread(src[i][0]), 237 + (src[i][1] - 237) * .88f, src[i][2] * 1.2f};
+        for (int i = 0; i < src.length; i++) g[i] = src[i].clone();
         return g;
     }
     private float kitTop() { return fullMode ? 90 : 85 + 197 * PANEL + 3; }
-    private RectF exitBox() { float x = kitX() + spread(322) * kitScale(); return new RectF(x - 42, 91, x + 42, 123); }
+    private RectF exitBox() { return new RectF(178, 93, 254, 125); }
 
     private void disc(Canvas c, int id, float x, float y, float r, int sample) {
         dst.set(x - r * 1.047f, y - r * 1.047f, x + r * 1.047f, y + r * 1.047f);
@@ -205,17 +208,22 @@ final class DrumView extends View {
         c.restore();
     }
 
+    private void label(Canvas c, String name, int pad, float size, int ink) {
+        print(c, name, LABEL[pad][0], LABEL[pad][1], size, LABEL[pad][2], ink);
+    }
+
     private void drum(Canvas c, int k, int pad, float[] g, int sample) {
         float x = g[0], y = g[1], r = g[2], lit = sample == 1 ? glow(pad) : 0;
         oval(c, x + 4, y + 8, r + 3, r + 3, 0x80000000);
         c.save(); c.scale(1 - .035f * lit, 1 - .035f * lit, x, y);
-        disc(c, KitData.DRUM[k], x, y, r, sample);
+        int id = k == 0 && pad == 0 ? R.drawable.kit0_kick : k == 0 && pad == 1 ? R.drawable.kit0_snare : KitData.DRUM[k];
+        disc(c, id, x, y, r, sample);
         if (lit > 0) oval(c, x, y, r * .86f, r * .86f, ((int) (110 * lit) << 24) | 0xFFFFFF);
+        int ring = KitData.RING[k] == 0xFFB9C0C8 ? 0xFF202228 : KitData.RING[k];
         if (pad == 0) {
-            oval(c, x, y, r * .5f, r * .5f, 0xFFE4E2DC);
-            print(c, NAMES[0], x, y, r * .32f, 0, KitData.RING[k] == 0xFFB9C0C8 ? 0xFF202228 : KitData.RING[k]);
-        } else print(c, NAMES[pad].startsWith("TOM") ? "TOM" : pad == 5 ? "FLOOR" : NAMES[pad], x - (pad == 5 ? r * .42f : 0),
-                y + r * (pad == 5 ? .48f : .71f), 15, pad == 5 ? 40 : 0, 0xFFFFFFFF);
+            oval(c, x, y, r * .49f, r * .49f, 0xFFE4E2DC);
+            label(c, "KICK", pad, 34, ring);
+        } else label(c, pad == 1 ? "SNARE" : pad == 5 ? "FLOOR" : "TOM", pad, 16, pad == 1 && k == 0 ? ring : 0xFFFFFFFF);
         c.restore();
     }
 
@@ -236,9 +244,11 @@ final class DrumView extends View {
         camera.save(); camera.rotateX(ax); camera.rotateY(ay); camera.getMatrix(tilt); camera.restore();
         tilt.preTranslate(-x, -y); tilt.postTranslate(x, y);
         c.save(); c.concat(tilt); c.rotate(az, x, y);
-        disc(c, KitData.CYMBAL[k], x, y, r, sample);
+        int id = k != 0 ? KitData.CYMBAL[k] : pad == 11 ? R.drawable.kit0_splash : pad == 9 ? R.drawable.kit0_ride
+                : pad == 6 || pad == 7 ? R.drawable.kit0_hh : KitData.CYMBAL[0];
+        disc(c, id, x, y, r, sample);
         if (ax != 0) oval(c, x, y, r, r, ax > 0 ? ((int) (ax * 3) << 24) | 0xFFFFFF : (int) (-ax * 4) << 24);
-        print(c, NAMES[pad], x + r * .18f, y + r * .7f, 15, -14, 0xE6201408);
+        label(c, pad == 6 ? "CLOSE HH" : pad == 7 ? "OPEN HH" : pad == 10 ? "CRASH" : NAMES[pad], pad, 17, 0xE6201408);
         c.restore();
     }
 
@@ -246,7 +256,7 @@ final class DrumView extends View {
     private void stage(Canvas c, int k, int sample) {
         boolean twin = KitData.TWIN[k];
         float[][] g = layout(twin);
-        for (int pad = 2; pad <= 4; pad++) drum(c, k, pad, g[pad], sample);
+        for (int pad : new int[]{3, 2, 4}) drum(c, k, pad, g[pad], sample);
         if (twin) { drum(c, k, 0, g[0], sample); drum(c, k, 0, KICK2, sample); }
         drum(c, k, 1, g[1], sample);
         drum(c, k, 5, g[5], sample);
@@ -254,28 +264,23 @@ final class DrumView extends View {
         for (int pad : CYMBALS) cymbal(c, k, pad, g[pad], sample);
     }
 
-    private float kitScale() { return Math.min((1004 + ex) / 750f, (671 + ey - kitTop()) / 408f); }
-    private float kitX() { return 170 + (1004 + ex) / 2 - spread(338) * kitScale(); }
-    private float kitY() { return (kitTop() + 671 + ey) / 2 - 242 * kitScale(); }
+    private float kitScale() { return Math.min((1004 + ex) / 640f, (671 + ey - kitTop()) / 412f); }
+    private float kitX() { return 170 + (1004 + ex) / 2 - 348 * kitScale(); }
+    private float kitY() { return (kitTop() + 671 + ey) / 2 - 238 * kitScale(); }
 
     /** Pad paling atas di titik layar (x, y), atau -1. */
     private int padAt(float x, float y) {
         float u = (x - kitX()) / kitScale(), v = (y - kitY()) / kitScale();
         boolean twin = KitData.TWIN[kit];
         float[][] g = layout(twin);
-        int[] order = twin ? new int[]{6, 7, 9, 8, 11, 10, 5, 1, 0, 4, 3, 2} : new int[]{6, 7, 9, 8, 11, 10, 0, 5, 1, 4, 3, 2};
-        int best = -1;
-        double near = 1;
-        for (int pad : order) {
-            double d = Math.hypot(u - g[pad][0], v - g[pad][1]) / g[pad][2];
-            if (d <= near) { near = d; best = pad; }
-        }
-        return best;
+        for (int pad : new int[]{6, 7, 9, 8, 11, 10, 0, 5, 1, 4, 2, 3})
+            if (Math.hypot(u - g[pad][0], v - g[pad][1]) <= g[pad][2]) return pad;
+        return -1;
     }
 
     private void kit(Canvas c) {
         float top = kitTop() - 2;
-        fx = Math.max(1, Math.min(1.35f, ((1004 + ex) / kitScale() - 190) / 475));
+        fx = 1;
         p.setColor(0xFF121316); c.drawRect(170, top, 1174 + ex, 671 + ey, p);
         c.save(); c.clipRect(170, top, 1174 + ex, 671 + ey);
         for (float x = -600; x < 1180 + ex; x += 16) line(c, x, top, x + 600 + ey, 690 + ey, 5, 0xFF1C1E22);
@@ -286,7 +291,7 @@ final class DrumView extends View {
     }
 
     /** fx yang dipakai di layar utama, untuk sentuhan. */
-    private void useSpread() { fx = Math.max(1, Math.min(1.35f, ((1004 + ex) / kitScale() - 190) / 475)); }
+    private void useSpread() { fx = 1; }
 
     /** Kotak pilihan kit ke-i pada layar pemilihan (4 kolom). */
     private RectF cell(int i) {

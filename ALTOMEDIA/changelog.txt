@@ -1,2 +1,1 @@
-- Tombol efek dan rekam dihapus, menu lebih ringkas
-- Power dan pengaturan dipindah ke atas potensio
+- Posisi, ukuran, dan gaya drum disesuaikan dengan contoh
