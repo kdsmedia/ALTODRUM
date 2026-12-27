@@ -1,6 +1,6 @@
 {
-  "versionCode": 13,
-  "versionName": "0.1.13",
+  "versionCode": 14,
+  "versionName": "0.1.14",
   "date": "2026-12-27",
-  "changelog": "Susunan drum baru: kick di depan, tiga tom di tengah, snare di bawah Tom 1\nNama pad kini tercetak seperti sablon"
+  "changelog": "10 drum kit dengan tampilan 3D yang berbeda\nLayar pemilihan Drum Kit (tombol DRUM KIT)\nKit terakhir yang dipilih tersimpan"
 }
