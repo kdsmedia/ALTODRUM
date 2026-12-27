@@ -19,7 +19,7 @@ Aplikasi drum elektronik Android + firmware ESP32, terhubung lewat USB OTG.
 - `tools/` - generator artwork + pemeriksa sinkronisasi firmware/app
 
 ## Splashscreen
-Video pembuka 16:9 berdurasi 5 detik diputar di tengah layar oleh `SplashActivity`.
+Video pembuka berdurasi 5 detik diputar memenuhi seluruh layar (center-crop) oleh `SplashActivity`.
 File video: `android-app/app/src/main/res/raw/intro.mp4`.
 Video diputar apa adanya, termasuk audio, lalu aplikasi masuk ke layar drum.
 

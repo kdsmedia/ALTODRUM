@@ -9,11 +9,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.VideoView;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -23,7 +23,7 @@ import java.io.InputStream;
 public final class SplashActivity extends Activity {
     private static final String TAG = "AltoSplash";
     private static final long FALLBACK_MS = 8000L;
-    private VideoView video;
+    private FullScreenVideoView video;
     private boolean resumed, completed, launched;
 
     private final Runnable launchRunnable = this::launch;
@@ -43,14 +43,14 @@ public final class SplashActivity extends Activity {
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
-        video = new VideoView(this);
+        video = new FullScreenVideoView(this);
         video.setBackgroundColor(Color.BLACK);
         video.setKeepScreenOn(true);
         // SurfaceView default z-order is behind the window; keep the video
         // above the black window background so it cannot be covered.
         video.setZOrderOnTop(true);
         root.addView(video, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
         setContentView(root);
 
         video.setOnPreparedListener(mp -> {
@@ -59,7 +59,7 @@ public final class SplashActivity extends Activity {
                     + mp.getVideoWidth() + "x" + mp.getVideoHeight());
             mp.setLooping(false);
             try {
-                mp.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT);
+                mp.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
             } catch (Exception e) {
                 Log.w(TAG, "scaling mode", e);
             }

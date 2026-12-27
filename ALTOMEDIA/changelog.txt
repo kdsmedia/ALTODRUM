@@ -7,3 +7,4 @@
 - Tombol power dan pengaturan diperbesar; posisi knob disesuaikan agar tetap rapi
 - Splashscreen video intro.mp4 (5 detik) saat aplikasi dibuka
 - Splash memakai VideoView dengan z-order on top agar video tidak tertutup lapisan hitam
+- Splash video memenuhi seluruh layar (center-crop), tidak menyisakan hitam di kanan
