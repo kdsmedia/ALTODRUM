@@ -1,12 +1,12 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.73",
-  "version_code": 73,
+  "version_name": "0.1.75",
+  "version_code": 75,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "0741e8b10424bb0695ecfe1bf8e952113f629c3971f9cfe55dc34c24a4acd7a7",
+  "sha256": "735ba37d70102b126ef30b375fadd9b38a6728f956798d13ae678ecbe2ea9053",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
@@ -16,6 +16,7 @@
     "Tutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)",
     "Tampilan popup pengaturan baru: kartu menu, ikon, dialog teks konsisten",
     "Panel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar",
-    "Panduan ESP32 dan kebijakan privasi tidak lagi ditampilkan di popup aplikasi; dipindah ke dokumentasi repo"
+    "Panduan ESP32 dan kebijakan privasi tidak lagi ditampilkan di popup aplikasi; dipindah ke dokumentasi repo",
+    "Tombol power dan pengaturan diperbesar; posisi knob disesuaikan agar tetap rapi"
   ]
 }
