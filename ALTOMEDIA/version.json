@@ -1,18 +1,17 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.12",
-  "version_code": 12,
+  "version_name": "0.1.13",
+  "version_code": 13,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "95b610a9d0109e3f86f10eba993ae48421fd9c9834a4b12a0e7cd82ae3b9168d",
+  "sha256": "534d4f14bb47d7851a4428e722b623c7ecadd5596b6aab33d4da5fe44cd94340",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Layar LCD digabung menjadi satu panel besar",
-    "Velocity, gelombang, riwayat, dan meter bergerak mengikuti pukulan",
-    "Status ESP32 dan tempo pindah ke dalam LCD"
+    "Susunan drum baru: kick di depan, tiga tom di tengah, snare di bawah Tom 1",
+    "Nama pad kini tercetak seperti sablon"
   ]
 }

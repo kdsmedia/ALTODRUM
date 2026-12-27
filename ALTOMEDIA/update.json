@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "0.1.12",
+  "versionCode": 13,
+  "versionName": "0.1.13",
   "date": "2026-12-27",
-  "changelog": "Layar LCD digabung menjadi satu panel besar\nVelocity, gelombang, riwayat, dan meter bergerak mengikuti pukulan\nStatus ESP32 dan tempo pindah ke dalam LCD"
+  "changelog": "Susunan drum baru: kick di depan, tiga tom di tengah, snare di bawah Tom 1\nNama pad kini tercetak seperti sablon"
 }
