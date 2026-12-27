@@ -1,3 +1,3 @@
-- Tampilan set drum 3D baru dengan posisi seperti drum fisik
-- Potensio 3D
-- Animasi saat pad dipukul
+- Layar LCD digabung menjadi satu panel besar
+- Velocity, gelombang, riwayat, dan meter bergerak mengikuti pukulan
+- Status ESP32 dan tempo pindah ke dalam LCD

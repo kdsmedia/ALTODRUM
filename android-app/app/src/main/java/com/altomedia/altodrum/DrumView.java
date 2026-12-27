@@ -19,8 +19,8 @@ final class DrumView extends View {
     private final long[] hit = new long[10];
     private final int[] history = new int[24];
     private final float[] knob = {.82f, .90f, .35f, .40f};
-    private String status = "BELUM TERHUBUNG", last = "BELUM ADA PUKULAN";
-    private int kit, lastPad = -1;
+    private String status = "BELUM TERHUBUNG";
+    private int kit, lastPad = -1, lastPeak;
     private float scale = 1, dx, dy, downY;
     private int dragKnob = -1;
     private float ex, ey;   // ruang tambahan di layar yang lebih lebar/tinggi dari desain
@@ -56,7 +56,7 @@ final class DrumView extends View {
         vel[pad] = velocity; hit[pad] = System.currentTimeMillis(); lastPad = pad;
         System.arraycopy(history, 1, history, 0, history.length - 1);
         history[history.length - 1] = velocity;
-        last = String.format(java.util.Locale.US, "LAST TRIGGER: %s • VEL: %d • PEAK: %.2fV", NAMES[pad], velocity, peak * 3.3f / 4095);
+        lastPeak = peak;
         invalidate();
     }
 
@@ -168,6 +168,68 @@ final class DrumView extends View {
         if (active) line(c, l + 14, b - 3, r - 14, b - 3, 2, CYAN);
     }
 
+    /** Setengah lebar LCD; melebar di layar panjang tanpa menabrak judul dan MASTER OUT. */
+    private float lcdHalf() { return Math.min(220, 158 + Math.max(0, ex) * .45f); }
+
+    private static int level(float f) { return f < .6f ? GREEN : f < .85f ? 0xFFFFD84A : 0xFFFF5A36; }
+
+    private void lcd(Canvas c) {
+        float h = lcdHalf(), l = 672 - h, r = 672 + h;
+        long age = lastPad < 0 ? Long.MAX_VALUE : System.currentTimeMillis() - hit[lastPad];
+        float env = age < 900 ? 1 - age / 900f : 0;            // 1 saat dipukul, lalu meluruh
+        int v = lastPad < 0 ? 0 : vel[lastPad];
+        c.save(); c.translate(ex / 2, 0);
+        frame.draw(c, l, 90, r, 246);
+
+        text(c, "KIT 0" + (kit + 1) + " / 0" + KITS.length, l + 22, 113, 9, GREY, Paint.Align.LEFT);
+        text(c, "120 BPM • 4/4 • METRONOME OFF", r - 22, 113, 9, GREY, Paint.Align.RIGHT);
+        button(c, "PREV", l + 20, 121, l + 62, 145, false); button(c, "NEXT", r - 62, 121, r - 20, 145, false);
+        center(c, KITS[kit], 672, 140, 19, CYAN);
+        center(c, "SAMPLE RATE: --  •  LATENCY: --  •  BUFFER: --", 672, 156, 8, GREY);
+
+        // velocity pukulan terakhir
+        box(c, l + 20, 162, l + 100, 201, 5, 0xFF0C0E12, 0xFF171A20);
+        center(c, v == 0 ? "--" : String.valueOf(v), l + 60, 186, 26, v == 0 ? GREY : level(v / 127f));
+        center(c, lastPad < 0 ? "VELOCITY" : NAMES[lastPad], l + 60, 197, 8, WHITE);
+
+        // gelombang: tinggi mengikuti velocity
+        float wl = l + 108, wr = r - 118;
+        box(c, wl, 162, wr, 201, 5, 0xFF0C0E12, 0xFF171A20);
+        line(c, wl + 4, 181.5f, wr - 4, 181.5f, 1, 0xFF24505E);
+        for (float x = wl + 6; x < wr - 5; x += 3.5f) {
+            float t = (x - wl) / (wr - wl);
+            float a = 1 + 16 * env * v / 127f * (float) (Math.sin(Math.PI * t) * Math.abs(Math.sin(x * .23 + age * .025)));
+            line(c, x, 181.5f - a, x, 181.5f + a, 2, CYAN);
+        }
+
+        // riwayat velocity
+        float hl = r - 110;
+        box(c, hl, 162, r - 20, 201, 5, 0xFF0C0E12, 0xFF171A20);
+        for (int i = 0; i < history.length; i++) {
+            float x = hl + 5 + i * 3.5f;
+            line(c, x, 197, x, 197 - Math.max(1, history[i] * 31 / 127f), 2.4f, history[i] == 0 ? 0xFF3A3F46 : level(history[i] / 127f));
+        }
+
+        // meter LED: turun setelah pukulan
+        float shown = v / 127f * Math.min(1, env * 1.6f), seg = (r - l - 40) / 40;
+        for (int i = 0; i < 40; i++) {
+            float f = (i + 1) / 40f;
+            p.setColor(f <= shown ? level(f) : 0xFF20252C);
+            c.drawRect(l + 20 + i * seg, 206, l + 20 + i * seg + seg - 1.5f, 213, p);
+        }
+
+        // status koneksi; ketuk untuk menghubungkan
+        boolean ok = status.startsWith("TERHUBUNG");
+        String info = (status.startsWith("ESP32") ? status : "ESP32: " + status) + (lastPad < 0 ? "" : String.format(java.util.Locale.US, "  •  PEAK %.2fV", lastPeak * 3.3f / 4095));
+        float size = 9.5f;
+        p.setTextSize(size); p.setFakeBoldText(true);
+        while (size > 8 && p.measureText(info) > 2 * h - 60) p.setTextSize(size -= .5f);
+        while (info.length() > 8 && p.measureText(info) > 2 * h - 60) info = info.substring(0, info.length() - 1);
+        oval(c, 672 - p.measureText(info) / 2 - 9, 226, 3.5f, 3.5f, ok ? GREEN : ORANGE);
+        center(c, info, 672, 229, size, ok ? GREEN : ORANGE);
+        c.restore();
+    }
+
     @Override protected void onDraw(Canvas c) {
         int left = 0, top = 0, right = 0, bottom = 0;
         if (android.os.Build.VERSION.SDK_INT >= 28 && getRootWindowInsets() != null
@@ -203,25 +265,7 @@ final class DrumView extends View {
         line(c, 170, 135, 1174 + ex, 135, 1, 0xFF15171A);
         kit(c);
 
-        // layar LCD
-        c.save(); c.translate(ex / 2, 0);
-        frame.draw(c, 496, 142, 848, 224);
-        button(c, "PREV", 517, 157, 555, 178, false); button(c, "NEXT", 788, 157, 826, 178, false);
-        center(c, "KIT 0" + (kit + 1) + ": " + KITS[kit], 672, 174, 18, CYAN);
-        center(c, "SAMPLE RATE: -- • LATENCY: -- • BUFFER: --", 672, 189, 9, GREY);
-        center(c, last, 672, 200, 9, WHITE);
-        for (int i = 0; i < history.length; i++)
-            line(c, 612 + i * 5.2f, 211, 612 + i * 5.2f, 210 - history[i] / 18f, 3, ORANGE);
-        c.restore();
-        boolean ok = status.startsWith("TERHUBUNG");
-        oval(c, 192, 152, 5, 5, ok ? GREEN : ORANGE);
-        String s = "ESP32: " + status;
-        text(c, s.length() > 46 ? s.substring(0, 46) : s, 203, 156, 11, ok ? GREEN : ORANGE, Paint.Align.LEFT);
-        c.save(); c.translate(ex, 0);
-        text(c, "⏱ TEMPO: 120 BPM", 898, 156, 11, WHITE, Paint.Align.LEFT);
-        text(c, "△ METRONOME: [OFF] (4/4)", 1016, 156, 11, WHITE, Paint.Align.LEFT);
-        c.restore();
-
+        lcd(c);
         // panel bawah
         c.save(); c.translate(0, ey);
         line(c, 170, 570, 1174 + ex, 570, 2, 0xFF15171A);
@@ -250,7 +294,8 @@ final class DrumView extends View {
         center(c, "OFF", 1124, 662, 11, GREY);
         c.restore();
         c.restore();
-        for (int i = 0; i < 10; i++) if (glow(i) > 0) { postInvalidateDelayed(16); break; }
+        if (lastPad >= 0 && System.currentTimeMillis() - hit[lastPad] < 950) postInvalidateDelayed(16);
+        else for (int i = 0; i < 10; i++) if (glow(i) > 0) { postInvalidateDelayed(16); break; }
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
@@ -262,9 +307,9 @@ final class DrumView extends View {
             knob[dragKnob] = Math.max(0, Math.min(1, knob[dragKnob] + (downY - y) / 120)); downY = y;
         } else if (e.getAction() == MotionEvent.ACTION_UP && dragKnob < 0) {
             if (kx > 1120 && y < 130) onSettings.run();
-            else if (x < 480 && y > 140 && y < 170) onConnect.run();
-            else if (y > 150 && y < 186 && cx > 510 && cx < 562) kit = (kit + 8) % 9;
-            else if (y > 150 && y < 186 && cx > 782 && cx < 832) kit = (kit + 1) % 9;
+            else if (y > 215 && y < 244 && Math.abs(cx - 672) < lcdHalf()) onConnect.run();
+            else if (y > 116 && y < 150 && Math.abs(cx - (672 - lcdHalf() + 41)) < 28) kit = (kit + 8) % 9;
+            else if (y > 116 && y < 150 && Math.abs(cx - (672 + lcdHalf() - 41)) < 28) kit = (kit + 1) % 9;
             else if (by > 580 && ((x < 540 && !(x < 280 && by < 618)) || (cx > 560 && cx < 785)))
                 Toast.makeText(getContext(), "Fitur ini belum tersedia", Toast.LENGTH_SHORT).show();
         }
