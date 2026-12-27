@@ -6,7 +6,11 @@ Aplikasi drum elektronik Android + firmware ESP32, terhubung lewat USB OTG.
 - **Tutorial perakitan ESP32 + piezo (TXT):** [TUTORIAL_ESP32_PIEZO.txt](TUTORIAL_ESP32_PIEZO.txt)
 - Wiring ringkas: [documentation/hardware-wiring.md](documentation/hardware-wiring.md)
 - Protokol USB serial: [protocol/README.md](protocol/README.md)
+- Kebijakan privasi: [PRIVACY.md](PRIVACY.md)
 - Progres: [documentation/progres.md](documentation/progres.md)
+
+> Panduan hardware dan kebijakan privasi sengaja tidak ditampilkan di aplikasi;
+> keduanya tersedia sebagai dokumen repo.
 
 ## Struktur
 - `android-app/` - aplikasi Android (Java, Gradle)

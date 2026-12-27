@@ -1,5 +1,6 @@
 - Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas
 - MIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve
 - Tutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)
-- Tampilan popup pengaturan baru: kartu menu, ikon, panduan ESP32, dialog teks konsisten
+- Tampilan popup pengaturan baru: kartu menu, ikon, dialog teks konsisten
 - Panel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar
+- Panduan ESP32 dan kebijakan privasi tidak lagi ditampilkan di popup aplikasi; dipindah ke dokumentasi repo

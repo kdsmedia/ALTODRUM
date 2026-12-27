@@ -26,7 +26,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-/** Popup pengaturan/info dengan panel gelap, kartu menu, dan dialog teks yang konsisten. */
+/** Popup pengaturan/info. Panduan hardware dan kebijakan privasi tidak ditampilkan di aplikasi; lihat repo. */
 final class InfoMenu {
     private static final int CYAN = 0xFF5FD4F5;
     private static final int WHITE = 0xFFE8EAED;
@@ -35,25 +35,11 @@ final class InfoMenu {
     private static final int PANEL = 0xFF1B1F25;
     private static final int ROW = 0xFF232830;
     private static final int STROKE = 0x335FD4F5;
-    private static final String GUIDE_URL =
-            "https://github.com/kdsmedia/ALTODRUM/blob/main/TUTORIAL_ESP32_PIEZO.txt";
 
     private static final String ABOUT = "AltoDrum adalah modul suara drum elektronik dan pengontrol untuk perangkat drum rakitan "
             + "berbasis ESP32.\n\nFitur: 10 drum kit, mixer per pad, trigger setup, dan MIDI Studio "
             + "(MIDI Out/In USB & Bluetooth, note per pad, learn, program change, clock, velocity curve, panic, monitor).\n\n"
             + "Pengembang: ALTOMEDIA INDONESIA.";
-
-    private static final String PRIVACY = "AltoDrum tidak meminta akses kontak, mikrofon, atau penyimpanan, "
-            + "dan tidak mengumpulkan atau mengirim data pribadi.\n\n"
-            + "Internet hanya dipakai untuk memeriksa pembaruan di GitHub; GitHub dapat mencatat alamat IP Anda "
-            + "sesuai kebijakannya.\n\n"
-            + "Akses USB dipakai untuk membaca data pukulan dari ESP32 dan, bila Anda mengaktifkan MIDI Studio, "
-            + "untuk mengirim/menerima MIDI ke perangkat MIDI USB. Data MIDI tidak disimpan atau dikirim ke server.\n\n"
-            + "Bluetooth hanya dipakai saat Anda menekan BT untuk memindai/menyambung perangkat MIDI Bluetooth. "
-            + "Pada Android 11 ke bawah, pemindaian BLE memerlukan izin lokasi; aplikasi tidak memakai lokasi "
-            + "untuk keperluan lain.\n\n"
-            + "Menghubungi admin atau memberi rating akan membuka aplikasi email atau Play Store, yang memiliki "
-            + "kebijakan privasi sendiri.";
 
     private static final String DISCLAIMER = "Aplikasi disediakan apa adanya. Rangkaian elektronik rakitan adalah "
             + "tanggung jawab pengguna. Sambungan piezo atau catu daya yang salah dapat merusak ESP32, ponsel, "
@@ -91,12 +77,6 @@ final class InfoMenu {
             Updater.check(a, true);
         });
 
-        section(a, list, "PANDUAN");
-        row(a, list, "?", 0xFFFFC24D, "Panduan ESP32 + Piezo", "Wiring, upload firmware, kalibrasi", () -> {
-            d.dismiss();
-            open(a, new Intent(Intent.ACTION_VIEW, Uri.parse(GUIDE_URL)), "Browser tidak ditemukan.");
-        });
-
         section(a, list, "DUKUNGAN");
         row(a, list, "@", 0xFFFF7AC6, "Hubungi Admin", "Email dukungan ALTOMEDIA", () -> {
             d.dismiss();
@@ -109,11 +89,7 @@ final class InfoMenu {
             rate(a);
         });
 
-        section(a, list, "LEGAL");
-        row(a, list, "P", CYAN, "Kebijakan Privasi", "Data, izin, USB, dan Bluetooth", () -> {
-            d.dismiss();
-            text(a, "Kebijakan Privasi", PRIVACY);
-        });
+        section(a, list, "INFORMASI");
         row(a, list, "!", 0xFFFF5A36, "Disclaimer", "Batasan dan keamanan perangkat", () -> {
             d.dismiss();
             text(a, "Disclaimer", DISCLAIMER);
