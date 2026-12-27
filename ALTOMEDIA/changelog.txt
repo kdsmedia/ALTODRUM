@@ -1,3 +1,1 @@
-- Unduh pembaruan langsung di aplikasi dengan progres
-- Verifikasi SHA-256 sebelum pemasangan
-- Coba lagi jika unduhan gagal
+- Tampilan layar penuh yang menyesuaikan ukuran layar HP
