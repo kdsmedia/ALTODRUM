@@ -1,1 +1,3 @@
-- Semua kit memakai satu kick\n- Set drum diperbesar dan jarak antar pad direnggangkan\n- Tombol DRUM PLAY membuka mode main layar penuh\n
+- Suara drum (sintesis) untuk 10 kit
+- Mixer, efek reverb/delay, sensitivitas trigger
+- Rekam, putar, stop, dan metronome

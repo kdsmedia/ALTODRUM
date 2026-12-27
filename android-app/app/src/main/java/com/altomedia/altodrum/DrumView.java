@@ -42,6 +42,11 @@ final class DrumView extends View {
         knobArt = BitmapFactory.decodeResource(c.getResources(), R.drawable.knob);
         kit = c.getSharedPreferences("alto", 0).getInt("kit", 0) % KitData.NAMES.length;
         power = c.getSharedPreferences("alto", 0).getBoolean("power", true);
+        android.content.SharedPreferences pr = c.getSharedPreferences("alto", 0);
+        for (int i = 0; i < 12; i++) { audio.mix[i] = pr.getFloat("mix" + i, .8f); sens[i] = pr.getFloat("sens" + i, 1); }
+        for (int i = 0; i < 4; i++) knob[i] = pr.getFloat("knob" + i, knob[i]);
+        audio.knob = knob;
+        audio.kit(kit);
         try { version = "v" + c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; }
         catch (Exception ignored) { }
     }
@@ -61,13 +66,14 @@ final class DrumView extends View {
 
     private void choose(int k) {
         k = (k + KITS.length) % KITS.length;
-        if (k != kit) full.clear();                 // hanya kit aktif yang disimpan ukuran penuh
+        if (k != kit) { full.clear(); audio.kit(k); }                 // hanya kit aktif yang disimpan ukuran penuh
         kit = k;
         getContext().getSharedPreferences("alto", 0).edit().putInt("kit", k).apply();
         invalidate();
     }
 
     boolean closePicker() {
+        if (sheet > 0) { sheet = 0; save(); invalidate(); return true; }
         if (fullMode) { fullMode = false; invalidate(); return true; }
         if (!picker) return false;
         picker = false; invalidate();
@@ -78,6 +84,13 @@ final class DrumView extends View {
 
     void hit(int pad, int velocity, int peak) {
         if (!power) return;
+        velocity = Math.max(1, Math.min(127, Math.round(velocity * sens[pad])));
+        if (recording) take.add(new int[]{(int) (android.os.SystemClock.uptimeMillis() - recStart), pad, velocity});
+        strike(pad, velocity, peak);
+    }
+
+    private void strike(int pad, int velocity, int peak) {
+        audio.play(pad, velocity);
         vel[pad] = velocity; hit[pad] = System.currentTimeMillis(); lastPad = pad;
         System.arraycopy(history, 1, history, 0, history.length - 1);
         history[history.length - 1] = velocity;
@@ -118,6 +131,73 @@ final class DrumView extends View {
     private static final float[] KICK2 = {482, 350, 88};
 
     private static final float PANEL = .85f;   // skala panel atas
+    private final Audio audio = new Audio();
+    private final float[] sens = new float[12];
+    private int sheet;                         // 0 tidak ada, 1 mixer, 2 efek, 3 trigger
+    private final java.util.List<int[]> take = new java.util.ArrayList<>();
+    private long recStart;
+    private boolean recording, playing, metro;
+    private final Runnable click = new Runnable() {
+        public void run() { if (metro) { audio.play(Audio.CLICK, 100); postDelayed(this, 500); } }
+    };
+    private static final String[] TITLES = {"MIXER  (volume per pad)", "EFEK", "TRIGGER SETUP  (sensitivitas)"};
+    private static final String[] FX = {"MASTER", "DRUM VOL", "REVERB", "DELAY"};
+
+    private int rows() { return sheet == 1 ? 12 : sheet == 2 ? 4 : 10; }
+    private float value(int i) { return sheet == 1 ? audio.mix[i] : sheet == 2 ? knob[i] : sens[i] / 2; }
+    private RectF slot(int i) {
+        float w = (900 + ex) / 2, l = 222 + (i % 2) * w, t = 175 + (i / 2) * 66;
+        return new RectF(l + 130, t, l + w - 30, t + 40);
+    }
+    private void sheet(Canvas c) {
+        p.setColor(0xE6000000); c.drawRect(170, 85, 1174 + ex, 671 + ey, p);
+        frame.draw(c, 178, 92, 1166 + ex, 664 + ey);
+        center(c, TITLES[sheet - 1], 672 + ex / 2, 137, 20, CYAN);
+        RectF x = closeBox();
+        button(c, "TUTUP", x.left, x.top, x.right, x.bottom, false, 0, 0);
+        for (int i = 0; i < rows(); i++) {
+            RectF r = slot(i);
+            text(c, sheet == 2 ? FX[i] : NAMES[i], r.left - 12, r.centerY() + 5, 14, WHITE, Paint.Align.RIGHT);
+            p.setColor(0x33FFFFFF); c.drawRoundRect(r, 6, 6, p);
+            p.setColor(sheet == 3 ? AMBER : CYAN); c.drawRoundRect(r.left, r.top, r.left + r.width() * value(i), r.bottom, 6, 6, p);
+        }
+    }
+    private void slide(float x, float y) {
+        for (int i = 0; i < rows(); i++) {
+            RectF r = slot(i);
+            if (y < r.top - 8 || y > r.bottom + 8 || x < r.left - 10 || x > r.right + 10) continue;
+            float v = Math.max(0, Math.min(1, (x - r.left) / r.width()));
+            if (sheet == 1) audio.mix[i] = v; else if (sheet == 2) knob[i] = v; else sens[i] = Math.max(.2f, v * 2);
+        }
+    }
+    private void save() {
+        android.content.SharedPreferences.Editor e = getContext().getSharedPreferences("alto", 0).edit();
+        for (int i = 0; i < 12; i++) { e.putFloat("mix" + i, audio.mix[i]); e.putFloat("sens" + i, sens[i]); }
+        for (int i = 0; i < 4; i++) e.putFloat("knob" + i, knob[i]);
+        e.apply();
+    }
+
+    private void stopSong() { playing = recording = false; removeCallbacks(songRunner); invalidate(); }
+    private int next;
+    private final Runnable songRunner = new Runnable() {
+        public void run() {
+            if (!playing || next >= take.size()) { playing = false; invalidate(); return; }
+            int[] n = take.get(next++);
+            strike(n[1], n[2], 3200);
+            if (next < take.size()) postDelayed(this, take.get(next)[0] - n[0]); else playing = false;
+        }
+    };
+    private void transport(int i) {
+        stopSong();
+        if (i == 0) { take.clear(); recording = true; recStart = android.os.SystemClock.uptimeMillis(); }
+        else if (i == 1 && !take.isEmpty()) { playing = true; next = 0; postDelayed(songRunner, 100); }
+    }
+
+    @Override protected void onWindowVisibilityChanged(int v) {
+        super.onWindowVisibilityChanged(v);
+        if (v == VISIBLE) audio.start(); else { stopSong(); metro = false; removeCallbacks(click); save(); audio.stop(); }
+    }
+
     private boolean fullMode;                      // mode main layar penuh
     private float fx = 1;                      // renggang mendatar antar pad
 
@@ -346,11 +426,11 @@ final class DrumView extends View {
         if (!power) return;
 
         text(c, String.format(java.util.Locale.US, "KIT %02d / %02d", kit + 1, KITS.length), l + 22, 113, 9.5f, AMBER, Paint.Align.LEFT);
-        text(c, "120 BPM • 4/4 • METRONOME OFF", r - 22, 113, 9.5f, PINK, Paint.Align.RIGHT);
+        text(c, "120 BPM • 4/4 • METRONOME " + (metro ? "ON" : "OFF"), r - 22, 113, 9.5f, PINK, Paint.Align.RIGHT);
         text(c, "◀ PREV", l + 22, 138, 11, LIME, Paint.Align.LEFT);
         text(c, "NEXT ▶", r - 22, 138, 11, LIME, Paint.Align.RIGHT);
         center(c, KITS[kit], m, 140, 20, CYAN);
-        center(c, "SAMPLE RATE: --  •  LATENCY: --  •  BUFFER: --", m, 159, 8.5f, VIOLET);
+        center(c, "SAMPLE RATE: " + audio.rate + " Hz  •  BUFFER: " + audio.frames + (recording ? "  •  ● MEREKAM" : playing ? "  •  ▶ MEMUTAR" : ""), m, 159, 8.5f, VIOLET);
 
         center(c, v == 0 ? "--" : String.valueOf(v), l + 60, 197, 29, v == 0 ? AMBER : level(v / 127f));
         center(c, lastPad < 0 ? "VELOCITY" : NAMES[lastPad], l + 60, 211, 9, AMBER);
@@ -397,7 +477,7 @@ final class DrumView extends View {
             button(c, i < 7 ? MENU[i] : TRANSPORT[i - 7], k.left, k.top, k.right, k.bottom, i == 0, 0, 0);
         }
         RectF from = key(7), to = key(9);
-        center(c, "TRACK: --", (from.left + to.right) / 2 + (to.right - from.left) / 6, 219, 10, AMBER);
+        center(c, take.isEmpty() ? "TRACK: --" : "TRACK: " + take.size() + " pukulan", (from.left + to.right) / 2 + (to.right - from.left) / 6, 219, 10, AMBER);
 
         frame.draw(c, b.left, b.top, b.right, b.bottom);
         text(c, "MASTER OUT: -- dB", b.left + 16, 114, 10.5f, WHITE, Paint.Align.LEFT);
@@ -406,7 +486,7 @@ final class DrumView extends View {
             float x = b.right - 16 - (16 - k) * 5;
             c.drawRect(x, 104, x + 3.5f, 110, p); c.drawRect(x, 113, x + 3.5f, 119, p);
         }
-        text(c, "AUDIO ENGINE: BELUM ADA", b.left + 16, 140, 9, ORANGE, Paint.Align.LEFT);
+        text(c, "AUDIO ENGINE: AKTIF", b.left + 16, 140, 9, ORANGE, Paint.Align.LEFT);
         String[] names = {"MASTER", "DRUM VOL", "REVERB", "EFFECTS"};
         for (int i = 0; i < 4; i++) {
             float x = knobX(i);
@@ -448,6 +528,7 @@ final class DrumView extends View {
             c.restore();
         }
         if (picker) picker(c);
+        if (sheet > 0) sheet(c);
         if (power && !picker) postInvalidateDelayed(50);   // kedip RGB
         if (lastPad >= 0 && System.currentTimeMillis() - hit[lastPad] < 950) postInvalidateDelayed(16);
         if (power) for (int i = 0; i < 12; i++) if (System.currentTimeMillis() - hit[i] < SWING_MS) { postInvalidateDelayed(16); break; }
@@ -457,9 +538,14 @@ final class DrumView extends View {
         float x = (e.getX() - dx) / scale + 170, y = (e.getY() - dy) / scale + 85;
                 int act = e.getAction();
         boolean held = act == MotionEvent.ACTION_DOWN || act == MotionEvent.ACTION_MOVE;
-        float k = picker || fullMode ? 1 : PANEL;
+        float k = picker || sheet > 0 || fullMode ? 1 : PANEL;
         px = held ? 170 + (x - 170) / k : -1; py = held ? 85 + (y - 85) / k : -1;
         invalidate();
+        if (sheet > 0) {
+            if (act == MotionEvent.ACTION_UP && closeBox().contains(x, y)) { sheet = 0; save(); }
+            else slide(x, y);
+            return true;
+        }
         if (picker) {
             if (e.getAction() == MotionEvent.ACTION_UP) {
                 for (int i = 0; i < KITS.length; i++)
@@ -499,20 +585,27 @@ final class DrumView extends View {
         float h = lcdHalf(), m = mid();
         if (Math.hypot(x - powerX(), y - POWER_Y) < 24) {
             power = !power;
+            if (!power) { stopSong(); metro = false; removeCallbacks(click); }
             getContext().getSharedPreferences("alto", 0).edit().putBoolean("power", power).apply();
             if (!power) { lastPad = -1; java.util.Arrays.fill(history, 0); java.util.Arrays.fill(hit, 0); }
             performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
         } else if (gearBox().contains(x, y)) onSettings.run();
         else if (power && Math.abs(x - m) < h && y > 90 && y < 282) {
-            if (y > 118 && y < 155 && x < m - h + 80) choose(kit - 1);
+            if (y < 118 && x > m) { metro = !metro; removeCallbacks(click); if (metro) click.run(); }
+            else if (y > 118 && y < 155 && x < m - h + 80) choose(kit - 1);
             else if (y > 118 && y < 155 && x > m + h - 80) choose(kit + 1);
             else if (y > 118 && y < 155) picker = true;
             else if (y > 240) onConnect.run();
         } else for (int i = 0; i < 10; i++) if (key(i).contains(x, y)) {
             if (i == 1) picker = true;
-            else if (i == 0 && power) fullMode = true;
-            else if (i == 0) Toast.makeText(getContext(), "Nyalakan power dulu", Toast.LENGTH_SHORT).show();
-            else Toast.makeText(getContext(), "Fitur ini belum tersedia", Toast.LENGTH_SHORT).show();
+            else if (!power) Toast.makeText(getContext(), "Nyalakan power dulu", Toast.LENGTH_SHORT).show();
+            else if (i == 0) fullMode = true;
+            else if (i == 2) sheet = 1;
+            else if (i == 3) sheet = 2;
+            else if (i == 5) sheet = 3;
+            else if (i == 6) transport(recording ? 2 : 0);
+            else if (i >= 7) transport(i - 7);
+            else Toast.makeText(getContext(), "MIDI Studio belum tersedia", Toast.LENGTH_SHORT).show();
         }
         invalidate();
     }
