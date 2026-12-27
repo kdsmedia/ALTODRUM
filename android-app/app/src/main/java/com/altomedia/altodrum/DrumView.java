@@ -420,10 +420,10 @@ final class DrumView extends View {
         float env = age < 900 ? 1 - age / 900f : 0;            // 1 saat dipukul, lalu meluruh
         int v = lastPad < 0 ? 0 : vel[lastPad];
         frame.draw(c, l, 90, r, 282);
-        String[] t = {"\u25C0 PREV", "PENUH", "NEXT \u25B6"};
+        String[] labels = {"\u25C0 PREV", "PENUH", "NEXT \u25B6"};
         for (int i = 0; i < 3; i++) {
             RectF b = nav(i);
-            button(c, t[i], b.left, b.top, b.right, b.bottom, false, 0, 0);
+            button(c, labels[i], b.left, b.top, b.right, b.bottom, false, 0, 0);
         }
         if (!power) return;
 
