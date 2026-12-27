@@ -18,10 +18,6 @@ final class Audio implements Runnable {
     private Thread thread;
     private int rr;                                 // round-robin (jika ada varian)
 
-    // Kick Real Drum khas per kit (kit Electronic memakai sintesis).
-    private static final String[] KIT_KICK = {
-            "kick2", "hard/kick", "kick10", "kick1", "kick5", "kick7", null, "kick8", "kick9", "kick6"};
-
     android.content.res.AssetManager assets;
 
     /** Baca WAV (PCM 8/16/24-bit atau float32, mono/stereo), resample ke rate + tuning. */
@@ -139,17 +135,13 @@ final class Audio implements Runnable {
             b[11] = new float[][]{metal(.6f * len, tune * 1.5f)};
             return b;
         }
-        // Kit akustik: set sampel Real Drum asli, tanpa pitch-shift.
-        String folder = (k == 1 || k == 2) ? "hard" : "std";
-        String[] inst = {"kick", "snare", "tom1", "tom2", "tom3", "floor", "closehh", "openhh", "crashl", "ride", "crashr", "crashm"};
-        String kick = KIT_KICK[k];
-        for (int pad = 0; pad < 12; pad++) {
-            String src = folder;
-            // Tom/ride Hard Rock sangat panjang/pelan; pakai versi Standard agar konsisten.
-            if (folder.equals("hard") && (inst[pad].startsWith("tom") || inst[pad].equals("ride"))) src = "std";
-            String name = pad == 0 ? (kick != null ? kick : folder + "/kick") : src + "/" + inst[pad];
-            b[pad] = new float[][]{sample(name, 1f, 1f)};
-        }
+        // Kit akustik: set sampel Real Drum per kit. Cymbal generik dari std/hard.
+        String gen = (k == 1 || k == 2) ? "hard" : "std";
+        String dir = "k" + k;
+        String[] path = {
+                dir + "/kick", dir + "/snare", dir + "/tom1", dir + "/tom2", dir + "/tom3", dir + "/floor",
+                gen + "/closehh", gen + "/openhh", dir + "/crash", "std/ride", gen + "/crashr", gen + "/crashm"};
+        for (int pad = 0; pad < 12; pad++) b[pad] = new float[][]{sample(path[pad], 1f, 1f)};
         return b;
     }
 
