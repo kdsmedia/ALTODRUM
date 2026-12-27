@@ -1,17 +1,16 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.30",
-  "version_code": 30,
+  "version_name": "0.1.32",
+  "version_code": 32,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "babc341e9148f62803522efd99eae0c48523b8fded7b24d7e1d7848fce1cc242",
+  "sha256": "73603996d1ab6415ab128e6573a54e4d07973e3615f9efbc695a011facd676f0",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Pad jauh lebih besar dan rapat",
-    "Aplikasi terbuka di tampilan drum penuh; tombol MENU membuka panel"
+    "Suara drum akustik asli (rekaman Virtuosity Drums, CC0)"
   ]
 }

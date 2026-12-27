@@ -1,6 +1,6 @@
 {
-  "versionCode": 30,
-  "versionName": "0.1.30",
+  "versionCode": 32,
+  "versionName": "0.1.32",
   "date": "2026-12-27",
-  "changelog": "Pad jauh lebih besar dan rapat\nAplikasi terbuka di tampilan drum penuh; tombol MENU membuka panel"
+  "changelog": "Suara drum akustik asli (rekaman Virtuosity Drums, CC0)"
 }
