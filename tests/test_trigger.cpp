@@ -1,5 +1,6 @@
 #include <cassert>
 #include <cstdio>
+#include <initializer_list>
 #include "../esp32-firmware/include/trigger.h"
 int main() {
   for (uint32_t base : {0u, 0xFFFFF000u}) {  // termasuk saat micros() berputar
