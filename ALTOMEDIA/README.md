@@ -4,8 +4,7 @@ Folder penyimpanan berkas rilis ALTO DRUM.
 
 - `apk/` : berkas APK
 - `aab/` : berkas AAB
-- `keystore/` : tempat lokal untuk JKS/keystore (tidak ikut ke Git)
+- `keystore/` : berkas JKS/keystore
 - `lainnya/` : berkas pendukung
 
-**Jangan unggah keystore atau kata sandinya.** Repo ini publik.
-Simpan cadangannya di tempat privat.
+**Jangan unggah kata sandi keystore.** JKS di repo publik bisa diunduh siapa saja.
