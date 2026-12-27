@@ -124,10 +124,10 @@ def kick(name, r):
     a = Art(w, h)
     cx, cy = w / 2, r + 30
     a.shadow(cx, cy + r - 6, r + 12, 14, 200)
-    for k in range(24, 0, -1):                            # badan ke belakang
+    for k in range(12, 0, -1):                            # badan ke belakang
         d = a.ell(cx, cy - k, r - k * .1, r - k * .1)
         n = np.clip((a.x - cx) / r, -1, 1)
-        light = .25 + .6 * np.clip(np.cos(np.arcsin(n) + .5), 0, 1) - k * .006
+        light = .25 + .6 * np.clip(np.cos(np.arcsin(n) + .5), 0, 1) - k * .012
         a.paint(d, np.array([150, 16, 32], np.float32) * light[..., None])
     q = np.arctan2(a.y - cy, a.x - cx)
     hoop = .62 + .5 * np.maximum(0, np.cos(q + 2.1)) ** 3 + .22 * np.maximum(0, np.cos(q - .9)) ** 10
@@ -138,7 +138,7 @@ def kick(name, r):
     v = v + rng.normal(0, 1.4, a.x.shape)
     a.paint(a.ell(cx, cy, r - 14, r - 14), np.stack([v, v * 1.02, v * 1.1], -1))
     d = ImageDraw.Draw(a.img)
-    for text, size, y, color in (('ALTO', 32, -12, (236, 238, 242)), ('ALTOMEDIA INDONESIA', 9, 14, (150, 156, 166))):
+    for text, size, y, color in (('ALTO', 27, -14, (236, 238, 242)), ('ALTOMEDIA INDONESIA', 8, 9, (150, 156, 166))):
         font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', size * SS)
         d.text((cx * SS, (cy + y) * SS), text, font=font, fill=color + (255,), anchor='mm')
     for t in np.linspace(0, 2 * np.pi, 11)[:-1] - np.pi / 2:
@@ -168,15 +168,14 @@ def hardware():
         a.tube([(x, top), (x, foot - 46)], 9)
         a.tube([(x, foot - 118), (x, foot - 104)], 14)
 
-    stand(235, 80, 330)                                    # crash
-    stand(945, 100, 345)                                   # ride
-    stand(125, 185, 405, 54)                               # hi-hat
-    stand(340, 320, 418, 52)                               # snare
-    a.tube([(565, 215), (565, 172), (500, 165)], 9)        # pemegang tom
-    a.tube([(565, 172), (628, 165)], 9)
-    a.tube([(792, 232), (728, 262), (690, 286)], 8)        # pemegang tom 3
-    for x, y in ((808, 340), (992, 340), (955, 372)):      # kaki floor tom
-        a.tube([(x, y - 20), (x + (x - 900) * .12, y + 74)], 8)
+    stand(215, 100, 345)                                   # crash
+    stand(950, 115, 360)                                   # ride
+    stand(140, 210, 410, 54)                               # hi-hat
+    stand(372, 345, 420, 52)                               # snare
+    a.tube([(580, 250), (580, 205), (400, 205)], 9)        # pemegang tom
+    a.tube([(580, 205), (760, 205)], 9)
+    for x, y in ((712, 345), (878, 345), (840, 368)):      # kaki floor tom
+        a.tube([(x, y - 14), (x + (x - 795) * .1, y + 56)], 8)
     a.save('kit_hardware')
 
 
@@ -197,13 +196,13 @@ def knob():
     a.save('knob')
 
 
-drum('tom', 84, 52, 52)
-drum('snare', 100, 62, 44)
-drum('floor_tom', 108, 66, 58)
+drum('tom', 82, 48, 44)
+drum('snare', 96, 58, 42)
+drum('floor_tom', 100, 60, 52)
 cymbal('crash', 122, 56)
 cymbal('ride', 138, 62, .5)
 cymbal('hihat_top', 102, 46, -.2)
 cymbal('hihat_bottom', 102, 46, .9)
-kick('kick', 122)
+kick('kick', 98)
 hardware()
 knob()

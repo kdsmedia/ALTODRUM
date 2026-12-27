@@ -1,3 +1,2 @@
-- Layar LCD digabung menjadi satu panel besar
-- Velocity, gelombang, riwayat, dan meter bergerak mengikuti pukulan
-- Status ESP32 dan tempo pindah ke dalam LCD
+- Susunan drum baru: kick di depan, tiga tom di tengah, snare di bawah Tom 1
+- Nama pad kini tercetak seperti sablon

@@ -87,65 +87,63 @@ final class DrumView extends View {
         c.drawBitmap(b, null, dst, art);
     }
 
-    private void tag(Canvas c, String name, float x, float y, int pad, float k) {
-        String t = k > 0 ? name + "  " + vel[pad] : name;
-        p.setTextSize(13); p.setFakeBoldText(true);
-        float half = p.measureText(t) / 2 + 9;
-        p.setColor(k > 0 ? 0xF0087EA4 : 0xC0101216);
-        c.drawRoundRect(x - half, y - 11, x + half, y + 9, 10, 10, p);
-        center(c, t, x, y + 4, 13, WHITE);
+    /** Nama pad seperti sablon: tinta menempel di permukaan, dipipihkan mengikuti perspektifnya. */
+    private void print(Canvas c, String name, float x, float y, float size, float flat, int ink) {
+        c.save(); c.translate(x, y); c.scale(1, flat);
+        center(c, name, 0, size * .35f, size, ink);
+        c.restore();
     }
+
+    private static final int INK = 0xD8262A33, BRASS_INK = 0xCC3A2804;
 
     private void drum(Canvas c, Bitmap b, float x, float y, float rx, float ry, float anchorY, int pad) {
         float k = glow(pad), down = 4 * k;
         sprite(c, b, x, y + down, b.getWidth() / 4f, anchorY);
         if (k > 0) oval(c, x, y + down, rx - 8, ry - 6, ((int) (150 * k) << 24) | 0x3FD2FF);
-        tag(c, NAMES[pad], x, y + down + ry * .36f, pad, k);
+        print(c, NAMES[pad], x, y + down + ry * .22f, 17, ry / rx + .12f, INK);
     }
 
-    private void cymbal(Canvas c, Bitmap b, float x, float y, float rx, float ry, float anchorY, int pad) {
+    private void cymbal(Canvas c, Bitmap b, float x, float y, float rx, float ry, float anchorY, int pad, String name) {
         float k = glow(pad);
         c.save();
         c.rotate((float) Math.sin((System.currentTimeMillis() - hit[pad]) / 28.0) * 5 * k, x, y);
         sprite(c, b, x, y, b.getWidth() / 4f, anchorY);
         if (k > 0) oval(c, x, y, rx, ry, ((int) (120 * k) << 24) | 0x7FE3FF);
+        if (name != null) print(c, name, x, y + ry * .56f, 17, .7f, BRASS_INK);
         c.restore();
     }
 
-    /** Set drum dari sudut pandang drummer, pada panggung 1160 x 430. */
+    /** Set drum dari sudut pandang drummer, pada panggung 1160 x 430. Kick digambar terakhir: paling depan. */
     private void kit(Canvas c) {
         float s = Math.min((1004 + ex) / 1160f, (435 + ey) / 430f);
         c.save();
         c.translate(170 + (1004 + ex - 1160 * s) / 2, 135 + (435 + ey - 430 * s) / 2);
         c.scale(s, s);
         sprite(c, hardware, 0, 0, 0, 0);
-        cymbal(c, crash, 235, 95, 122, 56, 64, 8);
-        cymbal(c, ride, 945, 112, 138, 62, 70, 9);
-        tag(c, "CRASH", 235, 128, 8, glow(8));
-        tag(c, "RIDE", 945, 150, 9, glow(9));
+        cymbal(c, crash, 215, 112, 122, 56, 64, 8, "CRASH");
+        cymbal(c, ride, 950, 128, 138, 62, 70, 9, "RIDE");
 
-        float k = glow(0);
-        sprite(c, kick, 565, 300, 152, 152);
-        if (k > 0) {
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4 + 8 * k); p.setColor(((int) (230 * k) << 24) | 0x3FD2FF);
-            c.drawOval(565 - 108, 300 - 108, 565 + 108, 300 + 108, p);
-            p.setStyle(Paint.Style.FILL);
-        }
-        tag(c, "KICK", 565, 362, 0, k);
-
-        drum(c, tom, 468, 158, 84, 52, 64, 2);
-        drum(c, tom, 662, 158, 84, 52, 64, 3);
-        drum(c, tom, 800, 222, 84, 52, 64, 4);
+        // tiga tom sejajar di tengah
+        drum(c, tom, 392, 172, 82, 48, 60, 2);
+        drum(c, tom, 580, 172, 82, 48, 60, 3);
+        drum(c, tom, 768, 172, 82, 48, 60, 4);
 
         // hi-hat: satu tiang, piringan atas = input 1, piringan bawah = input 2
-        cymbal(c, hatBottom, 125, 218, 102, 46, 54, 7);
-        cymbal(c, hatTop, 125, 196, 102, 46, 54, 6);
-        line(c, 125, 138, 125, 188, 4, 0xFFC9D0D8);
-        float k1 = glow(6), k2 = glow(7);
-        tag(c, k1 > 0 ? "HI-HAT 1" : k2 > 0 ? "HI-HAT 2" : "HI-HAT", 125, 278, k1 > 0 ? 6 : 7, Math.max(k1, k2));
+        cymbal(c, hatBottom, 140, 240, 102, 46, 54, 7, null);
+        cymbal(c, hatTop, 140, 218, 102, 46, 54, 6, "HI-HAT");
+        line(c, 140, 160, 140, 210, 4, 0xFFC9D0D8);
 
-        drum(c, snare, 340, 298, 100, 62, 74, 1);
-        drum(c, floorTom, 925, 296, 108, 66, 78, 5);
+        drum(c, snare, 372, 318, 96, 58, 70, 1);
+        drum(c, floorTom, 795, 314, 100, 60, 72, 5);
+
+        float k = glow(0);
+        sprite(c, kick, 580, 328, 128, 128);
+        if (k > 0) {
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4 + 7 * k); p.setColor(((int) (230 * k) << 24) | 0x3FD2FF);
+            c.drawOval(580 - 85, 328 - 85, 580 + 85, 328 + 85, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+        print(c, NAMES[0], 580, 328 + 42, 18, 1, 0xFFDDE1E7);
         c.restore();
     }
 
