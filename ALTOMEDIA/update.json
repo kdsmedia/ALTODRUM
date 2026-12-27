@@ -1,6 +1,6 @@
 {
-  "versionCode": 11,
-  "versionName": "0.1.11",
+  "versionCode": 12,
+  "versionName": "0.1.12",
   "date": "2026-12-27",
-  "changelog": "Tampilan set drum 3D baru dengan posisi seperti drum fisik\nPotensio 3D\nAnimasi saat pad dipukul"
+  "changelog": "Layar LCD digabung menjadi satu panel besar\nVelocity, gelombang, riwayat, dan meter bergerak mengikuti pukulan\nStatus ESP32 dan tempo pindah ke dalam LCD"
 }
