@@ -158,8 +158,37 @@ final class Audio implements Runnable {
                     sample("src/" + pool[pad] + "_" + (idx[0] + 1), tune[pad], 1f),
                     sample("src/" + pool[pad] + "_" + (idx[1] + 1), tune[pad], 1f),
                     sample("src/" + pool[pad] + "_" + (idx[2] + 1), tune[pad], 1f)};
+            if (pad == 0) {
+                for (int v = 0; v < b[0].length; v++) b[0][v] = kick(b[0][v]);
+            }
         }
         return b;
+    }
+
+    /** Kick: buang click/desis tinggi, lalu tambah sub-bass dan body agar tidak snare-like. */
+    private float[] kick(float[] s) {
+        if (s == null) s = new float[0];
+        int n = Math.max(s.length, (int) (rate * .42f));
+        float[] o = new float[n];
+        float a = (float) (1 - Math.exp(-2 * Math.PI * 240 / rate));
+        float lp1 = 0, lp2 = 0;
+        double sub = 0, body = 0;
+        for (int i = 0; i < n; i++) {
+            float x = i < s.length ? s[i] : 0;
+            lp1 += a * (x - lp1);
+            lp2 += a * (lp1 - lp2);
+            float t = i / (float) rate;
+            float env = (float) Math.exp(-5 * t / .42f);
+            float subF = 48 + 42 * (float) Math.exp(-t * 30);
+            float bodyF = 95 + 35 * (float) Math.exp(-t * 25);
+            sub += 2 * Math.PI * subF / rate;
+            body += 2 * Math.PI * bodyF / rate;
+            o[i] = lp2 * 1.2f + env * (.55f * (float) Math.sin(sub) + .25f * (float) Math.sin(body));
+        }
+        float peak = 0;
+        for (float v : o) peak = Math.max(peak, Math.abs(v));
+        if (peak > 0) for (int i = 0; i < n; i++) o[i] *= .95f / peak;
+        return o;
     }
 
     /** Badan drum: sinus yang nadanya turun, ditambah derau. */
