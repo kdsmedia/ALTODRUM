@@ -283,7 +283,10 @@ final class Audio implements Runnable {
                 float d = echo[0][e];
                 echo[0][e] = dry + d * .4f;
                 float y = (dry + wet * k[2] * .6f + d * k[3] * .5f + click * .5f) * k[0];
-                buf[i] = (short) (32000 * y / (1 + Math.abs(y) * .4f) / 1.2f * (Math.abs(y) > 2 ? 2 / Math.abs(y) : 1));
+                // Makeup gain + soft limiter: raw samples are low level, but
+                // tanh keeps peaks below full scale without hard clipping.
+                float mixOut = (float) Math.tanh(y * 4f) * .95f;
+                buf[i] = (short) (32000 * mixOut);
                 if (n == Integer.MAX_VALUE - 1) n = 0;
             }
             if (out.write(buf, 0, frames) < 0) break;

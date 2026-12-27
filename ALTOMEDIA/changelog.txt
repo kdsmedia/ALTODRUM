@@ -9,3 +9,4 @@
 - Splash memakai VideoView dengan z-order on top agar video tidak tertutup lapisan hitam
 - Splash video memenuhi seluruh layar (center-crop), tidak menyisakan hitam di kanan
 - Kick lebih bass: low-pass 240 Hz + sub-bass + body, tidak lagi snare-like
+- Volume output drum dinaikkan (makeup gain 4x + soft limiter), tidak lagi pelan
