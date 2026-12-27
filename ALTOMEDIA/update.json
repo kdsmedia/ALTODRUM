@@ -1,6 +1,6 @@
 {
-  "versionCode": 26,
-  "versionName": "0.1.26",
+  "versionCode": 28,
+  "versionName": "0.1.28",
   "date": "2026-12-27",
-  "changelog": "Suara drum (sintesis) untuk 10 kit\nMixer, efek reverb/delay, sensitivitas trigger\nRekam, putar, stop, dan metronome"
+  "changelog": "Mendukung 12 sensor (Crash 2 dan Splash), perlu firmware ESP32 versi 2"
 }

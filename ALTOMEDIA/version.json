@@ -1,18 +1,16 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.26",
-  "version_code": 26,
+  "version_name": "0.1.28",
+  "version_code": 28,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "a99bebb370ae10ad660d0bc74df5ae1ffdfdba3206661179cf50aaaf8cca918f",
+  "sha256": "5e346e1a745ae7eafc45b36479419796ff74d68f19dccef920e21e82d757d12d",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Suara drum (sintesis) untuk 10 kit",
-    "Mixer, efek reverb/delay, sensitivitas trigger",
-    "Rekam, putar, stop, dan metronome"
+    "Mendukung 12 sensor (Crash 2 dan Splash), perlu firmware ESP32 versi 2"
   ]
 }
