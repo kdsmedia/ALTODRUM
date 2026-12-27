@@ -85,4 +85,72 @@ public class CoreTest {
         assertEquals(Trigger.DEF_CURVE, t.pad(0).curve, 1e-6);
         assertEquals(Trigger.DEF_THRESHOLD, t.pad(0).threshold);
     }
+
+    private static void ascii(java.io.ByteArrayOutputStream o, String s) {
+        for (int i = 0; i < s.length(); i++) o.write(s.charAt(i));
+    }
+
+    private static void le(java.io.ByteArrayOutputStream o, int v, int n) {
+        for (int i = 0; i < n; i++) o.write((v >> (8 * i)) & 255);
+    }
+
+    private static byte[] wav(int fmt, int ch, int rate, int bits, byte[] data) {
+        int ba = ch * bits / 8;
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+        ascii(o, "RIFF");
+        le(o, 36 + data.length, 4);
+        ascii(o, "WAVE");
+        ascii(o, "fmt ");
+        le(o, 16, 4);
+        le(o, fmt, 2);
+        le(o, ch, 2);
+        le(o, rate, 4);
+        le(o, rate * ba, 4);
+        le(o, ba, 2);
+        le(o, bits, 2);
+        ascii(o, "data");
+        le(o, data.length, 4);
+        o.write(data, 0, data.length);
+        return o.toByteArray();
+    }
+
+    @Test public void decodeWavPcm16Mono() {
+        short[] v = {0, 1000, -1000, 16384, -16384};
+        byte[] data = new byte[v.length * 2];
+        for (int i = 0; i < v.length; i++) {
+            data[2 * i] = (byte) v[i];
+            data[2 * i + 1] = (byte) (v[i] >> 8);
+        }
+        float[] o = Audio.decodeWav(wav(1, 1, 44100, 16, data), 44100, 1f, 1f);
+        assertEquals(4, o.length);
+        assertEquals(0, o[0], 1e-4);
+        assertEquals(1000 / 32768f, o[1], 1e-4);
+        assertEquals(16384 / 32768f, o[3], 1e-4);
+    }
+
+    @Test public void decodeWavFloat32StereoDownmix() {
+        float[] l = {0.5f, -0.5f, 0.25f};
+        byte[] data = new byte[l.length * 2 * 4];
+        for (int i = 0; i < l.length; i++) {
+            for (int c = 0; c < 2; c++) {
+                int bits = Float.floatToIntBits(c == 0 ? l[i] : 0.5f * l[i]);
+                for (int b = 0; b < 4; b++) data[(i * 2 + c) * 4 + b] = (byte) (bits >> (8 * b));
+            }
+        }
+        float[] o = Audio.decodeWav(wav(3, 2, 44100, 32, data), 44100, 1f, 1f);
+        assertEquals(2, o.length);
+        assertEquals(0.375f, o[0], 1e-4);   // rata-rata L,R
+        assertEquals(-0.375f, o[1], 1e-4);
+    }
+
+    @Test public void decodeWavPitchDoublesSpeed() {
+        short[] v = {0, 1000, 2000, 3000, 4000};
+        byte[] data = new byte[v.length * 2];
+        for (int i = 0; i < v.length; i++) {
+            data[2 * i] = (byte) v[i];
+            data[2 * i + 1] = (byte) (v[i] >> 8);
+        }
+        float[] o = Audio.decodeWav(wav(1, 1, 44100, 16, data), 44100, 2f, 1f);
+        assertEquals(2, o.length);
+    }
 }

@@ -1,2 +1,7 @@
-Sampel drum: Virtuosity Drums (Versilian Studios), lisensi CC0 1.0.
+Sampel drum lama (snare, tom, hi-hat, crash, ride):
+Virtuosity Drums (Versilian Studios), lisensi CC0 1.0.
 https://github.com/sfzinstruments/virtuosity_drums
+
+Sampel kick (kick1.wav - kick10.wav):
+Berasal dari paket "Kick.zip" yang disediakan pengembang. Sumber/lisensi
+belum dicatat di repo; konfirmasi hak penggunaan sebelum rilis publik.

@@ -4,7 +4,7 @@ import android.media.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-/** Sound engine: suara drum disintesis per kit, dicampur di satu thread. */
+/** Sound engine: sampel & sintesis drum dicampur di satu thread. Kick memakai 10 velocity layer. */
 final class Audio implements Runnable {
     static final int CLICK = 12;
     final int rate = AudioTrack.getNativeOutputSampleRate(AudioManager.STREAM_MUSIC);
@@ -12,34 +12,85 @@ final class Audio implements Runnable {
     float[] knob;                                  // master, drum, reverb, delay
     final float[] mix = new float[12];
     private final ConcurrentLinkedQueue<float[]> queue = new ConcurrentLinkedQueue<>();
-    private volatile float[][] bank;
+    private volatile float[][][] bank;              // bank[pad][varian][sampel]
     private volatile int gen;                       // penjaga agar kit yang terakhir dipilih menang
     private volatile boolean running;
     private Thread thread;
+    private static final int KICK_LAYERS = 10;
+    private int rr;                                 // round-robin kick
 
     android.content.res.AssetManager assets;
 
-    /** WAV mono 16-bit 44,1 kHz (header 44 byte), disetel nadanya dan dipendekkan. */
+    /** Baca WAV (PCM 8/16/24-bit atau float32, mono/stereo), resample ke rate + tuning. */
     private float[] sample(String name, float tune, float len) {
         try (java.io.InputStream in = assets.open("drum/" + name + ".wav")) {
             java.io.ByteArrayOutputStream all = new java.io.ByteArrayOutputStream();
             byte[] tmp = new byte[8192];
             for (int n; (n = in.read(tmp)) > 0; ) all.write(tmp, 0, n);
-            byte[] d = all.toByteArray();
-            int count = (d.length - 44) / 2;
-            double step = 44100.0 * tune / rate;
-            float[] o = new float[(int) ((count - 1) / step * Math.min(1, len))];
-            for (int i = 0; i < o.length; i++) {
-                double p = i * step;
-                int j = (int) p, a = 44 + 2 * j;
-                float x = (short) ((d[a] & 255) | (d[a + 1] << 8)), y = (short) ((d[a + 2] & 255) | (d[a + 3] << 8));
-                float fade = Math.min(1, (o.length - i) / (o.length * .2f));
-                o[i] = (float) ((x + (y - x) * (p - j)) / 32768 * fade);
-            }
-            return o;
+            return decodeWav(all.toByteArray(), rate, tune, len);
         } catch (java.io.IOException e) {
             return new float[0];
         }
+    }
+
+    /** Dekode WAV lalu ubah ke mono pada `outRate` dengan faktor nada `tune`. */
+    static float[] decodeWav(byte[] d, int outRate, float tune, float len) {
+        if (d.length < 44 || d[0] != 'R' || d[1] != 'I' || d[2] != 'F' || d[3] != 'F') return new float[0];
+        int fmt = -1, ch = 1, fileRate = 44100, bits = 16, dataOff = -1, dataLen = 0;
+        for (int i = 12; i + 8 <= d.length; ) {
+            int sz = (d[i + 4] & 255) | ((d[i + 5] & 255) << 8) | ((d[i + 6] & 255) << 16) | ((d[i + 7] & 255) << 24);
+            if (sz < 0) break;
+            int body = i + 8;
+            if (d[i] == 'f' && d[i + 1] == 'm' && d[i + 2] == 't' && d[i + 3] == ' ') {
+                fmt = (d[body] & 255) | ((d[body + 1] & 255) << 8);
+                ch = (d[body + 2] & 255) | ((d[body + 3] & 255) << 8);
+                fileRate = (d[body + 4] & 255) | ((d[body + 5] & 255) << 8) | ((d[body + 6] & 255) << 16) | ((d[body + 7] & 255) << 24);
+                bits = (d[body + 14] & 255) | ((d[body + 15] & 255) << 8);
+            } else if (d[i] == 'd' && d[i + 1] == 'a' && d[i + 2] == 't' && d[i + 3] == 'a') {
+                dataOff = body;
+                dataLen = Math.min(sz, d.length - body);
+            }
+            i = body + sz + (sz & 1);
+        }
+        int bytes = bits / 8;
+        if (fmt < 0 || dataOff < 0 || ch < 1 || fileRate < 1 || bytes < 1) return new float[0];
+        int frames = dataLen / (ch * bytes);
+        if (frames < 2) return new float[0];
+        double step = (double) fileRate * tune / outRate;
+        int outLen = (int) ((frames - 1) / step * Math.min(1f, len));
+        if (outLen < 1) outLen = 1;
+        float[] o = new float[outLen];
+        for (int k = 0; k < outLen; k++) {
+            double p = k * step;
+            int j = Math.min((int) p, frames - 1), j2 = Math.min(j + 1, frames - 1);
+            float a = mixFrame(d, dataOff, j, ch, bytes, fmt, bits);
+            float b = mixFrame(d, dataOff, j2, ch, bytes, fmt, bits);
+            float fade = Math.min(1f, (outLen - k) / (outLen * .2f));
+            o[k] = (a + (b - a) * (float) (p - j)) * fade;
+        }
+        return o;
+    }
+
+    private static float mixFrame(byte[] d, int base, int frame, int ch, int bytes, int fmt, int bits) {
+        int off = base + frame * ch * bytes;
+        float sum = 0;
+        for (int c = 0; c < ch; c++) sum += sampleAt(d, off + c * bytes, fmt, bits);
+        return sum / ch;
+    }
+
+    private static float sampleAt(byte[] d, int o, int fmt, int bits) {
+        if (fmt == 3 && bits == 32) {
+            return Float.intBitsToFloat((d[o] & 255) | ((d[o + 1] & 255) << 8) | ((d[o + 2] & 255) << 16) | ((d[o + 3] & 255) << 24));
+        }
+        if (bits == 16) return (short) ((d[o] & 255) | (d[o + 1] << 8)) / 32768f;
+        if (bits == 24) {
+            int v = (d[o] & 255) | ((d[o + 1] & 255) << 8) | ((d[o + 2] & 255) << 16);
+            if ((v & 0x800000) != 0) v |= 0xFF000000;
+            return v / 8388608f;
+        }
+        if (bits == 8) return ((d[o] & 255) - 128) / 128f;
+        if (bits == 32) return ((d[o] & 255) | ((d[o + 1] & 255) << 8) | ((d[o + 2] & 255) << 16) | ((d[o + 3] & 255) << 24)) / 2147483648f;
+        return 0;
     }
 
     Audio() { Arrays.fill(mix, .8f); }
@@ -47,34 +98,49 @@ final class Audio implements Runnable {
     void kit(final int k) {
         final int g = ++gen;
         new Thread(() -> {
-            float[][] b = build(k);
+            float[][][] b = build(k);
             if (g == gen) bank = b;                 // abaikan hasil build yang sudah usang
         }, "kit-build").start();
     }
 
     void play(int pad, int velocity) {
         float g = (float) Math.pow(velocity / 127f, 1.5);
-        queue.add(new float[]{pad, g * (pad == CLICK ? 1 : mix[pad]), 0});
+        int var = 0;
+        float[][][] b = bank;
+        if (b != null && pad >= 0 && pad < b.length && b[pad] != null && b[pad].length > 1) {
+            int cnt = b[pad].length;
+            // velocity memilih lapisan (dalam -> cerah); round-robin menambah variasi
+            int base = (int) Math.round((Math.max(1, Math.min(127, velocity)) - 1) / 126.0 * (cnt - 1));
+            var = Math.min(cnt - 1, Math.max(0, base + (rr++ & 1)));
+        }
+        queue.add(new float[]{pad, var, g * (pad == CLICK ? 1 : mix[pad]), 0});
     }
 
-    private float[][] build(int k) {
+    private float[][][] build(int k) {
         float tune = new float[]{1, .9f, .8f, 1.15f, 1.08f, 1.22f, 1, 1.3f, 1.12f, .96f}[k];
         float len = new float[]{1, 1.15f, 1.3f, .85f, .9f, .75f, .8f, .95f, .9f, 1.1f}[k];
-        float[][] b = new float[13][];
-        b[0] = tone(55 * tune, 120, .35f * len, .05f);
-        b[1] = tone(185 * tune, 60, .22f * len, k == 6 ? .9f : .7f);
-        b[2] = tone(220 * tune, 70, .35f * len, .08f);
-        b[3] = tone(170 * tune, 55, .4f * len, .08f);
-        b[4] = tone(135 * tune, 45, .45f * len, .08f);
-        b[5] = tone(95 * tune, 30, .6f * len, .1f);
-        b[6] = metal(.07f, tune); b[7] = metal(.5f * len, tune);
-        b[8] = metal(1.6f * len, tune * .9f); b[9] = metal(1.8f * len, tune * 1.25f);
-        b[10] = metal(1.4f * len, tune * .75f); b[11] = metal(.6f * len, tune * 1.5f);
-        b[CLICK] = tone(1500, 0, .04f, 0);
+        float[][][] b = new float[13][][];
+        b[0] = new float[][]{tone(55 * tune, 120, .35f * len, .05f)};
+        b[1] = new float[][]{tone(185 * tune, 60, .22f * len, k == 6 ? .9f : .7f)};
+        b[2] = new float[][]{tone(220 * tune, 70, .35f * len, .08f)};
+        b[3] = new float[][]{tone(170 * tune, 55, .4f * len, .08f)};
+        b[4] = new float[][]{tone(135 * tune, 45, .45f * len, .08f)};
+        b[5] = new float[][]{tone(95 * tune, 30, .6f * len, .1f)};
+        b[6] = new float[][]{metal(.07f, tune)};
+        b[7] = new float[][]{metal(.5f * len, tune)};
+        b[8] = new float[][]{metal(1.6f * len, tune * .9f)};
+        b[9] = new float[][]{metal(1.8f * len, tune * 1.25f)};
+        b[10] = new float[][]{metal(1.4f * len, tune * .75f)};
+        b[11] = new float[][]{metal(.6f * len, tune * 1.5f)};
+        b[CLICK] = new float[][]{tone(1500, 0, .04f, 0)};
         if (k != 6) {                              // kit Electronic tetap sintesis
-            String[] file = {"kick", "snare", "htom", "htom", "ltom", "ltom", "hhc", "hho", "crash", "ride", "crash2", "crash"};
-            float[] pitch = {1, 1, 1.12f, .94f, 1.08f, .9f, 1, 1, 1, 1, 1, 1.5f};
-            for (int i = 0; i < 12; i++) b[i] = sample(file[i], pitch[i] * tune, len);
+            String[] file = {"snare", "htom", "htom", "ltom", "ltom", "hhc", "hho", "crash", "ride", "crash2", "crash"};
+            float[] pitch = {1, 1.12f, .94f, 1.08f, .9f, 1, 1, 1, 1, 1, 1.5f};
+            for (int i = 1; i < 12; i++) b[i] = new float[][]{sample(file[i - 1], pitch[i - 1] * tune, len)};
+            // Kick: 10 lapisan velocity dari paling dalam (kick1) ke paling cerah (kick10)
+            float[][] kick = new float[KICK_LAYERS][];
+            for (int v = 0; v < KICK_LAYERS; v++) kick[v] = sample("kick" + (v + 1), tune, len);
+            b[0] = kick;
         }
         return b;
     }
@@ -149,7 +215,7 @@ final class Audio implements Runnable {
         for (int c = 0; c < 4; c++) combs[c] = new float[len[c]];
         int n = 0;
         while (running) {
-            float[][] b = bank;
+            float[][][] b = bank;
             for (float[] v; (v = queue.poll()) != null; ) {
                 if (v[0] == 6) for (Iterator<float[]> it = voices.iterator(); it.hasNext(); ) if (it.next()[0] == 7) it.remove();
                 voices.add(v);
@@ -159,9 +225,9 @@ final class Audio implements Runnable {
                 float dry = 0, click = 0;
                 for (int j = voices.size() - 1; j >= 0; j--) {
                     float[] v = voices.get(j);
-                    float[] s = b == null ? null : b[(int) v[0]];
-                    if (s == null || v[2] >= s.length) { voices.remove(j); continue; }
-                    float x = s[(int) v[2]++] * v[1];
+                    float[] s = b == null ? null : b[(int) v[0]][(int) v[1]];
+                    if (s == null || v[3] >= s.length) { voices.remove(j); continue; }
+                    float x = s[(int) v[3]++] * v[2];
                     if (v[0] == CLICK) click += x; else dry += x;
                 }
                 dry *= k[1];
