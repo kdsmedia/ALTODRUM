@@ -1,0 +1,502 @@
+======================================================================
+ALTO DRUM - TUTORIAL PERAKITAN ESP32 + PIEZO
+Android (USB OTG) -> ESP32 -> 12 input piezo
+======================================================================
+Dokumen : TUTORIAL_ESP32_PIEZO.txt
+Board   : ESP32 WROOM-32 DevKit V1 (30 atau 38 pin)
+Firmware: v2  |  Protokol: v1  |  Baud: 921600  |  Input: 12
+Repo    : https://github.com/kdsmedia/ALTODRUM
+======================================================================
+
+
+0. RINGKASAN SISTEM
+----------------------------------------------------------------------
+Alur data:
+
+  Piezo dipukul
+      -> rangkaian proteksi input
+      -> ADC ESP32 (12-bit, 0..4095)
+      -> firmware mendeteksi puncak (peak)
+      -> paket USB serial 12 byte
+      -> aplikasi Android AltoDrum
+      -> suara drum diputar di Android
+
+Pembagian tugas:
+- ESP32  : membaca piezo, menghitung peak, mengirim paket. Tidak memutar suara.
+- Android: menerima paket, menghitung velocity, memutar sampel, menampilkan UI.
+
+Sambungan: kabel USB OTG dari HP ke port USB ESP32.
+Tidak perlu WiFi. Bluetooth ESP32 juga tidak dipakai (ADC2 membutuhkan
+WiFi/BT mati). Firmware tidak menyalakan WiFi/BT.
+
+PENTING:
+- Piezo TIDAK boleh disambung langsung ke GPIO ESP32.
+- Piezo dapat menghasilkan tegangan transien tinggi saat dipukul.
+- Rangkaian di bawah adalah titik awal prototipe. WAJIB diukur dengan
+  multimeter/osiloskop sebelum dipakai terus-menerus.
+- Uji satu pad lebih dulu, volume audio rendah.
+
+
+1. DAFTAR KOMPONEN
+----------------------------------------------------------------------
+Wajib:
+- 1x ESP32 WROOM-32 DevKit V1 (30/38 pin)
+- 12x piezo disc (atau 10 piezo fisik; lihat catatan Hi-Hat)
+- 12x resistor 10k 1/4W      (seri ke GPIO)
+- 12x resistor 1M 1/4W       (bleeder/pull-down)
+- 24x dioda Schottky BAT54 / 2x BAT54S per input (clamp)
+  (atau 12x TVS 3.3V sebagai alternatif/pendamping)
+- Kabel, konektor, perfboard/PCB, timah, heatshrink
+- Kabel USB OTG yang mendukung data
+- Multimeter
+
+Sangat disarankan:
+- Osiloskop (untuk melihat puncak piezo)
+- Power bank / OTG hub berdaya jika HP tidak kuat memberi daya
+- Kabel shielded atau twisted pair untuk piezo
+- Busa/double tape untuk memasang piezo ke pad
+
+Catatan jumlah sensor:
+- Firmware dan aplikasi saat ini memakai 12 input.
+- Brief awal menyebut 10 sensor fisik (Hi-Hat memakai 2 piezo).
+- Jika kit Anda hanya punya 10 piezo, input ID 10 (Crash 2) dan ID 11
+  (Splash) boleh dibiarkan: beri resistor 1M dari GPIO ke GND.
+- Jika nanti menambah Crash 2/Splash, tinggal pasang piezo di pin tersebut.
+
+
+2. PETA PIN (HARUS SAMA DENGAN FIRMWARE)
+----------------------------------------------------------------------
+Firmware: esp32-firmware/src/main.cpp
+Dokumen : documentation/hardware-wiring.md
+Pengecekan otomatis: python3 tools/check_esp32_sync.py
+
+  ID | Pad        | GPIO | ADC   | Catatan
+  ---+------------+------+-------+-------------------------------------
+   0 | Kick       | 32   | ADC1  | aman
+   1 | Snare      | 33   | ADC1  | aman
+   2 | Tom 1      | 34   | ADC1  | input-only, tanpa pull-up internal
+   3 | Tom 2      | 35   | ADC1  | input-only, tanpa pull-up internal
+   4 | Tom 3      | 36   | ADC1  | input-only (VP), tanpa pull-up
+   5 | Floor Tom  | 39   | ADC1  | input-only (VN), tanpa pull-up
+   6 | Hi-Hat 1   | 25   | ADC2  | WiFi/BT harus mati
+   7 | Hi-Hat 2   | 26   | ADC2  | WiFi/BT harus mati
+   8 | Crash      | 27   | ADC2  | WiFi/BT harus mati
+   9 | Ride       | 14   | ADC2  | WiFi/BT harus mati
+  10 | Crash 2    | 13   | ADC2  | WiFi/BT harus mati
+  11 | Splash     | 4    | ADC2  | WiFi/BT harus mati
+
+Jangan memakai untuk sensor:
+- GPIO 0, 2, 5, 12, 15 : pin strapping, memengaruhi boot.
+- GPIO 6..11           : terhubung ke flash internal.
+- GPIO 1, 3            : UART0 (debug USB serial).
+- Pin 3V3, GND, VIN    : catu daya, bukan ADC.
+
+GPIO 34, 35, 36, 39 adalah input-only. Tidak ada pull-up/pull-down
+internal, jadi resistor 1M ke GND wajib dipasang.
+
+GPIO 25, 26, 27, 14, 13, 4 adalah ADC2. ADC2 hanya dapat dipakai jika
+WiFi dan Bluetooth ESP32 tidak aktif. Firmware ALTO DRUM tidak
+menyalakan WiFi/BT. Jangan menambahkan WiFi.begin() atau btStart().
+
+Jika memakai board 30 pin: pastikan pin 4, 13, 14, 25, 26, 27, 32, 33,
+34, 35, 36, 39 tersedia di header board Anda.
+
+
+3. RANGKAIAN INPUT PIEZO (SATU KANAL)
+----------------------------------------------------------------------
+Rangkaian prototipe awal:
+
+                    BAT54S / 2x BAT54
+  Piezo (+) ---+---[10k]---+------- GPIO
+               |           |
+             [1M]          +-------|>|---- 3V3   (anoda di GPIO)
+               |           |
+               |           +-------|<|---- GND   (katoda di GPIO)
+               |
+  Piezo (-) ---+-------------------+---- GND
+
+Penjelasan:
+- Piezo (+) : kawat dari bagian tengah kuningan (elektroda dalam).
+- Piezo (-) : kawat dari ring luar kuningan (elektroda luar).
+- 1M        : bleeder dari piezo (+) ke GND. Membuang muatan sisa dan
+              menjaga input tetap rendah saat tidak dipukul.
+- 10k       : resistor seri. Membatasi arus ke GPIO dan mengurangi
+              lonjakan tegangan.
+- Dioda 1   : clamp positif. Anoda di sisi GPIO, katoda ke 3V3.
+              Saat GPIO > 3V3 + Vf, dioda membuang ke rel 3V3.
+- Dioda 2   : clamp negatif. Anoda ke GND, katoda di sisi GPIO.
+              Saat GPIO < GND - Vf, dioda menahan.
+- Gunakan dioda Schottky cepat (BAT54/BAT54S). Periksa datasheet
+  orientasi pin BAT54S karena ada beberapa varian (single/series/common).
+
+PENTING soal tegangan:
+- BAT54 mengklaim ke 3V3 + sekitar 0.3V = sekitar 3.6V. Batas absolut
+  ESP32 sekitar 3.6V, jadi ini masih mepet.
+- Untuk margin lebih aman, tambahkan TVS/Zener 3.3V dari GPIO ke GND
+  (misalnya PESD3V3L1BA atau BZX84C3V3), atau pembagi tegangan.
+- Jangan hanya mengandalkan dioda clamp. Ukur puncak sebenarnya.
+
+Pembagi tegangan opsional (jika puncak terukur terlalu tinggi):
+
+  GPIO ---[10k]---+--- ADC
+                  |
+                [10k]
+                  |
+                 GND
+
+Dengan pembagi ini, tegangan ADC menjadi sekitar setengah. Sinyal juga
+menjadi lebih kecil, jadi threshold/ceiling perlu disesuaikan.
+
+Alternatif proteksi:
+- TVS 3.3V dari GPIO ke GND.
+- Resistor seri 10k tetap dipakai.
+- 1M bleeder tetap dipakai.
+- Untuk jarak jauh, gunakan kabel shielded; sambungkan shield ke GND
+  hanya di sisi ESP32 (hindari ground loop).
+
+JANGAN:
+- Menyambung piezo langsung ke GPIO.
+- Memberi 5V ke GPIO.
+- Memakai pin strapping untuk sensor.
+- Menyalakan WiFi/BT saat memakai ADC2.
+- Menguji dengan volume amplifier tinggi pada percobaan pertama.
+
+
+4. LANGKAH PERAKITAN
+----------------------------------------------------------------------
+Langkah 1 - Siapkan piezo
+- Solder kawat ke elektroda dalam (+) dan ring luar (-).
+- Gunakan kabel lentur; beri heatshrink pada sambungan.
+- Rekatkan piezo ke bagian belakang pad dengan double tape/busa.
+- Pastikan piezo menempel kuat; piezo yang longgar menghasilkan
+  sinyal lemah dan tidak konsisten.
+- Jangan membengkokkan disc piezo secara berlebihan.
+
+Langkah 2 - Buat 12 kanal input
+- Buat satu kanal percobaan dulu (10k + 1M + 2 dioda).
+- Ukur dengan multimeter: tidak ada short antara 3V3, GPIO, dan GND.
+- Setelah kanal percobaan bekerja, buat 11 kanal lainnya.
+- Beri label pada setiap kabel: KICK, SNARE, TOM1, ... SPLASH.
+
+Langkah 3 - Pasang ke ESP32
+- Ikuti tabel pin di bagian 2.
+- Semua piezo (-) dan semua 1M/katoda clamp dihubungkan ke GND yang sama.
+- Semua clamp positif dihubungkan ke 3V3 board.
+- Jangan mencampur GND audio/amplifier dengan GND ESP32 secara sembarangan;
+  gunakan satu titik ground dan hindari ground loop.
+
+Langkah 4 - Input yang belum dipakai
+- Beri resistor 1M dari GPIO ke GND pada input yang belum dipasangi piezo.
+- Ini mencegah input mengambang dan memicu pukulan palsu.
+
+Langkah 5 - Periksa sebelum diberi daya
+- Periksa short 3V3-GND.
+- Periksa polaritas dioda.
+- Periksa semua kabel piezo tidak saling menyentuh.
+- Pasang USB OTG ke HP; ESP32 mendapat daya dari USB.
+
+Langkah 6 - Uji satu pad
+- Buka aplikasi, hubungkan USB, izinkan akses.
+- Pukul pad percobaan pelan, sedang, keras.
+- Lihat status dan grafik peak/velocity di aplikasi.
+- Jika belum ada data, lihat bagian Troubleshooting.
+
+Langkah 7 - Pasang sisanya
+- Ulangi untuk semua pad.
+- Uji crosstalk: pukul satu pad, pastikan pad lain tidak ikut memicu.
+- Jika crosstalk, pisahkan kabel, tambah busa, atau sesuaikan threshold.
+
+
+5. FIRMWARE ESP32
+----------------------------------------------------------------------
+Sumber firmware:
+- esp32-firmware/src/main.cpp
+- esp32-firmware/include/protocol.h
+- esp32-firmware/include/trigger.h
+- esp32-firmware/platformio.ini
+
+Data penting:
+- Firmware version : 2
+- Protocol version : 1
+- Baud             : 921600, 8N1
+- Jumlah sensor    : 12
+- ADC              : 12-bit, attenuation 11dB
+- Trigger default  : threshold 120, window 3000 us, mask 30000 us
+- Paket            : 12 byte, big-endian, CRC-8 poly 0x07
+
+Firmware TIDAK dibuat otomatis oleh aplikasi Android.
+Aplikasi hanya membaca USB serial. Kode firmware ada di repo dan
+dikompilasi otomatis oleh GitHub Actions menjadi:
+  ALTOMEDIA/firmware/AltoDrum-esp32.bin
+
+Cara upload - Opsi A: binary siap pakai (paling mudah)
+- File : ALTOMEDIA/firmware/AltoDrum-esp32.bin
+- Alamat flash : 0x0 (binary sudah digabung: bootloader + partisi + app)
+- Windows (contoh COM5):
+    esptool.py --chip esp32 --port COM5 --baud 921600 write_flash 0x0 ALTOMEDIA/firmware/AltoDrum-esp32.bin
+- Linux (contoh /dev/ttyUSB0):
+    esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 921600 write_flash 0x0 ALTOMEDIA/firmware/AltoDrum-esp32.bin
+- macOS (contoh):
+    esptool.py --chip esp32 --port /dev/cu.usbserial-0001 --baud 921600 write_flash 0x0 ALTOMEDIA/firmware/AltoDrum-esp32.bin
+- Jika gagal, coba turunkan baud ke 460800 atau 115200.
+- Opsional hapus flash dulu:
+    esptool.py --chip esp32 --port COM5 erase_flash
+- Bisa juga memakai ESP32 Flash Download Tool:
+    chip ESP32, file bin di alamat 0x0, mode DIO/DOUT, 40MHz.
+
+Cara upload - Opsi B: build dari source (PlatformIO)
+    pip install platformio
+    pio run -d esp32-firmware
+    pio run -d esp32-firmware -t upload
+- Port dipilih otomatis; jika gagal, tambahkan --upload-port COM5.
+- Monitor serial (hanya untuk debug):
+    pio device monitor -b 921600
+- TUTUP monitor sebelum membuka aplikasi. Jangan biarkan dua program
+  membaca port yang sama.
+
+Cara upload - Opsi C: Arduino IDE
+- Board: "ESP32 Dev Module" (atau board ESP32 WROOM-32 yang sesuai).
+- Upload speed: 921600 (turunkan jika gagal).
+- Buat sketch folder, salin:
+    src/main.cpp -> AltoDrum.ino
+    include/protocol.h
+    include/trigger.h
+- Pastikan include header ditemukan.
+- Jangan menambahkan Serial.print() teks pada mode performa. Port serial
+  dipakai untuk paket biner; teks debug akan merusak aliran data.
+
+CI otomatis:
+- Workflow .github/workflows/build.yml menjalankan PlatformIO.
+- Binary digabung dengan esptool merge_bin.
+- Hasil build di-commit ke ALTOMEDIA/firmware/AltoDrum-esp32.bin.
+- APK dan AAB juga dibuat otomatis di workflow yang sama.
+
+
+6. MENGHUBUNGKAN KE ANDROID (USB OTG)
+----------------------------------------------------------------------
+1. Install APK:
+   - File rilis: ALTOMEDIA/apk/AltoDrum.apk
+   - Atau build sendiri: gradle -p android-app assembleRelease
+2. Sambungkan kabel USB OTG ke HP, lalu ke port USB ESP32.
+3. Saat aplikasi meminta izin USB, pilih "Izinkan".
+4. Status yang benar:
+   "Terhubung (USB OTG) - firmware v2"
+5. Pukul pad. Angka velocity dan grafik akan muncul.
+
+Aplikasi memakai library usb-serial-for-android, sehingga mendukung
+chip USB serial yang umum: CP210x, CH340, FTDI.
+ESP32 DevKit V1 biasanya memakai CP2102 atau CH340.
+
+Jika HP tidak memberi daya cukup:
+- Gunakan OTG hub berdaya (powered hub).
+- Jangan memberi 5V langsung ke pin 3V3 ESP32.
+- ESP32 DevKit V1 biasanya diberi daya lewat port USB-nya.
+
+
+7. KALIBRASI DAN TUNING
+----------------------------------------------------------------------
+Penting: ada DUA threshold yang berbeda.
+
+A. Threshold firmware (fixed di source)
+   File: esp32-firmware/include/trigger.h
+   Default: threshold = 120, window_us = 3000, mask_us = 30000.
+   - threshold: ADC minimum agar dianggap pukulan.
+   - window_us: lama pengamatan untuk mencari peak.
+   - mask_us   : waktu tunggu setelah pukulan (anti double-hit).
+   Jika noise/pantulan sering memicu, edit nilai ini lalu upload ulang.
+
+B. Threshold aplikasi (Trigger Setup)
+   Aplikasi mengatur pemetaan peak -> velocity per pad:
+   - THRESH  : peak minimum untuk velocity.
+   - CEILING : peak yang dianggap pukulan terkeras.
+   - SENS    : sensitivitas.
+   - CURVE   : bentuk kurva velocity.
+   Pengaturan ini TIDAK mengubah threshold deteksi di firmware.
+   Aplikasi tetap menyimpan setelan lokal.
+
+Langkah kalibrasi:
+1. Buka TRIGGER SETUP di aplikasi.
+2. Pilih satu pad.
+3. Diamkan pad; lihat peak/voltage saat idle. Ini noise floor.
+4. Pukul pelan, sedang, keras; catat peak.
+5. Set THRESH di atas noise floor (misalnya 120..300).
+6. Set CEILING mendekati peak pukulan terkeras (misalnya 2500..4000).
+7. Atur SENS/CURVE agar pukulan pelan tetap menghasilkan velocity
+   kecil, dan pukulan keras mendekati 127.
+8. Uji ulang; ulangi untuk semua pad.
+9. Uji crosstalk: pukul satu pad, pastikan pad lain tidak ikut.
+
+Target:
+- Pukulan paling pelan yang diinginkan: velocity sekitar 1..20.
+- Pukulan sedang: sekitar 50..90.
+- Pukulan keras: sekitar 110..127.
+- Tidak ada double-hit saat satu pukulan.
+- Tidak ada pukulan palsu saat diam.
+
+
+8. TROUBLESHOOTING
+----------------------------------------------------------------------
+Gejala: "ESP32 tidak ditemukan. Periksa kabel OTG."
+- Kabel USB hanya charger (tidak ada jalur data). Ganti kabel data.
+- OTG tidak aktif di HP. Cek pengaturan USB/OTG.
+- Board tidak terdeteksi sebagai serial (driver CP210x/CH340).
+- Coba kabel/port lain.
+
+Gejala: izin USB ditolak.
+- Cabut dan sambung ulang; pilih Izinkan.
+- Cek pengaturan izin USB aplikasi di Android.
+- Restart aplikasi.
+
+Gejala: "Terhubung" tetapi tidak ada pukulan.
+- Pastikan firmware v2 ter-upload.
+- Pastikan baud 921600.
+- Pastikan pin sesuai tabel.
+- Pastikan piezo benar-benar menghasilkan sinyal (ukur dengan multimeter
+  AC/oscilloscope saat dipukul).
+- Pastikan threshold firmware tidak terlalu tinggi.
+- Pastikan 1M dan 10k terpasang benar.
+
+Gejala: pukulan palsu saat diam.
+- Pasang 1M pada semua input yang tidak dipakai.
+- Kabel terlalu panjang/berantakan; pendekkan, twisted/shielded.
+- Naikkan threshold firmware (trigger.h) atau perbaiki grounding.
+- Jauhkan dari sumber noise (dimmer, motor, charger murah).
+
+Gejala: double-hit satu pukulan.
+- Naikkan mask_us di firmware (misalnya 40000..60000).
+- Tambah busa/damping mekanik pada pad.
+- Pastikan piezo tidak memantul.
+
+Gejala: velocity selalu kecil.
+- CEILING terlalu tinggi; turunkan.
+- SENS dinaikkan.
+- Piezo kurang menempel; perbaiki mounting.
+- Peak piezo terlalu kecil; cek 10k/1M dan polaritas.
+
+Gejala: velocity selalu 127.
+- CEILING terlalu rendah; naikkan.
+- SENS diturunkan.
+- Puncak piezo terlalu besar; tambah pembagi/TVS.
+- Pastikan tidak ada clamp yang salah polaritas.
+
+Gejala: satu pad mati.
+- Cek kabel piezo dan solder.
+- Tukar piezo dengan kanal yang diketahui bekerja.
+- Cek pin GPIO di firmware dan tabel.
+- Cek 1M/10k/dioda kanal tersebut.
+
+Gejala: ESP32 reset/reboot saat dipukul.
+- Lonjakan piezo mengganggu suplai/GPIO. Periksa clamp dan grounding.
+- Gunakan TVS, perbaiki kabel, jauhkan dari sumber noise.
+- Gunakan OTG hub berdaya.
+- Pastikan tidak ada short 3V3-GND.
+
+Gejala: koneksi putus-putus.
+- Kabel OTG longgar; ganti.
+- Daya HP tidak cukup; pakai hub berdaya.
+- Port USB ESP32 longgar.
+- Kabel data terlalu panjang.
+
+Gejala: ADC2 tidak membaca.
+- WiFi/BT ESP32 aktif. Firmware ini tidak menyalakan WiFi/BT.
+- Jangan menambahkan WiFi.begin()/btStart().
+- Pindahkan sensor ke ADC1 jika tetap bermasalah.
+
+
+9. CHECKLIST VERIFIKASI
+----------------------------------------------------------------------
+[ ] 3V3 dan GND tidak short.
+[ ] Semua piezo (-) ke GND yang sama.
+[ ] Semua 1M terpasang (termasuk input kosong).
+[ ] Semua 10k seri terpasang.
+[ ] Dioda/TVS terpasang dengan polaritas benar.
+[ ] Satu kanal diuji dengan osiloskop/multimeter.
+[ ] Tegangan GPIO tidak melebihi 3.3V saat pukulan terkeras.
+[ ] Firmware v2 ter-upload.
+[ ] Aplikasi menampilkan "Terhubung (USB OTG) - firmware v2".
+[ ] Semua 12 ID merespons pad yang benar.
+[ ] Velocity 1..127 bervariasi sesuai kekuatan.
+[ ] Tidak ada double-hit.
+[ ] Tidak ada pukulan palsu saat diam.
+[ ] Tidak ada crosstalk berlebihan.
+[ ] USB stabil saat bermain cepat.
+
+
+10. KEAMANAN
+----------------------------------------------------------------------
+- Piezo menghasilkan lonjakan tegangan. Selalu pakai resistor seri,
+  bleeder, dan clamp/TVS.
+- Jangan menyambung piezo langsung ke GPIO.
+- Jangan memberi 5V ke GPIO ESP32.
+- Jangan memakai pin strapping untuk sensor.
+- Uji audio pada volume rendah.
+- Gunakan USB OTG hub berdaya jika HP tidak kuat.
+- Hindari ground loop antara HP, ESP32, amplifier, dan catu daya.
+- Jangan menyentuh rangkaian saat daya terhubung.
+- Jika ragu, minta bantuan teknisi/elektronik berpengalaman dan ukur
+  dengan osiloskop.
+
+
+11. TANYA JAWAB
+----------------------------------------------------------------------
+T: Apakah aplikasi otomatis menghasilkan kode ESP32?
+J: Tidak. Firmware adalah source terpisah di esp32-firmware/. Aplikasi
+   hanya membaca USB serial. CI otomatis mengompilasi source menjadi
+   ALTOMEDIA/firmware/AltoDrum-esp32.bin. Ini disengaja agar firmware
+   tidak berubah diam-diam saat aplikasi di-update.
+
+T: Apakah aplikasi sudah sinkron dengan ESP32?
+J: Secara protokol, pin, baud, dan parser: ya. Pemeriksaan otomatis:
+     python3 tools/check_esp32_sync.py
+   Firmware juga punya test C++:
+     g++ -std=c++17 tests/test_protocol.cpp -o /tmp/tp && /tmp/tp
+     g++ -std=c++17 tests/test_trigger.cpp  -o /tmp/tt && /tmp/tt
+   Uji di hardware nyata tetap wajib (lihat checklist).
+
+T: Apakah saya harus upload firmware setiap kali aplikasi update?
+J: Tidak. Update aplikasi Android tidak mengubah firmware ESP32.
+   Upload firmware hanya jika source firmware berubah atau board baru.
+
+T: Bisakah aplikasi mengubah threshold firmware?
+J: Belum. Protokol saat ini hanya HIT dan STATUS. Threshold firmware
+   diubah dengan mengedit trigger.h lalu upload ulang. Threshold di
+   Trigger Setup aplikasi hanya memetakan peak ke velocity.
+
+T: Berapa piezo yang didukung?
+J: Firmware saat ini 12 input. Brief awal 10 sensor fisik; Hi-Hat
+   memakai 2 piezo. Jika hanya 10 piezo, input 10/11 beri 1M ke GND.
+
+
+12. LAMPIRAN
+----------------------------------------------------------------------
+Lokasi file penting:
+- Firmware source      : esp32-firmware/src/main.cpp
+- Header protokol      : esp32-firmware/include/protocol.h
+- Header trigger       : esp32-firmware/include/trigger.h
+- Build config         : esp32-firmware/platformio.ini
+- Binary siap flash    : ALTOMEDIA/firmware/AltoDrum-esp32.bin
+- APK rilis            : ALTOMEDIA/apk/AltoDrum.apk
+- Protokol             : protocol/README.md
+- Wiring Markdown      : documentation/hardware-wiring.md
+- Cek sinkronisasi     : tools/check_esp32_sync.py
+- Workflow CI          : .github/workflows/build.yml
+
+Format paket (12 byte, big-endian):
+  Byte 0     : SYNC = 0xA5
+  Byte 1     : versi protokol = 1
+  Byte 2     : tipe = 1 (HIT) atau 2 (STATUS)
+  Byte 3     : ID sensor 0..11 (STATUS = 0)
+  Byte 4-5   : peak ADC (STATUS = versi firmware)
+  Byte 6-9   : timestamp mikrodetik
+  Byte 10    : nomor urut
+  Byte 11    : CRC-8 poly 0x07 atas byte 1..10
+
+Perintah cepat:
+  python3 tools/check_esp32_sync.py
+  pio run -d esp32-firmware
+  pio run -d esp32-firmware -t upload
+  esptool.py --chip esp32 --port COM5 --baud 921600 write_flash 0x0 ALTOMEDIA/firmware/AltoDrum-esp32.bin
+
+======================================================================
+Selesai. Uji satu pad dulu, ukur tegangannya, baru pasang semuanya.
+======================================================================

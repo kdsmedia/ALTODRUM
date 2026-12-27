@@ -28,6 +28,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - run: python3 tools/check_esp32_sync.py
+      - run: g++ -std=c++17 tests/test_protocol.cpp -o /tmp/test_protocol && /tmp/test_protocol
+      - run: g++ -std=c++17 tests/test_trigger.cpp -o /tmp/test_trigger && /tmp/test_trigger
       - run: pip install platformio==6.1.16 && pio run -d esp32-firmware
       - run: |
           pip install esptool==4.8.1

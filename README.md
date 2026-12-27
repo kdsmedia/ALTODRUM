@@ -1,1 +1,37 @@
 # ALTODRUM
+
+Aplikasi drum elektronik Android + firmware ESP32, terhubung lewat USB OTG.
+
+## Panduan
+- **Tutorial perakitan ESP32 + piezo (TXT):** [TUTORIAL_ESP32_PIEZO.txt](TUTORIAL_ESP32_PIEZO.txt)
+- Wiring ringkas: [documentation/hardware-wiring.md](documentation/hardware-wiring.md)
+- Protokol USB serial: [protocol/README.md](protocol/README.md)
+- Progres: [documentation/progres.md](documentation/progres.md)
+
+## Struktur
+- `android-app/` - aplikasi Android (Java, Gradle)
+- `esp32-firmware/` - firmware ESP32 (PlatformIO/Arduino)
+- `ALTOMEDIA/` - APK, AAB, firmware binary, metadata update
+- `tools/` - generator artwork + pemeriksa sinkronisasi firmware/app
+
+## Build dan verifikasi
+```bash
+# Android (butuh Android SDK)
+gradle -p android-app testDebugUnitTest assembleRelease bundleRelease
+
+# Firmware ESP32
+pio run -d esp32-firmware
+
+# Cek sinkronisasi protokol/pin/baud firmware <-> Android
+python3 tools/check_esp32_sync.py
+
+# Test logika firmware
+g++ -std=c++17 tests/test_protocol.cpp -o /tmp/test_protocol && /tmp/test_protocol
+g++ -std=c++17 tests/test_trigger.cpp  -o /tmp/test_trigger  && /tmp/test_trigger
+```
+
+## Status
+- Build APK/AAB dan firmware dijalankan otomatis oleh GitHub Actions.
+- Sinkronisasi protokol, pin, dan baud diperiksa otomatis.
+- Uji di hardware nyata (12 piezo + ESP32 + HP) masih perlu dilakukan;
+  ikuti checklist di `TUTORIAL_ESP32_PIEZO.txt`.

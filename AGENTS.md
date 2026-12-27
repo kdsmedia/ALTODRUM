@@ -16,6 +16,8 @@ tracks status; `documentation/hardware-wiring.md` maps ESP32 pins.
 - `tests/` — plain C++ tests for protocol + trigger (no framework).
 - `ALTOMEDIA/` — release artifacts + `version.json` consumed by in-app updater.
 - `tools/render_kit.py` — generator for kit artwork and `KitData.java`.
+- `tools/check_esp32_sync.py` — checks firmware protocol/pins/baud against the app.
+- `TUTORIAL_ESP32_PIEZO.txt` — assembly, wiring, firmware upload, calibration.
 
 ## Build & verify
 - Android: `gradle -p android-app testDebugUnitTest assembleRelease bundleRelease`
@@ -23,6 +25,8 @@ tracks status; `documentation/hardware-wiring.md` maps ESP32 pins.
 - Firmware: `pio run -d esp32-firmware`; merged binary via `esptool merge_bin`.
 - C++ tests: `g++ -std=c++17 tests/test_protocol.cpp -o /tmp/t && /tmp/t`
   (same for `test_trigger.cpp`).
+- Sync check: `python3 tools/check_esp32_sync.py` (also runs in CI).
+- Firmware hardware tests are still pending; see `documentation/progres.md`.
 - Without an Android SDK, the app can be compile-checked with
   `javac` against `org.robolectric:android-all` (API 35 equivalent) plus the
   `androidx.core` and `usb-serial-for-android` AARs, and a generated `R` stub.
@@ -36,4 +40,11 @@ tracks status; `documentation/hardware-wiring.md` maps ESP32 pins.
 - Settings live in `SharedPreferences("alto")`; per-pad trigger keys are
   `trigsens/trigthr/trigceil/trigcurve/trigminv/trigmaxv{pad}`.
 - Keep the audio thread (`Audio.run`) free of allocation, locks and UI work.
-- Do not claim features the code does not implement (MIDI Studio is a stub).
+- Keep firmware pins/baud/protocol in sync; run `tools/check_esp32_sync.py`.
+- Firmware threshold/window/mask are fixed in `trigger.h` (120 / 3000us /
+  30000us). App Trigger Setup only maps peak to velocity; it does not
+  change firmware detection.
+- MIDI Studio is implemented (USB/Bluetooth MIDI, program change, clock,
+  velocity curve). Hardware MIDI behavior is not bench-tested.
+- Do not claim hardware-tested behavior; hardware status lives in
+  `documentation/progres.md` and the tutorial checklist.
