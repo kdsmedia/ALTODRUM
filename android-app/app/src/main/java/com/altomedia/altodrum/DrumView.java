@@ -47,6 +47,7 @@ final class DrumView extends View {
         for (int i = 0; i < 4; i++) knob[i] = pr.getFloat("knob" + i, knob[i]);
         audio.knob = knob;
         audio.kit(kit);
+        fullMode = power;                  // layar awal: drum penuh
         try { version = "v" + c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; }
         catch (Exception ignored) { }
     }
@@ -124,8 +125,8 @@ final class DrumView extends View {
     private static final int[] CYMBALS = {10, 11, 8, 9, 7, 6};
 
     /** x, y, radius tiap pad (indeks = ID pad); dua kick memakai KICK2 untuk bass kedua. */
-    private static final float[][] SINGLE = {{405, 342, 95}, {235, 325, 72}, {228, 205, 54}, {337, 155, 60}, {448, 206, 60},
-            {575, 297, 80}, {100, 250, 66}, {100, 372, 62}, {415, 102, 66}, {567, 133, 87}, {122, 143, 78}, {253, 111, 54}};
+    private static final float[][] SINGLE = {{405, 342, 95}, {235, 325, 72}, {222, 228, 56}, {337, 155, 60}, {476, 228, 58},
+            {575, 297, 80}, {100, 240, 62}, {100, 350, 60}, {420, 96, 62}, {582, 126, 78}, {122, 138, 70}, {253, 98, 52}};
     private static final float[][] DOUBLE = {{300, 350, 88}, {390, 265, 64}, {285, 198, 54}, {390, 150, 58}, {495, 198, 54},
             {605, 302, 74}, {140, 252, 62}, {128, 334, 62}, {465, 95, 66}, {590, 140, 82}, {145, 135, 76}, {285, 90, 54}};
     private static final float[] KICK2 = {482, 350, 88};
@@ -204,7 +205,7 @@ final class DrumView extends View {
     private float spread(float x) { return 360 + (x - 360) * fx; }
     private float[][] layout(boolean twin) {
         float[][] src = twin ? DOUBLE : SINGLE, g = new float[src.length][];
-        for (int i = 0; i < src.length; i++) g[i] = new float[]{spread(src[i][0]), src[i][1], src[i][2]};
+        for (int i = 0; i < src.length; i++) g[i] = new float[]{spread(src[i][0]), 237 + (src[i][1] - 237) * .88f, src[i][2] * 1.2f};
         return g;
     }
     private float kitTop() { return fullMode ? 90 : 85 + 197 * PANEL + 3; }
@@ -271,9 +272,9 @@ final class DrumView extends View {
         for (int pad : CYMBALS) cymbal(c, k, pad, g[pad], sample);
     }
 
-    private float kitScale() { return Math.min((1004 + ex) / 660f, (671 + ey - kitTop()) / 415f); }
-    private float kitX() { return 170 + (1004 + ex) / 2 - 360 * kitScale(); }
-    private float kitY() { return (kitTop() + 671 + ey) / 2 - 238 * kitScale(); }
+    private float kitScale() { return Math.min((1004 + ex) / 750f, (671 + ey - kitTop()) / 408f); }
+    private float kitX() { return 170 + (1004 + ex) / 2 - spread(338) * kitScale(); }
+    private float kitY() { return (kitTop() + 671 + ey) / 2 - 242 * kitScale(); }
 
     /** Pad paling atas di titik layar (x, y), atau -1. */
     private int padAt(float x, float y) {
@@ -281,15 +282,18 @@ final class DrumView extends View {
         boolean twin = KitData.TWIN[kit];
         float[][] g = layout(twin);
         int[] order = twin ? new int[]{6, 7, 9, 8, 11, 10, 5, 1, 0, 4, 3, 2} : new int[]{6, 7, 9, 8, 11, 10, 0, 5, 1, 4, 3, 2};
-        for (int pad : order)
-            if (Math.hypot(u - g[pad][0], v - g[pad][1]) <= g[pad][2]
-                    || pad == 0 && twin && Math.hypot(u - KICK2[0], v - KICK2[1]) <= KICK2[2]) return pad;
-        return -1;
+        int best = -1;
+        double near = 1;
+        for (int pad : order) {
+            double d = Math.hypot(u - g[pad][0], v - g[pad][1]) / g[pad][2];
+            if (d <= near) { near = d; best = pad; }
+        }
+        return best;
     }
 
     private void kit(Canvas c) {
         float top = kitTop() - 2;
-        fx = Math.max(1, Math.min(1.35f, ((1004 + ex) / kitScale() - 20) / 640));
+        fx = Math.max(1, Math.min(1.35f, ((1004 + ex) / kitScale() - 190) / 475));
         p.setColor(0xFF121316); c.drawRect(170, top, 1174 + ex, 671 + ey, p);
         c.save(); c.clipRect(170, top, 1174 + ex, 671 + ey);
         for (float x = -600; x < 1180 + ex; x += 16) line(c, x, top, x + 600 + ey, 690 + ey, 5, 0xFF1C1E22);
@@ -300,7 +304,7 @@ final class DrumView extends View {
     }
 
     /** fx yang dipakai di layar utama, untuk sentuhan. */
-    private void useSpread() { fx = Math.max(1, Math.min(1.35f, ((1004 + ex) / kitScale() - 20) / 640)); }
+    private void useSpread() { fx = Math.max(1, Math.min(1.35f, ((1004 + ex) / kitScale() - 190) / 475)); }
 
     /** Kotak pilihan kit ke-i pada layar pemilihan (4 kolom). */
     private RectF cell(int i) {
@@ -516,7 +520,7 @@ final class DrumView extends View {
         if (fullMode) {
             useSpread();
             RectF b = exitBox();
-            button(c, "✕ PANEL", b.left, b.top, b.right, b.bottom, false, 0, 0);
+            button(c, "☰ MENU", b.left, b.top, b.right, b.bottom, false, 0, 0);
             fx = 1;
         } else {
             float real = ex;

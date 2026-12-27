@@ -1,1 +1,2 @@
-- Mendukung 12 sensor (Crash 2 dan Splash), perlu firmware ESP32 versi 2
+- Pad jauh lebih besar dan rapat
+- Aplikasi terbuka di tampilan drum penuh; tombol MENU membuka panel
