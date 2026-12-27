@@ -1,12 +1,12 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.77",
-  "version_code": 77,
+  "version_name": "0.1.78",
+  "version_code": 78,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "063e12310ded9fd0000303f1c82e3f6a33be9b4d7fe3491e9ea8a9b11548976c",
+  "sha256": "0d5ef5baa6105ad9020f689810d02925be16b87d155f4152efd04973a6ca5189",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
@@ -18,6 +18,7 @@
     "Panel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar",
     "Panduan ESP32 dan kebijakan privasi tidak lagi ditampilkan di popup aplikasi; dipindah ke dokumentasi repo",
     "Tombol power dan pengaturan diperbesar; posisi knob disesuaikan agar tetap rapi",
-    "Splashscreen video intro.mp4 (5 detik) saat aplikasi dibuka"
+    "Splashscreen video intro.mp4 (5 detik) saat aplikasi dibuka",
+    "Splash memakai TextureView agar video tidak tertutup lapisan hitam"
   ]
 }
