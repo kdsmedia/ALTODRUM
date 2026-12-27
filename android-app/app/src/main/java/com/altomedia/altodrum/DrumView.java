@@ -25,7 +25,12 @@ final class DrumView extends View {
     private int dragKnob = -1;
     Runnable onConnect, onSettings;
 
-    DrumView(Context c) { super(c); }
+    private String version = "";
+    DrumView(Context c) {
+        super(c);
+        try { version = "v" + c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; }
+        catch (Exception ignored) { }
+    }
 
     void status(String s) { status = s.toUpperCase(); invalidate(); }
 
@@ -100,7 +105,7 @@ final class DrumView extends View {
         text(c, "ALTO DRUM", 187, 118, 27, WHITE, Paint.Align.LEFT);
         box(c, 361, 99, 445, 121, 3, 0xFF30343A, 0xFF22252A);
         center(c, "▲ ALTOMEDIA", 403, 110, 9, WHITE); center(c, "INDONESIA", 408, 119, 7, GREY);
-        text(c, "v1.0", 457, 115, 12, GREY, Paint.Align.LEFT);
+        text(c, version, 457, 115, 12, GREY, Paint.Align.LEFT);
         text(c, "MASTER OUT: -- dB", 953, 115, 12, WHITE, Paint.Align.RIGHT);
         box(c, 961, 97, 1045, 123, 3, 0xFF101214, 0xFF101214);
         for (int k = 0; k < 18; k++) {

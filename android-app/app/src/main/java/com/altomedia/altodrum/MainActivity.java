@@ -35,6 +35,7 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
         view.onConnect = () -> connect(true);
         view.onSettings = () -> InfoMenu.show(this);
         setContentView(view);
+        if (b == null) Updater.check(this, false);
         IntentFilter filter = new IntentFilter(PERMISSION);
         filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);

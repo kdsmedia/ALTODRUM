@@ -8,3 +8,5 @@ Folder penyimpanan berkas rilis ALTO DRUM.
 - `lainnya/` : berkas pendukung
 
 **Jangan unggah kata sandi keystore.** JKS di repo publik bisa diunduh siapa saja.
+- `firmware/AltoDrum-esp32.bin` : firmware gabungan, unggah ke alamat 0x0
+- `update.json`, `changelog.txt` : info popup pembaruan

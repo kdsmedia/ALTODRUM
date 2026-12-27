@@ -1,5 +1,6 @@
 name: Build
 on: [push, workflow_dispatch]
+concurrency: { group: build, cancel-in-progress: false }
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -28,5 +29,31 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install platformio==6.1.16 && pio run -d esp32-firmware
+      - run: |
+          pip install esptool==4.8.1
+          B=esp32-firmware/.pio/build/esp32dev
+          esptool.py --chip esp32 merge_bin -o esp32-firmware/AltoDrum-esp32.bin 0x1000 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin 0x10000 $B/firmware.bin
       - uses: actions/upload-artifact@v4
-        with: { name: altodrum-firmware, path: esp32-firmware/.pio/build/esp32dev/*.bin }
+        with: { name: altodrum-firmware, path: esp32-firmware/AltoDrum-esp32.bin }
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: [android, firmware]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out }
+      - run: |
+          mkdir -p ALTOMEDIA/{apk,aab,firmware}
+          cp out/altodrum-apk/*.apk ALTOMEDIA/apk/AltoDrum.apk
+          cp out/altodrum-aab/*.aab ALTOMEDIA/aab/AltoDrum.aab
+          cp out/altodrum-firmware/*.bin ALTOMEDIA/firmware/AltoDrum-esp32.bin
+          rm -rf out
+          jq -n --arg n "0.1.$GITHUB_RUN_NUMBER" --argjson c "$GITHUB_RUN_NUMBER" --arg d "$(date -u +%F)" --rawfile l ALTOMEDIA/changelog.txt '{versionCode:$c,versionName:$n,date:$d,changelog:$l}' > ALTOMEDIA/update.json
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add ALTOMEDIA
+          git commit -m "Artefak build $GITHUB_RUN_NUMBER [skip ci]"
+          git pull --rebase
+          git push
