@@ -1,6 +1,6 @@
 {
-  "versionCode": 75,
-  "versionName": "0.1.75",
+  "versionCode": 76,
+  "versionName": "0.1.76",
   "date": "2026-12-27",
-  "changelog": "Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas\nMIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve\nTutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)\nTampilan popup pengaturan baru: kartu menu, ikon, dialog teks konsisten\nPanel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar\nPanduan ESP32 dan kebijakan privasi tidak lagi ditampilkan di popup aplikasi; dipindah ke dokumentasi repo\nTombol power dan pengaturan diperbesar; posisi knob disesuaikan agar tetap rapi"
+  "changelog": "Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas\nMIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve\nTutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)\nTampilan popup pengaturan baru: kartu menu, ikon, dialog teks konsisten\nPanel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar\nPanduan ESP32 dan kebijakan privasi tidak lagi ditampilkan di popup aplikasi; dipindah ke dokumentasi repo\nTombol power dan pengaturan diperbesar; posisi knob disesuaikan agar tetap rapi\nSplashscreen video intro.mp4 (5 detik) saat aplikasi dibuka"
 }
