@@ -601,21 +601,21 @@ final class DrumView extends View {
 
     /** Tombol push bulat; saat ON cincinnya berkedip RGB. */
     private void powerButton(Canvas c, float x, float y, float ox, float oy) {
-        boolean down = Math.hypot(px - ox - x, py - oy - y) < 24;
+        boolean down = Math.hypot(px - ox - x, py - oy - y) < 38;
         long now = System.currentTimeMillis();
         int rgb = Color.HSVToColor(new float[]{(now % 3000) * .12f, .9f, 1});
         boolean bright = now / 400 % 2 == 0;
-        if (power) oval(c, x, y, 23, 23, (rgb & 0xFFFFFF) | (bright ? 0x66000000 : 0x22000000));
-        oval(c, x, y, 20, 20, 0xFF101214);
-        oval(c, x, y, 18, 18, power ? (bright ? rgb : (rgb & 0xFFFFFF) | 0x88000000) : 0xFF3A3F46);
-        float cy = y + (down ? 1.5f : power ? .7f : 0);
-        p.setShader(new LinearGradient(0, cy - 14, 0, cy + 14, 0xFFF4F6F8, 0xFF8B939C, Shader.TileMode.CLAMP));
-        c.drawCircle(x, cy, 13.5f, p);
+        if (power) oval(c, x, y, 36, 36, (rgb & 0xFFFFFF) | (bright ? 0x66000000 : 0x22000000));
+        oval(c, x, y, 33, 33, 0xFF101214);
+        oval(c, x, y, 30, 30, power ? (bright ? rgb : (rgb & 0xFFFFFF) | 0x88000000) : 0xFF3A3F46);
+        float cy = y + (down ? 2.0f : power ? 1.0f : 0);
+        p.setShader(new LinearGradient(0, cy - 23, 0, cy + 23, 0xFFF4F6F8, 0xFF8B939C, Shader.TileMode.CLAMP));
+        c.drawCircle(x, cy, 23, p);
         p.setShader(null);
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.2f); p.setColor(power ? 0xFF0091C2 : 0xFF50565E);
-        c.drawArc(x - 6, cy - 6, x + 6, cy + 6, -55, 290, false, p);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3.2f); p.setColor(power ? 0xFF0091C2 : 0xFF50565E);
+        c.drawArc(x - 10, cy - 10, x + 10, cy + 10, -55, 290, false, p);
         p.setStyle(Paint.Style.FILL);
-        line(c, x, cy - 8, x, cy - 1, 2.2f, power ? 0xFF0091C2 : 0xFF50565E);
+        line(c, x, cy - 13, x, cy - 2, 3.2f, power ? 0xFF0091C2 : 0xFF50565E);
     }
 
     /** Setengah lebar LCD (tengah atas). */
@@ -624,7 +624,7 @@ final class DrumView extends View {
     private RectF leftPanel() { return new RectF(174, 90, mid() - lcdHalf() - 4, 282); }
     private RectF rightPanel() { return new RectF(mid() + lcdHalf() + 4, 90, 1170 + ex, 282); }
     private float knobX(int i) { RectF a = rightPanel(); return a.left + 14 + (a.width() - 28) * (i + .5f) / 4; }
-    private static final float KNOB_Y = 217;
+    private static final float KNOB_Y = 222;
     /** Radius knob: sebesar mungkin tanpa bertabrakan; tetap mudah disentuh (target ~48dp). */
     private float knobR() { return Math.min(36f, Math.max(22f, (rightPanel().width() - 28) / 8f - 4)); }
 
@@ -636,9 +636,9 @@ final class DrumView extends View {
         float w = (a.width() - 28 - 8) / 2, l = a.left + 14 + (i % 2) * (w + 8), t = 130 + (i / 2) * 48;
         return new RectF(l, t, i == 4 ? a.right - 14 : l + w, t + 40);
     }
-    private RectF gearBox() { float r = rightPanel().right; return new RectF(r - 56, 108, r - 18, 140); }
-    private float powerX() { return rightPanel().left + 42; }
-    private static final float POWER_Y = 124;
+    private RectF gearBox() { float r = rightPanel().right; return new RectF(r - 84, 92, r - 12, 164); }
+    private float powerX() { return rightPanel().left + 44; }
+    private static final float POWER_Y = 128;
 
     private static int level(float f) { return f < .6f ? GREEN : f < .85f ? 0xFFFFD84A : 0xFFFF5A36; }
 
@@ -709,14 +709,14 @@ final class DrumView extends View {
         powerButton(c, powerX(), POWER_Y, 0, 0);
         RectF g = gearBox();
         button(c, "", g.left, g.top, g.right, g.bottom, false, 0, 0);
-        center(c, "⚙", g.centerX(), g.centerY() + 7, 20, 0xFF1D2127);
-        center(c, "AUDIO ENGINE: AKTIF", (b.left + b.right) / 2, 128, 10, ORANGE);
+        center(c, "⚙", g.centerX(), g.centerY() + 9, 30, 0xFF1D2127);
+        center(c, "AUDIO: AKTIF", (b.left + b.right) / 2, 128, 10, ORANGE);
         String[] names = {"MASTER", "DRUM VOL", "REVERB", "EFFECTS"};
         for (int i = 0; i < 4; i++) {
             float x = knobX(i);
-            center(c, names[i], x, 170, 11, WHITE);
+            center(c, names[i], x, 178, 11, WHITE);
             knob(c, x, KNOB_Y, knob[i], i == 0 ? ORANGE : CYAN);
-            center(c, Math.round(knob[i] * 100) + "%", x, 272, 12, GREY);
+            center(c, Math.round(knob[i] * 100) + "%", x, 276, 12, GREY);
         }
     }
 
@@ -823,7 +823,7 @@ final class DrumView extends View {
         if (nav(0).contains(x, y)) choose(kit - 1);
         else if (nav(1).contains(x, y)) fullMode = true;
         else if (nav(2).contains(x, y)) choose(kit + 1);
-        else if (Math.hypot(x - powerX(), y - POWER_Y) < 24) {
+        else if (Math.hypot(x - powerX(), y - POWER_Y) < 38) {
             power = !power;
             if (!power) { metro = false; removeCallbacks(click); }
             getContext().getSharedPreferences("alto", 0).edit().putBoolean("power", power).apply();
