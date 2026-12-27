@@ -7,6 +7,9 @@ Firmware v2, protokol v1, baud 921600, 12 input. Pin di bawah harus sama
 dengan `esp32-firmware/src/main.cpp`; cek dengan
 `python3 tools/check_esp32_sync.py`.
 
+Audio keluar dari jack headphone HP ke ampli/speaker aktif; USB hanya
+mengirim trigger, bukan audio.
+
 | ID | Pad | GPIO |
 |---|---|---|
 | 0 | Kick | 32 |
@@ -39,6 +42,7 @@ Catatan:
     Piezo (-) --+-----------+---> GND
 
 Anoda dioda atas di sisi GPIO; katoda dioda bawah di sisi GPIO.
+BAT54S standar SOT-23: pin 1 GND, pin 2 3V3, pin 3 sinyal/GPIO.
 Jangan sambungkan piezo langsung ke GPIO. Uji satu pad dulu: ukur dengan multimeter/osiloskop
 pada pukulan paling keras, pastikan tegangan di GPIO tetap aman sebelum memasang sisanya.
 BAT54 mengklaim ke 3V3 + sekitar 0.3V; untuk margin lebih aman tambahkan TVS/Zener 3.3V

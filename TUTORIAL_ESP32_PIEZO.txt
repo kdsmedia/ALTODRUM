@@ -24,6 +24,8 @@ Alur data:
 Pembagian tugas:
 - ESP32  : membaca piezo, menghitung peak, mengirim paket. Tidak memutar suara.
 - Android: menerima paket, menghitung velocity, memutar sampel, menampilkan UI.
+- Audio keluar dari jack headphone HP ke ampli/speaker aktif. USB hanya
+  untuk trigger; audio tidak lewat USB.
 
 Sambungan: kabel USB OTG dari HP ke port USB ESP32.
 Tidak perlu WiFi. Bluetooth ESP32 juga tidak dipakai (ADC2 membutuhkan
@@ -44,7 +46,7 @@ Wajib:
 - 12x piezo disc (atau 10 piezo fisik; lihat catatan Hi-Hat)
 - 12x resistor 10k 1/4W      (seri ke GPIO)
 - 12x resistor 1M 1/4W       (bleeder/pull-down)
-- 24x dioda Schottky BAT54 / 2x BAT54S per input (clamp)
+- 12x BAT54S (satu per input; sudah berisi 2 dioda) ATAU 24x BAT54 single
   (atau 12x TVS 3.3V sebagai alternatif/pendamping)
 - Kabel, konektor, perfboard/PCB, timah, heatshrink
 - Kabel USB OTG yang mendukung data
@@ -116,8 +118,10 @@ Rangkaian prototipe awal:
   Piezo (-) ---+-------------------+---- GND
 
 Penjelasan:
-- Piezo (+) : kawat dari bagian tengah kuningan (elektroda dalam).
-- Piezo (-) : kawat dari ring luar kuningan (elektroda luar).
+- Piezo (+) : kawat ke lapisan keramik (biasanya sisi putih/abu-abu).
+- Piezo (-) : kawat ke piringan kuningan (brass).
+- Untuk sensor, polaritas tidak kritis; yang penting satu kabel ke keramik,
+  satu kabel ke kuningan. Jangan solder kedua kabel ke sisi yang sama.
 - 1M        : bleeder dari piezo (+) ke GND. Membuang muatan sisa dan
               menjaga input tetap rendah saat tidak dipukul.
 - 10k       : resistor seri. Membatasi arus ke GPIO dan mengurangi
@@ -128,6 +132,9 @@ Penjelasan:
               Saat GPIO < GND - Vf, dioda menahan.
 - Gunakan dioda Schottky cepat (BAT54/BAT54S). Periksa datasheet
   orientasi pin BAT54S karena ada beberapa varian (single/series/common).
+- BAT54S standar SOT-23: pin 1 = GND, pin 2 = 3V3, pin 3 = sinyal/GPIO.
+  (D1: pin 1 -> pin 3; D2: pin 3 -> pin 2.) Jangan tertukar dengan
+  BAT54A/BAT54C yang konfigurasi diodanya berbeda.
 
 PENTING soal tegangan:
 - BAT54 mengklaim ke 3V3 + sekitar 0.3V = sekitar 3.6V. Batas absolut
@@ -138,11 +145,11 @@ PENTING soal tegangan:
 
 Pembagi tegangan opsional (jika puncak terukur terlalu tinggi):
 
-  GPIO ---[10k]---+--- ADC
-                  |
-                [10k]
-                  |
-                 GND
+  Sinyal (setelah 10k seri) ---+--- GPIO/ADC
+                               |
+                             [10k]
+                               |
+                              GND
 
 Dengan pembagi ini, tegangan ADC menjadi sekitar setengah. Sinyal juga
 menjadi lebih kecil, jadi threshold/ceiling perlu disesuaikan.
@@ -165,7 +172,8 @@ JANGAN:
 4. LANGKAH PERAKITAN
 ----------------------------------------------------------------------
 Langkah 1 - Siapkan piezo
-- Solder kawat ke elektroda dalam (+) dan ring luar (-).
+- Solder satu kawat ke lapisan keramik dan satu kawat ke piringan kuningan.
+- Jangan solder kedua kawat ke sisi yang sama.
 - Gunakan kabel lentur; beri heatshrink pada sambungan.
 - Rekatkan piezo ke bagian belakang pad dengan double tape/busa.
 - Pastikan piezo menempel kuat; piezo yang longgar menghasilkan
@@ -180,8 +188,9 @@ Langkah 2 - Buat 12 kanal input
 
 Langkah 3 - Pasang ke ESP32
 - Ikuti tabel pin di bagian 2.
-- Semua piezo (-) dan semua 1M/katoda clamp dihubungkan ke GND yang sama.
-- Semua clamp positif dihubungkan ke 3V3 board.
+- Semua piezo (-) dan semua resistor 1M dihubungkan ke GND yang sama.
+- Katoda dioda clamp positif dihubungkan ke 3V3 board.
+- Anoda dioda clamp negatif dihubungkan ke GND yang sama.
 - Jangan mencampur GND audio/amplifier dengan GND ESP32 secara sembarangan;
   gunakan satu titik ground dan hindari ground loop.
 
@@ -280,7 +289,7 @@ CI otomatis:
 2. Sambungkan kabel USB OTG ke HP, lalu ke port USB ESP32.
 3. Saat aplikasi meminta izin USB, pilih "Izinkan".
 4. Status yang benar:
-   "Terhubung (USB OTG) - firmware v2"
+   "Terhubung (USB OTG) • firmware v2"
 5. Pukul pad. Angka velocity dan grafik akan muncul.
 
 Aplikasi memakai library usb-serial-for-android, sehingga mendukung
@@ -413,7 +422,7 @@ Gejala: ADC2 tidak membaca.
 [ ] Satu kanal diuji dengan osiloskop/multimeter.
 [ ] Tegangan GPIO tidak melebihi 3.3V saat pukulan terkeras.
 [ ] Firmware v2 ter-upload.
-[ ] Aplikasi menampilkan "Terhubung (USB OTG) - firmware v2".
+[ ] Aplikasi menampilkan "Terhubung (USB OTG) • firmware v2".
 [ ] Semua 12 ID merespons pad yang benar.
 [ ] Velocity 1..127 bervariasi sesuai kekuatan.
 [ ] Tidak ada double-hit.
