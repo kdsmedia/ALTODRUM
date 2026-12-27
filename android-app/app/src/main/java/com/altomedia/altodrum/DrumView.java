@@ -118,10 +118,24 @@ final class DrumView extends View {
         strike(pad, velocity, peak);
     }
 
+    /** Dipanggil dari thread USB: bunyikan audio segera, update visual lewat UI. */
+    void hitNow(int pad, int peak) {
+        if (!power) return;
+        int velocity = trigger.velocity(pad, peak);
+        if (velocity <= 0) return;
+        audio.play(pad, velocity);
+        post(() -> visual(pad, velocity, peak, true));
+    }
+
     private void strike(int pad, int velocity, int peak) { strike(pad, velocity, peak, true); }
 
     private void strike(int pad, int velocity, int peak, boolean sendMidi) {
         audio.play(pad, velocity);
+        visual(pad, velocity, peak, sendMidi);
+    }
+
+    private void visual(int pad, int velocity, int peak, boolean sendMidi) {
+        if (!power) return;
         if (sendMidi) midi.note(pad, velocity);
         vel[pad] = velocity; hit[pad] = System.currentTimeMillis(); lastPad = pad;
         System.arraycopy(history, 1, history, 0, history.length - 1);

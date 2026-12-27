@@ -11,3 +11,4 @@
 - Kick lebih bass: low-pass 240 Hz + sub-bass + body, tidak lagi snare-like
 - Volume output drum dinaikkan (makeup gain 4x + soft limiter), tidak lagi pelan
 - Kick lebih terdengar di speaker HP: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, level +30%
+- Trigger USB/OTG diproses langsung di thread serial; buffer audio 192 frame, latency turun

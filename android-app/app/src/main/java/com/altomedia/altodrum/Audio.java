@@ -8,7 +8,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 final class Audio implements Runnable {
     static final int CLICK = 12;
     final int rate = AudioTrack.getNativeOutputSampleRate(AudioManager.STREAM_MUSIC);
-    int frames = 256;
+    int frames = 192;
     float[] knob;                                  // master, drum, reverb, delay
     final float[] mix = new float[12];
     private final ConcurrentLinkedQueue<float[]> queue = new ConcurrentLinkedQueue<>();
@@ -102,7 +102,7 @@ final class Audio implements Runnable {
         }, "kit-build").start();
     }
 
-    void play(int pad, int velocity) {
+    synchronized void play(int pad, int velocity) {
         float g = (float) Math.pow(velocity / 127f, 1.5);
         int var = 0;
         float[][][] b = bank;

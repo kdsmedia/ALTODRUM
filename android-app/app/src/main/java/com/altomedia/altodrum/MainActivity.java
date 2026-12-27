@@ -108,10 +108,10 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
     }
 
     @Override public void onNewData(byte[] data) {
-        parser.feed(data, data.length, (type, sensor, peak, t, seq) -> runOnUiThread(() -> {
-            if (type == 2) view.status("Terhubung (USB OTG) • firmware v" + peak);
-            else view.hit(sensor, peak);
-        }));
+        parser.feed(data, data.length, (type, sensor, peak, t, seq) -> {
+            if (type == 2) runOnUiThread(() -> view.status("Terhubung (USB OTG) • firmware v" + peak));
+            else view.hitNow(sensor, peak);
+        });
     }
 
     @Override public void onWindowFocusChanged(boolean focus) {
