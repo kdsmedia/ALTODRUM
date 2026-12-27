@@ -15,6 +15,13 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
     private static final String PERMISSION = "com.altomedia.altodrum.USB_PERMISSION";
     private final PacketParser parser = new PacketParser();
     private DrumView view;
+    private final Handler updateHandler = new Handler(Looper.getMainLooper());
+    private final Runnable updateLoop = new Runnable() {
+        @Override public void run() {
+            Updater.check(MainActivity.this, false);
+            updateHandler.postDelayed(this, 6 * 60 * 60 * 1000L);
+        }
+    };
     private UsbManager usb;
     private UsbSerialPort port;
     private SerialInputOutputManager io;
@@ -35,7 +42,7 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
         view.onConnect = () -> connect(true);
         view.onSettings = () -> InfoMenu.show(this);
         setContentView(view);
-        if (b == null) Updater.check(this, false);
+        updateLoop.run();
         IntentFilter filter = new IntentFilter(PERMISSION);
         filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
@@ -44,7 +51,7 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
 
     @Override protected void onStart() { super.onStart(); connect(true); }
     @Override protected void onStop() { disconnect("Terhenti"); super.onStop(); }
-    @Override protected void onDestroy() { unregisterReceiver(receiver); super.onDestroy(); }
+    @Override protected void onDestroy() { updateHandler.removeCallbacks(updateLoop); unregisterReceiver(receiver); super.onDestroy(); }
 
     private void connect(boolean ask) {
         if (port != null) return;

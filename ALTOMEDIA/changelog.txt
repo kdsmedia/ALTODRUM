@@ -1,3 +1,3 @@
-- Popup pembaruan aplikasi
-- Tampilan utama sesuai desain
-- Ikon aplikasi
+- Unduh pembaruan langsung di aplikasi dengan progres
+- Verifikasi SHA-256 sebelum pemasangan
+- Coba lagi jika unduhan gagal

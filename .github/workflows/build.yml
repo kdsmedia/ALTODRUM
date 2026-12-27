@@ -50,7 +50,10 @@ jobs:
           cp out/altodrum-aab/*.aab ALTOMEDIA/aab/AltoDrum.aab
           cp out/altodrum-firmware/*.bin ALTOMEDIA/firmware/AltoDrum-esp32.bin
           rm -rf out
-          jq -n --arg n "0.1.$GITHUB_RUN_NUMBER" --argjson c "$GITHUB_RUN_NUMBER" --arg d "$(date -u +%F)" --rawfile l ALTOMEDIA/changelog.txt '{versionCode:$c,versionName:$n,date:$d,changelog:$l}' > ALTOMEDIA/update.json
+          V="0.1.$GITHUB_RUN_NUMBER"; D=$(date -u +%F); SHA=$(sha256sum ALTOMEDIA/apk/AltoDrum.apk | cut -d' ' -f1)
+          jq -n --arg v "$V" --argjson c "$GITHUB_RUN_NUMBER" --arg d "$D" --arg s "$SHA" --rawfile l ALTOMEDIA/changelog.txt --slurpfile r ALTOMEDIA/release.json '{app_name:"AltoDrum",version_name:$v,version_code:$c,minimum_version_code:$r[0].minimum_version_code,mandatory:$r[0].mandatory,apk_file:"AltoDrum.apk",apk_url:"https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",sha256:$s,release_date:$d,title:"Pembaruan AltoDrum",description:"Pembaruan aplikasi AltoDrum.",changelog:($l|split("\n")|map(ltrimstr("- "))|map(select(length>0)))}' > ALTOMEDIA/version.json
+          # untuk aplikasi 0.1.5 yang masih membaca update.json
+          jq '{versionCode:.version_code,versionName:.version_name,date:.release_date,changelog:(.changelog|join("\n"))}' ALTOMEDIA/version.json > ALTOMEDIA/update.json
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add ALTOMEDIA
