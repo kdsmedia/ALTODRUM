@@ -1,6 +1,6 @@
 {
-  "versionCode": 38,
-  "versionName": "0.1.38",
+  "versionCode": 40,
+  "versionName": "0.1.40",
   "date": "2026-12-27",
-  "changelog": "Tata letak drum mengikuti gambar contoh (dua kick), tombol PREV/NEXT di bawah"
+  "changelog": "Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas"
 }
