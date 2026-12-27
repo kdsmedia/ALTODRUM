@@ -1,1 +1,1 @@
-- Posisi, ukuran, dan gaya drum disesuaikan dengan contoh
+- Tata letak drum mengikuti gambar contoh (dua kick), tombol PREV/NEXT di bawah
