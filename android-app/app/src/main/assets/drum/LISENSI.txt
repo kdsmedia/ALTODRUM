@@ -1,7 +1,7 @@
 Set sampel drum per kit (k0..k5, k7..k9) dan cymbal generik (std/, hard/):
 Berasal dari aplikasi "Real Drum" (Kolb Apps). Sumber paket:
 - AUDIO/Kick.zip, AUDIO/Snare.zip, AUDIO/Toms.zip, AUDIO/Claps.zip
-- AUDIO/ Crash/ (RD_C_C_1..9)
+- AUDIO/ Crash/ (RD_C_C_1..9) dan AUDIO/Splash/ (RD_C_S_1..9)
 - Hi-hat/ride/crash generik dari port komunitas Real Drum
   (github.com/hayukimori/RealDrum-Ursina-Version)
 
