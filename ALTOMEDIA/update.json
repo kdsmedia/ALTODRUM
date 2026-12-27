@@ -1,6 +1,6 @@
 {
-  "versionCode": 36,
-  "versionName": "0.1.36",
+  "versionCode": 38,
+  "versionName": "0.1.38",
   "date": "2026-12-27",
-  "changelog": "Posisi, ukuran, dan gaya drum disesuaikan dengan contoh"
+  "changelog": "Tata letak drum mengikuti gambar contoh (dua kick), tombol PREV/NEXT di bawah"
 }
