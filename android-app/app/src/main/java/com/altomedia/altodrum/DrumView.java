@@ -68,6 +68,7 @@ final class DrumView extends View {
     }
 
     boolean closePicker() {
+        if (full) { full = false; invalidate(); return true; }
         if (!picker) return false;
         picker = false; invalidate();
         return true;
@@ -110,11 +111,24 @@ final class DrumView extends View {
     private static final int[] CYMBALS = {10, 11, 8, 9, 7, 6};
 
     /** x, y, radius tiap pad (indeks = ID pad); dua kick memakai KICK2 untuk bass kedua. */
-    private static final float[][] SINGLE = {{405, 342, 95}, {242, 325, 68}, {228, 205, 54}, {337, 155, 60}, {448, 206, 60},
-            {575, 297, 78}, {113, 266, 69}, {103, 314, 68}, {415, 102, 66}, {567, 133, 87}, {122, 143, 78}, {253, 111, 54}};
+    private static final float[][] SINGLE = {{405, 342, 95}, {235, 325, 72}, {228, 205, 54}, {337, 155, 60}, {448, 206, 60},
+            {575, 297, 80}, {100, 250, 66}, {100, 372, 62}, {415, 102, 66}, {567, 133, 87}, {122, 143, 78}, {253, 111, 54}};
     private static final float[][] DOUBLE = {{300, 350, 88}, {390, 265, 64}, {285, 198, 54}, {390, 150, 58}, {495, 198, 54},
             {605, 302, 74}, {140, 252, 62}, {128, 334, 62}, {465, 95, 66}, {590, 140, 82}, {145, 135, 76}, {285, 90, 54}};
     private static final float[] KICK2 = {482, 350, 88};
+
+    private static final float PANEL = .85f;   // skala panel atas
+    private boolean full;                      // mode main layar penuh
+    private float fx = 1;                      // renggang mendatar antar pad
+
+    private float spread(float x) { return 360 + (x - 360) * fx; }
+    private float[][] layout(boolean twin) {
+        float[][] src = twin ? DOUBLE : SINGLE, g = new float[src.length][];
+        for (int i = 0; i < src.length; i++) g[i] = new float[]{spread(src[i][0]), src[i][1], src[i][2]};
+        return g;
+    }
+    private float kitTop() { return full ? 90 : 85 + 197 * PANEL + 3; }
+    private RectF exitBox() { float x = kitX() + spread(322) * kitScale(); return new RectF(x - 42, 91, x + 42, 123); }
 
     private void disc(Canvas c, int id, float x, float y, float r, int sample) {
         dst.set(x - r * 1.047f, y - r * 1.047f, x + r * 1.047f, y + r * 1.047f);
@@ -168,7 +182,7 @@ final class DrumView extends View {
     /** Set drum tampak atas pada bidang x 25..695, y 25..445. */
     private void stage(Canvas c, int k, int sample) {
         boolean twin = KitData.TWIN[k];
-        float[][] g = twin ? DOUBLE : SINGLE;
+        float[][] g = layout(twin);
         for (int pad = 2; pad <= 4; pad++) drum(c, k, pad, g[pad], sample);
         if (twin) { drum(c, k, 0, g[0], sample); drum(c, k, 0, KICK2, sample); }
         drum(c, k, 1, g[1], sample);
@@ -177,15 +191,15 @@ final class DrumView extends View {
         for (int pad : CYMBALS) cymbal(c, k, pad, g[pad], sample);
     }
 
-    private float kitScale() { return Math.min((1004 + ex) / 670f, (378 + ey) / 420f); }
+    private float kitScale() { return Math.min((1004 + ex) / 660f, (671 + ey - kitTop()) / 415f); }
     private float kitX() { return 170 + (1004 + ex) / 2 - 360 * kitScale(); }
-    private float kitY() { return 290 + (378 + ey) / 2 - 235 * kitScale(); }
+    private float kitY() { return (kitTop() + 671 + ey) / 2 - 238 * kitScale(); }
 
     /** Pad paling atas di titik layar (x, y), atau -1. */
     private int padAt(float x, float y) {
         float u = (x - kitX()) / kitScale(), v = (y - kitY()) / kitScale();
         boolean twin = KitData.TWIN[kit];
-        float[][] g = twin ? DOUBLE : SINGLE;
+        float[][] g = layout(twin);
         int[] order = twin ? new int[]{6, 7, 9, 8, 11, 10, 5, 1, 0, 4, 3, 2} : new int[]{6, 7, 9, 8, 11, 10, 0, 5, 1, 4, 3, 2};
         for (int pad : order)
             if (Math.hypot(u - g[pad][0], v - g[pad][1]) <= g[pad][2]
@@ -194,13 +208,19 @@ final class DrumView extends View {
     }
 
     private void kit(Canvas c) {
-        p.setColor(0xFF121316); c.drawRect(170, 286, 1174 + ex, 671 + ey, p);
-        c.save(); c.clipRect(170, 286, 1174 + ex, 671 + ey);
-        for (float x = -300; x < 1180 + ex; x += 16) line(c, x, 286, x + 390 + ey, 676 + ey, 5, 0xFF1C1E22);
+        float top = kitTop() - 2;
+        fx = Math.max(1, Math.min(1.35f, ((1004 + ex) / kitScale() - 20) / 640));
+        p.setColor(0xFF121316); c.drawRect(170, top, 1174 + ex, 671 + ey, p);
+        c.save(); c.clipRect(170, top, 1174 + ex, 671 + ey);
+        for (float x = -600; x < 1180 + ex; x += 16) line(c, x, top, x + 600 + ey, 690 + ey, 5, 0xFF1C1E22);
         c.translate(kitX(), kitY()); c.scale(kitScale(), kitScale());
         stage(c, kit, 1);
         c.restore();
+        fx = 1;                                // pratinjau pemilihan kit tidak direnggangkan
     }
+
+    /** fx yang dipakai di layar utama, untuk sentuhan. */
+    private void useSpread() { fx = Math.max(1, Math.min(1.35f, ((1004 + ex) / kitScale() - 20) / 640)); }
 
     /** Kotak pilihan kit ke-i pada layar pemilihan (4 kolom). */
     private RectF cell(int i) {
@@ -413,8 +433,20 @@ final class DrumView extends View {
         p.setColor(0xFF2D3036); c.drawRect(170, 85, 1174 + ex, 671 + ey, p);
 
         kit(c);
-        panels(c);
-        lcd(c);
+        if (full) {
+            useSpread();
+            RectF b = exitBox();
+            button(c, "✕ PANEL", b.left, b.top, b.right, b.bottom, false, 0, 0);
+            fx = 1;
+        } else {
+            float real = ex;
+            c.save(); c.scale(PANEL, PANEL, 170, 85);
+            ex = (1004 + real) / PANEL - 1004;
+            panels(c);
+            lcd(c);
+            ex = real;
+            c.restore();
+        }
         if (picker) picker(c);
         if (power && !picker) postInvalidateDelayed(50);   // kedip RGB
         if (lastPad >= 0 && System.currentTimeMillis() - hit[lastPad] < 950) postInvalidateDelayed(16);
@@ -425,7 +457,8 @@ final class DrumView extends View {
         float x = (e.getX() - dx) / scale + 170, y = (e.getY() - dy) / scale + 85;
                 int act = e.getAction();
         boolean held = act == MotionEvent.ACTION_DOWN || act == MotionEvent.ACTION_MOVE;
-        px = held ? x : -1; py = held ? y : -1;
+        float k = picker || full ? 1 : PANEL;
+        px = held ? 170 + (x - 170) / k : -1; py = held ? 85 + (y - 85) / k : -1;
         invalidate();
         if (picker) {
             if (e.getAction() == MotionEvent.ACTION_UP) {
@@ -440,17 +473,25 @@ final class DrumView extends View {
         if (down == MotionEvent.ACTION_DOWN || down == MotionEvent.ACTION_POINTER_DOWN) {
             int i = e.getActionIndex();
             float tx = (e.getX(i) - dx) / scale + 170, ty = (e.getY(i) - dy) / scale + 85;
-            int pad = ty > 288 ? padAt(tx, ty) : -1;
+            useSpread();
+            if (full && exitBox().contains(tx, ty)) { full = false; px = py = -1; fx = 1; return true; }
+            int pad = ty > kitTop() || full ? padAt(tx, ty) : -1;
+            fx = 1;
             if (pad >= 0) hit(pad, 100, 3200);
         }
-        if (e.getAction() == MotionEvent.ACTION_DOWN) {
-            downY = y; dragKnob = -1;
-            for (int i = 0; i < 4; i++) if (Math.abs(x - knobX(i)) < 30 && Math.abs(y - KNOB_Y) < 34) dragKnob = i;
-        } else if (e.getAction() == MotionEvent.ACTION_MOVE && dragKnob >= 0) {
-            knob[dragKnob] = Math.max(0, Math.min(1, knob[dragKnob] + (downY - y) / 120)); downY = y;
-        } else if (e.getAction() == MotionEvent.ACTION_UP && dragKnob < 0) {
-            tap(x, y);
+        if (full) return true;
+        float real = ex;
+        ex = (1004 + real) / PANEL - 1004;
+        float ux = 170 + (x - 170) / PANEL, uy = 85 + (y - 85) / PANEL;
+        if (down == MotionEvent.ACTION_DOWN) {
+            downY = uy; dragKnob = -1;
+            for (int i = 0; i < 4; i++) if (Math.abs(ux - knobX(i)) < 30 && Math.abs(uy - KNOB_Y) < 34) dragKnob = i;
+        } else if (down == MotionEvent.ACTION_MOVE && dragKnob >= 0) {
+            knob[dragKnob] = Math.max(0, Math.min(1, knob[dragKnob] + (downY - uy) / 120)); downY = uy;
+        } else if (down == MotionEvent.ACTION_UP && dragKnob < 0) {
+            tap(ux, uy);
         }
+        ex = real;
         return true;
     }
 
@@ -469,7 +510,9 @@ final class DrumView extends View {
             else if (y > 240) onConnect.run();
         } else for (int i = 0; i < 10; i++) if (key(i).contains(x, y)) {
             if (i == 1) picker = true;
-            else if (i != 0) Toast.makeText(getContext(), "Fitur ini belum tersedia", Toast.LENGTH_SHORT).show();
+            else if (i == 0 && power) full = true;
+            else if (i == 0) Toast.makeText(getContext(), "Nyalakan power dulu", Toast.LENGTH_SHORT).show();
+            else Toast.makeText(getContext(), "Fitur ini belum tersedia", Toast.LENGTH_SHORT).show();
         }
         invalidate();
     }

@@ -7,14 +7,14 @@ N=448; C=N/2
 # nama, ring, kulit, logam, pita simbal, gaya ring, dua kick
 KITS=[("ACOUSTIC ROCK",'1b7f95','6b6250','d99a62','c8402f',0,False),
 ("HARD ROCK",'c0262c','1d1d20','d8b25a','3a3a3a',1,False),
-("HEAVY METAL",'b9c0c8','0f1012','aab0b8','101010',2,True),
+("HEAVY METAL",'b9c0c8','0f1012','aab0b8','101010',2,False),
 ("JAZZ",'8a5a2b','d8ceb4','c9a14e','7a4a1e',3,False),
 ("POP",'e8559a','e9e6ee','e6c27a','d8438a',4,False),
 ("FUNK",'8b45d6','2b2038','e0a03c','6a2fb0',5,False),
-("ELECTRONIC",'18e0ff','0a1622','5f7f99','18e0ff',6,True),
+("ELECTRONIC",'18e0ff','0a1622','5f7f99','18e0ff',6,False),
 ("LATIN",'f08a1d','8a4b24','c97f45','1f8a70',7,False),
 ("DANGDUT",'1fa84f','e4d9a8','e8c33c','157a3a',8,False),
-("STUDIO CUSTOM",'2b56c9','3a3d44','c9ccd2','2b56c9',9,True)]
+("STUDIO CUSTOM",'2b56c9','3a3d44','c9ccd2','2b56c9',9,False)]
 def rgb(h): return np.array([int(h[i:i+2],16) for i in (0,2,4)],float)
 y,x=np.mgrid[0:N,0:N]-C+.5; R=np.hypot(x,y); A=np.arctan2(y,x)
 rng=np.random.default_rng(7)

@@ -1,1 +1,1 @@
-- Panel atas baru: tombol di kiri, LCD di tengah, potensio di kanan\n- Tombol power dan pengaturan berada di dalam LCD\n- Posisi set drum diturunkan\n
+- Semua kit memakai satu kick\n- Set drum diperbesar dan jarak antar pad direnggangkan\n- Tombol DRUM PLAY membuka mode main layar penuh\n
