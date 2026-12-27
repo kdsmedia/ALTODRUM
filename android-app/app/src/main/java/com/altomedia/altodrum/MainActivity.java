@@ -28,7 +28,9 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
 
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(i.getAction())) disconnect("ESP32 terputus");
+            String action = i.getAction();
+            if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(action)) disconnect("ESP32 terputus");
+            else if (UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(action)) connect(true);
             else if (i.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) connect(false);
             else view.status("Izin USB ditolak. Tekan Hubungkan untuk mencoba lagi.");
         }
@@ -49,6 +51,7 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
         setContentView(view);
         updateLoop.run();
         IntentFilter filter = new IntentFilter(PERMISSION);
+        filter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED);
         filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
         else registerReceiver(receiver, filter);
@@ -102,7 +105,7 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
     @Override public void onNewData(byte[] data) {
         parser.feed(data, data.length, (type, sensor, peak, t, seq) -> runOnUiThread(() -> {
             if (type == 2) view.status("Terhubung (USB OTG) • firmware v" + peak);
-            else view.hit(sensor, Velocity.map(peak, 120, 4095, 1.0), peak);
+            else view.hit(sensor, peak);
         }));
     }
 

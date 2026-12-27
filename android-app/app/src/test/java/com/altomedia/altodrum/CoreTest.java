@@ -1,12 +1,19 @@
 package com.altomedia.altodrum;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 public class CoreTest {
-    @Test public void parserSkipsGarbageAndHandlesSplit() {
-        byte[] f = {(byte) 0xA5, 1, 1, 9, 0x0F, (byte) 0xFF, 0, 0, 0, 5, 7, 0};
+    private static byte[] frame(int type, int sensor, int peak) {
+        byte[] f = {(byte) 0xA5, 1, (byte) type, (byte) sensor, (byte) (peak >> 8), (byte) peak, 0, 0, 0, 5, 7, 0};
         f[11] = (byte) PacketParser.crc8(f, 1, 10);
-        byte[] bad = f.clone(); bad[5] = 0;
+        return f;
+    }
+
+    @Test public void parserSkipsGarbageAndHandlesSplit() {
+        byte[] f = frame(1, 9, 4095);
+        byte[] bad = f.clone();
+        bad[5] = 0;
         final int[] got = {0, 0};
         PacketParser p = new PacketParser();
         PacketParser.Listener l = (type, s, peak, t, seq) -> { got[0]++; got[1] = peak; };
@@ -16,8 +23,66 @@ public class CoreTest {
         assertEquals(1, got[0]);
         assertEquals(4095, got[1]);
     }
-    @Test public void velocityStaysInRange() {
-        assertEquals(1, Velocity.map(0, 120, 4095, 1));
-        assertEquals(127, Velocity.map(5000, 120, 4095, 1));
+
+    @Test public void parserReportsStatusPacket() {
+        final int[] type = {-1};
+        PacketParser p = new PacketParser();
+        p.feed(frame(2, 0, 2), 12, (t, s, peak, ts, seq) -> type[0] = t);
+        assertEquals(2, type[0]);
+    }
+
+    @Test public void velocityThresholdsAndRange() {
+        Trigger t = new Trigger();
+        assertEquals(0, t.velocity(0, 0));
+        assertEquals(0, t.velocity(0, Trigger.DEF_THRESHOLD - 1));
+        assertEquals(127, t.velocity(0, 4095));
+        assertEquals(127, t.velocity(0, 5000));   // di atas ceiling tetap 127
+    }
+
+    @Test public void velocityIsMonotonic() {
+        Trigger t = new Trigger();
+        int a = t.velocity(0, 500), b = t.velocity(0, 2000), c = t.velocity(0, 4000);
+        assertTrue(a > 0 && a < b && b < c);
+    }
+
+    @Test public void sensitivityRaisesVelocity() {
+        Trigger t = new Trigger();
+        Trigger.Pad p = t.pad(3);
+        p.sensitivity = 2f;
+        int hard = t.velocity(3, 1000);
+        p.sensitivity = .5f;
+        int soft = t.velocity(3, 1000);
+        assertTrue(hard > soft);
+    }
+
+    @Test public void curveShapesVelocity() {
+        Trigger t = new Trigger();
+        Trigger.Pad p = t.pad(5);
+        p.curve = 2f;                             // keras: pukulan sedang dibaca lebih pelan
+        int hard = t.velocity(5, 1500);
+        p.curve = .5f;                            // lunak: pukulan sedang dibaca lebih keras
+        int soft = t.velocity(5, 1500);
+        assertTrue(soft > hard);
+    }
+
+    @Test public void minMaxVelocityRespected() {
+        Trigger t = new Trigger();
+        Trigger.Pad p = t.pad(2);
+        p.minVelocity = 20;
+        p.maxVelocity = 100;
+        assertEquals(20, t.velocity(2, Trigger.DEF_THRESHOLD));
+        assertEquals(100, t.velocity(2, 4095));
+    }
+
+    @Test public void resetRestoresDefaults() {
+        Trigger t = new Trigger();
+        Trigger.Pad p = t.pad(0);
+        p.sensitivity = 2f;
+        p.curve = 2f;
+        p.threshold = 500;
+        t.reset();
+        assertEquals(Trigger.DEF_SENSITIVITY, t.pad(0).sensitivity, 1e-6);
+        assertEquals(Trigger.DEF_CURVE, t.pad(0).curve, 1e-6);
+        assertEquals(Trigger.DEF_THRESHOLD, t.pad(0).threshold);
     }
 }

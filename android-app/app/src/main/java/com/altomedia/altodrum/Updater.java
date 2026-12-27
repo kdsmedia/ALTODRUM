@@ -84,6 +84,7 @@ final class Updater {
         Frame.apply(d);
 
         File dir = a.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (dir == null) dir = a.getCacheDir();
         File apk = new File(dir, "altodrum-" + j.optLong("version_code") + ".apk");
         String sha = j.optString("sha256");
         Button main = d.getButton(AlertDialog.BUTTON_POSITIVE);

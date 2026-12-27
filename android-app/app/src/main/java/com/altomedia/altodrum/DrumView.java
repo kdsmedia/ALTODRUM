@@ -43,7 +43,17 @@ final class DrumView extends View {
         kit = c.getSharedPreferences("alto", 0).getInt("kit", 0) % KitData.NAMES.length;
         power = c.getSharedPreferences("alto", 0).getBoolean("power", true);
         android.content.SharedPreferences pr = c.getSharedPreferences("alto", 0);
-        for (int i = 0; i < 12; i++) { audio.mix[i] = pr.getFloat("mix" + i, .8f); sens[i] = pr.getFloat("sens" + i, 1); }
+        for (int i = 0; i < 12; i++) {
+            audio.mix[i] = pr.getFloat("mix" + i, .8f);
+            // migrasi: versi lama hanya menyimpan sensitivitas di kunci "sens"+i
+            Trigger.Pad pad = trigger.pad(i);
+            pad.sensitivity = pr.getFloat("trigsens" + i, pr.getFloat("sens" + i, Trigger.DEF_SENSITIVITY));
+            pad.threshold = pr.getInt("trigthr" + i, Trigger.DEF_THRESHOLD);
+            pad.ceiling = pr.getInt("trigceil" + i, Trigger.DEF_CEILING);
+            pad.curve = pr.getFloat("trigcurve" + i, Trigger.DEF_CURVE);
+            pad.minVelocity = pr.getInt("trigminv" + i, 1);
+            pad.maxVelocity = pr.getInt("trigmaxv" + i, 127);
+        }
         for (int i = 0; i < 4; i++) knob[i] = pr.getFloat("knob" + i, knob[i]);
         audio.knob = knob;
         audio.assets = c.getAssets();
@@ -84,9 +94,11 @@ final class DrumView extends View {
 
     void status(String s) { status = s.toUpperCase(); invalidate(); }
 
-    void hit(int pad, int velocity, int peak) {
+    /** peak = nilai ADC mentah; velocity dihitung dari pengaturan trigger pad. */
+    void hit(int pad, int peak) {
         if (!power) return;
-        velocity = Math.max(1, Math.min(127, Math.round(velocity * sens[pad])));
+        int velocity = trigger.velocity(pad, peak);
+        if (velocity <= 0) return;
         strike(pad, velocity, peak);
     }
 
@@ -136,27 +148,65 @@ final class DrumView extends View {
 
     private static final float PANEL = .85f;   // skala panel atas
     private final Audio audio = new Audio();
-    private final float[] sens = new float[12];
+    private final Trigger trigger = new Trigger();
+    private int trigParam;                      // 0 sensitivitas, 1 threshold, 2 kurva
     private int sheet;                         // 0 tidak ada, 1 mixer, 2 efek, 3 trigger
     private boolean metro;
     private final Runnable click = new Runnable() {
         public void run() { if (metro) { audio.play(Audio.CLICK, 100); postDelayed(this, 500); } }
     };
-    private static final String[] TITLES = {"MIXER  (volume per pad)", "EFEK", "TRIGGER SETUP  (sensitivitas)"};
+    private static final String[] TITLES = {"MIXER  (volume per pad)", "EFEK", "TRIGGER SETUP"};
     private static final String[] FX = {"MASTER", "DRUM VOL", "REVERB", "DELAY"};
+    private static final String[] TRIG_TAB = {"SENS", "THRESH", "CURVE"};
 
-    private int rows() { return sheet == 1 ? 12 : sheet == 2 ? 4 : 10; }
-    private float value(int i) { return sheet == 1 ? audio.mix[i] : sheet == 2 ? knob[i] : sens[i] / 2; }
+    // rentang yang dapat disetel pada layar Trigger Setup
+    private static final float SENS_MIN = .2f, SENS_MAX = 2f;
+    private static final float CURVE_MIN = .5f, CURVE_MAX = 2f;
+    private static final int THR_MIN = 20, THR_MAX = 1020;
+
+    private int rows() { return sheet == 1 ? 12 : sheet == 2 ? 4 : Trigger.PADS; }
+    private float value(int i) {
+        if (sheet == 1) return audio.mix[i];
+        if (sheet == 2) return knob[i];
+        Trigger.Pad p = trigger.pad(i);
+        float v;
+        switch (trigParam) {
+            case 1: v = (p.threshold - THR_MIN) / (float) (THR_MAX - THR_MIN); break;
+            case 2: v = (p.curve - CURVE_MIN) / (CURVE_MAX - CURVE_MIN); break;
+            default: v = (p.sensitivity - SENS_MIN) / (SENS_MAX - SENS_MIN);
+        }
+        return Math.max(0, Math.min(1, v));
+    }
+    private void setValue(int i, float v) {
+        if (sheet == 1) { audio.mix[i] = v; return; }
+        if (sheet == 2) { knob[i] = v; return; }
+        Trigger.Pad p = trigger.pad(i);
+        switch (trigParam) {
+            case 1: p.threshold = Math.round(THR_MIN + v * (THR_MAX - THR_MIN)); break;
+            case 2: p.curve = CURVE_MIN + v * (CURVE_MAX - CURVE_MIN); break;
+            default: p.sensitivity = SENS_MIN + v * (SENS_MAX - SENS_MIN);
+        }
+    }
     private RectF slot(int i) {
         float w = (900 + ex) / 2, l = 222 + (i % 2) * w, t = 175 + (i / 2) * 66;
         return new RectF(l + 130, t, l + w - 30, t + 40);
     }
+    private RectF trigTab(int i) { return new RectF(200 + i * 70, 112, 264 + i * 70, 144); }
+    private RectF trigReset() { return new RectF(986 + ex, 112, 1078 + ex, 144); }
     private void sheet(Canvas c) {
         p.setColor(0xE6000000); c.drawRect(170, 85, 1174 + ex, 671 + ey, p);
         frame.draw(c, 178, 92, 1166 + ex, 664 + ey);
         center(c, TITLES[sheet - 1], 672 + ex / 2, 137, 20, CYAN);
         RectF x = closeBox();
         button(c, "TUTUP", x.left, x.top, x.right, x.bottom, false, 0, 0);
+        if (sheet == 3) {
+            for (int i = 0; i < 3; i++) {
+                RectF t = trigTab(i);
+                button(c, TRIG_TAB[i], t.left, t.top, t.right, t.bottom, trigParam == i, 0, 0);
+            }
+            RectF r = trigReset();
+            button(c, "RESET", r.left, r.top, r.right, r.bottom, false, 0, 0);
+        }
         for (int i = 0; i < rows(); i++) {
             RectF r = slot(i);
             text(c, sheet == 2 ? FX[i] : NAMES[i], r.left - 12, r.centerY() + 5, 14, WHITE, Paint.Align.RIGHT);
@@ -168,17 +218,26 @@ final class DrumView extends View {
         for (int i = 0; i < rows(); i++) {
             RectF r = slot(i);
             if (y < r.top - 8 || y > r.bottom + 8 || x < r.left - 10 || x > r.right + 10) continue;
-            float v = Math.max(0, Math.min(1, (x - r.left) / r.width()));
-            if (sheet == 1) audio.mix[i] = v; else if (sheet == 2) knob[i] = v; else sens[i] = Math.max(.2f, v * 2);
+            setValue(i, Math.max(0, Math.min(1, (x - r.left) / r.width())));
         }
     }
     private void save() {
         android.content.SharedPreferences.Editor e = getContext().getSharedPreferences("alto", 0).edit();
-        for (int i = 0; i < 12; i++) { e.putFloat("mix" + i, audio.mix[i]); e.putFloat("sens" + i, sens[i]); }
+        for (int i = 0; i < 12; i++) {
+            e.putFloat("mix" + i, audio.mix[i]);
+            Trigger.Pad pad = trigger.pad(i);
+            e.putFloat("trigsens" + i, pad.sensitivity);
+            e.putInt("trigthr" + i, pad.threshold);
+            e.putInt("trigceil" + i, pad.ceiling);
+            e.putFloat("trigcurve" + i, pad.curve);
+            e.putInt("trigminv" + i, pad.minVelocity);
+            e.putInt("trigmaxv" + i, pad.maxVelocity);
+        }
         for (int i = 0; i < 4; i++) e.putFloat("knob" + i, knob[i]);
         e.apply();
     }
 
+    /** Audio engine hanya berjalan selama layar terlihat. */
     @Override protected void onWindowVisibilityChanged(int v) {
         super.onWindowVisibilityChanged(v);
         if (v == VISIBLE) audio.start(); else { metro = false; removeCallbacks(click); save(); audio.stop(); }
@@ -534,6 +593,12 @@ final class DrumView extends View {
         invalidate();
         if (sheet > 0) {
             if (act == MotionEvent.ACTION_UP && closeBox().contains(x, y)) { sheet = 0; save(); }
+            else if (sheet == 3 && act == MotionEvent.ACTION_UP) {
+                boolean used = false;
+                for (int i = 0; i < 3; i++) if (trigTab(i).contains(x, y)) { trigParam = i; used = true; }
+                if (trigReset().contains(x, y)) { trigger.reset(); save(); used = true; }
+                if (!used) slide(x, y);
+            }
             else slide(x, y);
             return true;
         }
@@ -553,7 +618,7 @@ final class DrumView extends View {
             if (fullMode && onHandle(tx, ty)) { fullMode = false; swallow = true; px = py = -1; dragKnob = -1; return true; }
             if (ty > kitTop() || fullMode) {
                 int pad = padAt(tx, ty);
-                if (pad >= 0) hit(pad, 100, 3200);
+                if (pad >= 0) hit(pad, 3200);
             }
         }
         if (swallow) {

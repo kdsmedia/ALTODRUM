@@ -13,6 +13,7 @@ final class Audio implements Runnable {
     final float[] mix = new float[12];
     private final ConcurrentLinkedQueue<float[]> queue = new ConcurrentLinkedQueue<>();
     private volatile float[][] bank;
+    private volatile int gen;                       // penjaga agar kit yang terakhir dipilih menang
     private volatile boolean running;
     private Thread thread;
 
@@ -43,7 +44,13 @@ final class Audio implements Runnable {
 
     Audio() { Arrays.fill(mix, .8f); }
 
-    void kit(final int k) { new Thread(() -> bank = build(k)).start(); }
+    void kit(final int k) {
+        final int g = ++gen;
+        new Thread(() -> {
+            float[][] b = build(k);
+            if (g == gen) bank = b;                 // abaikan hasil build yang sudah usang
+        }, "kit-build").start();
+    }
 
     void play(int pad, int velocity) {
         float g = (float) Math.pow(velocity / 127f, 1.5);
@@ -116,13 +123,25 @@ final class Audio implements Runnable {
     @Override public void run() {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
         int min = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
-        AudioTrack out = new AudioTrack.Builder()
-                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).build())
-                .setAudioFormat(new AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-                .setBufferSizeInBytes(Math.max(min, frames * 4))
-                .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY).build();
+        AudioTrack out;
+        try {
+            out = new AudioTrack.Builder()
+                    .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).build())
+                    .setAudioFormat(new AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                    .setBufferSizeInBytes(Math.max(min, frames * 4))
+                    .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY).build();
+        } catch (Exception e) {
+            running = false;
+            return;
+        }
+        if (out.getState() != AudioTrack.STATE_INITIALIZED) {
+            out.release();
+            running = false;
+            return;
+        }
         out.play();
+        float[] k = knob == null ? new float[]{.82f, .9f, .35f, .4f} : knob;
         short[] buf = new short[frames];
         List<float[]> voices = new ArrayList<>();
         float[][] combs = new float[4][], echo = {new float[rate / 4]};
@@ -145,17 +164,17 @@ final class Audio implements Runnable {
                     float x = s[(int) v[2]++] * v[1];
                     if (v[0] == CLICK) click += x; else dry += x;
                 }
-                dry *= knob[1];
+                dry *= k[1];
                 float wet = 0;
                 for (float[] c : combs) { int p = n % c.length; wet += c[p]; c[p] = dry * .25f + c[p] * .8f; }
                 int e = n % echo[0].length;
                 float d = echo[0][e];
                 echo[0][e] = dry + d * .4f;
-                float y = (dry + wet * knob[2] * .6f + d * knob[3] * .5f + click * .5f) * knob[0];
+                float y = (dry + wet * k[2] * .6f + d * k[3] * .5f + click * .5f) * k[0];
                 buf[i] = (short) (32000 * y / (1 + Math.abs(y) * .4f) / 1.2f * (Math.abs(y) > 2 ? 2 / Math.abs(y) : 1));
                 if (n == Integer.MAX_VALUE - 1) n = 0;
             }
-            out.write(buf, 0, frames);
+            if (out.write(buf, 0, frames) < 0) break;
         }
         out.release();
     }
