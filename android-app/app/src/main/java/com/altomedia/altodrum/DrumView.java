@@ -179,6 +179,8 @@ final class DrumView extends View {
     };
     private long beatMs() { return Math.max(120, Math.round(60000.0 / Math.max(MidiStudio.BPM_MIN, Math.min(MidiStudio.BPM_MAX, midi.bpm)))); }
     private static final String[] TITLES = {"MIXER  (volume per pad)", "EFEK", "TRIGGER SETUP", "MIDI STUDIO"};
+    private static final String[] SUBS = {"Geser bar untuk volume per pad", "Geser bar untuk mengatur efek",
+            "Pilih tab, lalu geser bar", ""};
     private static final String[] FX = {"MASTER", "DRUM VOL", "REVERB", "DELAY"};
     private static final String[] TRIG_TAB = {"SENS", "THRESH", "CURVE"};
 
@@ -210,6 +212,14 @@ final class DrumView extends View {
             default: p.sensitivity = SENS_MIN + v * (SENS_MAX - SENS_MIN);
         }
     }
+    private String sheetValue(int i) {
+        if (sheet == 1) return Math.round(audio.mix[i] * 100) + "%";
+        if (sheet == 2) return Math.round(knob[i] * 100) + "%";
+        Trigger.Pad p = trigger.pad(i);
+        if (trigParam == 1) return String.valueOf(p.threshold);
+        if (trigParam == 2) return String.format(java.util.Locale.US, "%.2f", p.curve);
+        return String.format(java.util.Locale.US, "%.2f", p.sensitivity);
+    }
     private RectF slot(int i) {
         float w = (900 + ex) / 2, l = 222 + (i % 2) * w, t = 175 + (i / 2) * 66;
         return new RectF(l + 130, t, l + w - 30, t + 40);
@@ -220,6 +230,7 @@ final class DrumView extends View {
         p.setColor(0xE6000000); c.drawRect(170, 85, 1174 + ex, 671 + ey, p);
         frame.draw(c, 178, 92, 1166 + ex, 664 + ey);
         center(c, TITLES[sheet - 1], 672 + ex / 2, 137, 20, CYAN);
+        if (sheet != 4) center(c, SUBS[sheet - 1], 672 + ex / 2, 158, 10, GREY);
         RectF x = closeBox();
         button(c, "TUTUP", x.left, x.top, x.right, x.bottom, false, 0, 0);
         if (sheet == 3) {
@@ -236,6 +247,7 @@ final class DrumView extends View {
             text(c, sheet == 2 ? FX[i] : NAMES[i], r.left - 12, r.centerY() + 5, 14, WHITE, Paint.Align.RIGHT);
             p.setColor(0x33FFFFFF); c.drawRoundRect(r, 6, 6, p);
             p.setColor(sheet == 3 ? AMBER : CYAN); c.drawRoundRect(r.left, r.top, r.left + r.width() * value(i), r.bottom, 6, 6, p);
+            text(c, sheetValue(i), r.right + 26, r.centerY() + 4, 9, GREY, Paint.Align.RIGHT);
         }
     }
     private void slide(float x, float y) {

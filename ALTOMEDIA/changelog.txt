@@ -2,3 +2,4 @@
 - MIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve
 - Tutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)
 - Tampilan popup pengaturan baru: kartu menu, ikon, panduan ESP32, dialog teks konsisten
+- Panel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar
