@@ -1,1 +1,1 @@
-- Tampilan layar penuh yang menyesuaikan ukuran layar HP
+- Bingkai baru untuk layar LCD dan popup

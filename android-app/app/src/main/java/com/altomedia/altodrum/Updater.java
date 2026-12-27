@@ -81,6 +81,7 @@ final class Updater {
         showing = true;
         d.setOnDismissListener(x -> showing = false);
         d.show();
+        Frame.apply(d);
 
         File dir = a.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
         File apk = new File(dir, "altodrum-" + j.optLong("version_code") + ".apk");

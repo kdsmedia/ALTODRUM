@@ -30,8 +30,10 @@ final class DrumView extends View {
     private void at(Canvas c, float cx) { c.save(); c.translate(672 + ex / 2 + (cx - 672) * spread - cx, ey / 2); }
 
     private String version = "";
+    private final Frame frame;
     DrumView(Context c) {
         super(c);
+        frame = new Frame(c, 22);
         try { version = "v" + c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; }
         catch (Exception ignored) { }
     }
@@ -150,7 +152,7 @@ final class DrumView extends View {
         Path lcdFrame = new Path();
         lcdFrame.moveTo(470, 135); lcdFrame.lineTo(874, 135); lcdFrame.lineTo(840, 228); lcdFrame.lineTo(504, 228); lcdFrame.close();
         p.setColor(0xFF555B63); c.drawPath(lcdFrame, p);
-        box(c, 506, 154, 838, 216, 6, 0xFF0D1418, 0xFF17242B);
+        frame.draw(c, 496, 142, 848, 224);
         button(c, "PREV", 517, 165, 555, 186, false); button(c, "NEXT", 788, 165, 826, 186, false);
         center(c, "KIT 0" + (kit + 1) + ": " + KITS[kit], 672, 183, 19, CYAN);
         center(c, "SAMPLE RATE: -- • LATENCY: -- • BUFFER: --", 672, 207, 11, GREY);
@@ -198,14 +200,13 @@ final class DrumView extends View {
         c.restore();
         at(c, 672);
         // visualizer dari riwayat velocity
-        box(c, 518, 446, 826, 564, 12, 0xFF5A6068, 0xFF3A3F46);
-        box(c, 531, 458, 813, 553, 5, 0xFF0B1317, 0xFF122028);
+        frame.draw(c, 516, 444, 828, 566);
         for (int k = 0; k < 24; k++) {
             float x = 540 + k * 5.4f, a = 1 + history[k] / 5f;
             line(c, x, 498 - a, x, 498 + a, 2, CYAN);
             line(c, 676 + k * 5.4f, 528, 676 + k * 5.4f, 527 - history[k] / 2.2f, 4, ORANGE);
         }
-        center(c, last, 672, 546, 10, GREY);
+        center(c, last, 672, 545, 10, GREY);
 
         c.restore();
         // panel bawah

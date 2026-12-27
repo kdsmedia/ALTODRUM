@@ -12,7 +12,7 @@ final class InfoMenu {
             "Hubungi Admin", "Beri Rating di Play Store", "Versi Aplikasi", "Periksa Pembaruan"};
 
     static void show(Activity a) {
-        new AlertDialog.Builder(a).setTitle("AltoDrum").setItems(ITEMS, (d, i) -> {
+        Frame.apply(new AlertDialog.Builder(a).setTitle("AltoDrum").setItems(ITEMS, (d, i) -> {
             if (i == 0) text(a, i, "AltoDrum adalah modul suara drum elektronik dan pengontrol untuk perangkat drum rakitan "
                     + "berbasis ESP32.\n\nPengembang: ALTOMEDIA INDONESIA\n\nVersi awal: pembacaan pad dan velocity. Suara belum tersedia.");
             else if (i == 1) text(a, i, "AltoDrum tidak meminta akses lokasi, kontak, mikrofon, atau penyimpanan, "
@@ -27,11 +27,11 @@ final class InfoMenu {
             else if (i == 4) rate(a);
             else if (i == 6) Updater.check(a, true);
             else text(a, i, version(a));
-        }).show();
+        }).show());
     }
 
     private static void text(Context c, int i, String body) {
-        new AlertDialog.Builder(c).setTitle(ITEMS[i]).setMessage(body).setPositiveButton("Tutup", null).show();
+        Frame.apply(new AlertDialog.Builder(c).setTitle(ITEMS[i]).setMessage(body).setPositiveButton("Tutup", null).show());
     }
 
     private static void open(Context c, Intent intent, String error) {
