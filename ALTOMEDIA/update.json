@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "0.1.6",
+  "versionCode": 7,
+  "versionName": "0.1.7",
   "date": "2026-12-27",
-  "changelog": "Unduh pembaruan langsung di aplikasi dengan progres\nVerifikasi SHA-256 sebelum pemasangan\nCoba lagi jika unduhan gagal"
+  "changelog": "Tampilan layar penuh yang menyesuaikan ukuran layar HP"
 }

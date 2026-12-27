@@ -1,18 +1,16 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.6",
-  "version_code": 6,
+  "version_name": "0.1.7",
+  "version_code": 7,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "9d9e27b1133b9c22bff22f894ac673e34b9326bcf1ba5854200ebd3c66320623",
+  "sha256": "5c97e478ba2fa32c09b8b3ee30b0c545056b5275008d5b3a85321ed7949cea55",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Unduh pembaruan langsung di aplikasi dengan progres",
-    "Verifikasi SHA-256 sebelum pemasangan",
-    "Coba lagi jika unduhan gagal"
+    "Tampilan layar penuh yang menyesuaikan ukuran layar HP"
   ]
 }
