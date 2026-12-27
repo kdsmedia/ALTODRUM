@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "0.1.9",
+  "versionCode": 10,
+  "versionName": "0.1.10",
   "date": "2026-12-27",
-  "changelog": "Hi-Hat kini tampil pada satu tiang seperti drum asli"
+  "changelog": "Hi-Hat kini tampil pada satu tiang seperti drum asli\nBingkai layar LCD dan popup lebih bersih, tanpa latar hitam"
 }
