@@ -4,7 +4,7 @@ import android.media.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-/** Sound engine: sampel & sintesis drum dicampur di satu thread. Kick memakai 10 velocity layer. */
+/** Sound engine: sampel & sintesis drum dicampur di satu thread. Tiap pad punya 3 varian (velocity + round-robin). */
 final class Audio implements Runnable {
     static final int CLICK = 12;
     final int rate = AudioTrack.getNativeOutputSampleRate(AudioManager.STREAM_MUSIC);
@@ -108,9 +108,11 @@ final class Audio implements Runnable {
         float[][][] b = bank;
         if (b != null && pad >= 0 && pad < b.length && b[pad] != null && b[pad].length > 1) {
             int cnt = b[pad].length;
-            // velocity memilih lapisan (dalam -> cerah); round-robin menambah variasi
-            int base = (int) Math.round((Math.max(1, Math.min(127, velocity)) - 1) / 126.0 * (cnt - 1));
-            var = Math.min(cnt - 1, Math.max(0, base + (rr++ & 1)));
+            int v = Math.max(1, Math.min(127, velocity));
+            // velocity memilih lapisan (soft -> hard); round-robin di sekitar lapisan itu
+            int base = (int) Math.round((v - 1) / 126.0 * (cnt - 1));
+            int lo = Math.max(0, base - 1), hi = Math.min(cnt - 1, base + 1);
+            var = lo + (rr++ % (hi - lo + 1));
         }
         queue.add(new float[]{pad, var, g * (pad == CLICK ? 1 : mix[pad]), 0});
     }
@@ -135,13 +137,22 @@ final class Audio implements Runnable {
             b[11] = new float[][]{metal(.6f * len, tune * 1.5f)};
             return b;
         }
-        // Kit akustik: set sampel Real Drum per kit. Cymbal generik dari std/hard.
-        String gen = (k == 1 || k == 2) ? "hard" : "std";
-        String dir = "k" + k;
-        String[] path = {
-                dir + "/kick", dir + "/snare", dir + "/tom1", dir + "/tom2", dir + "/tom3", dir + "/floor",
-                dir + "/closehh", dir + "/openhh", dir + "/crash", dir + "/ride", gen + "/crashr", dir + "/splash"};
-        for (int pad = 0; pad < 12; pad++) b[pad] = new float[][]{sample(path[pad], 1f, 1f)};
+        // Kit akustik: 3 varian per pad dari pool sampel bersama (urut soft -> hard).
+        String[] pool = {"kick", "snare", "tom1", "tom2", "tom2", "floor", "closehh", "openhh", "crash", "ride", "crash", "splash"};
+        int[] count = {10, 16, 9, 10, 10, 8, 9, 6, 9, 12, 9, 9};
+        float[] tune = {1, 1, 1, 1, .85f, 1, 1, 1, 1, 1, 1, 1};
+        for (int pad = 0; pad < 12; pad++) {
+            int n = count[pad];
+            int base = Math.min(k, n - 1);
+            if (pad == 4) base = (base + n / 2) % n;                          // TOM 3: mid tom lain, pitch turun
+            if (pad == 10) base = (base + ((k == 1 || k == 2) ? n / 3 : n / 2)) % n; // CRASH 2
+            int[] idx = {base % n, (base + n / 3) % n, (base + 2 * n / 3) % n};
+            Arrays.sort(idx);
+            b[pad] = new float[][]{
+                    sample("src/" + pool[pad] + "_" + (idx[0] + 1), tune[pad], 1f),
+                    sample("src/" + pool[pad] + "_" + (idx[1] + 1), tune[pad], 1f),
+                    sample("src/" + pool[pad] + "_" + (idx[2] + 1), tune[pad], 1f)};
+        }
         return b;
     }
 
