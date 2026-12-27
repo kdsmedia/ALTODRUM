@@ -1,6 +1,6 @@
 {
-  "versionCode": 14,
-  "versionName": "0.1.14",
+  "versionCode": 17,
+  "versionName": "0.1.17",
   "date": "2026-12-27",
-  "changelog": "10 drum kit dengan tampilan 3D yang berbeda\nLayar pemilihan Drum Kit (tombol DRUM KIT)\nKit terakhir yang dipilih tersimpan"
+  "changelog": "Tombol silver 3D dengan ukuran dan teks yang konsisten\nLCD tanpa blok dengan teks berwarna sesuai fitur\nTombol power tekan dengan lampu RGB berkedip"
 }

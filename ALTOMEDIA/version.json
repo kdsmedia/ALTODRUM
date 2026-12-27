@@ -1,18 +1,18 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.14",
-  "version_code": 14,
+  "version_name": "0.1.17",
+  "version_code": 17,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "711b7a87f130b4713edd953183cb8f35684778589db11ae8fa758c153de55ed0",
+  "sha256": "637c79be309c6d2b662bbd04df7128296c73d18247cdee6d37acf17d1eff9728",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "10 drum kit dengan tampilan 3D yang berbeda",
-    "Layar pemilihan Drum Kit (tombol DRUM KIT)",
-    "Kit terakhir yang dipilih tersimpan"
+    "Tombol silver 3D dengan ukuran dan teks yang konsisten",
+    "LCD tanpa blok dengan teks berwarna sesuai fitur",
+    "Tombol power tekan dengan lampu RGB berkedip"
   ]
 }
