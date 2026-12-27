@@ -1,2 +1,3 @@
-- Hi-Hat kini tampil pada satu tiang seperti drum asli
-- Bingkai layar LCD dan popup lebih bersih, tanpa latar hitam
+- Tampilan set drum 3D baru dengan posisi seperti drum fisik
+- Potensio 3D
+- Animasi saat pad dipukul
