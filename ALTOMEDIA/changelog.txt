@@ -1,1 +1,2 @@
 - Hi-Hat kini tampil pada satu tiang seperti drum asli
+- Bingkai layar LCD dan popup lebih bersih, tanpa latar hitam

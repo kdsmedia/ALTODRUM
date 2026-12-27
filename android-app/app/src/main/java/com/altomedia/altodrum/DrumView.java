@@ -149,9 +149,6 @@ final class DrumView extends View {
         board.lineTo(mid + 494 * spread, 558 + ey); board.lineTo(mid - 494 * spread, 558 + ey); board.close();
         p.setColor(0xFF33373D); c.drawPath(board, p);
         c.save(); c.translate(ex / 2, 0);
-        Path lcdFrame = new Path();
-        lcdFrame.moveTo(470, 135); lcdFrame.lineTo(874, 135); lcdFrame.lineTo(840, 228); lcdFrame.lineTo(504, 228); lcdFrame.close();
-        p.setColor(0xFF555B63); c.drawPath(lcdFrame, p);
         frame.draw(c, 496, 142, 848, 224);
         button(c, "PREV", 517, 165, 555, 186, false); button(c, "NEXT", 788, 165, 826, 186, false);
         center(c, "KIT 0" + (kit + 1) + ": " + KITS[kit], 672, 183, 19, CYAN);
