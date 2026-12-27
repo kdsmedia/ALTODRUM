@@ -140,7 +140,7 @@ final class Audio implements Runnable {
         String dir = "k" + k;
         String[] path = {
                 dir + "/kick", dir + "/snare", dir + "/tom1", dir + "/tom2", dir + "/tom3", dir + "/floor",
-                dir + "/closehh", dir + "/openhh", dir + "/crash", "std/ride", gen + "/crashr", dir + "/splash"};
+                dir + "/closehh", dir + "/openhh", dir + "/crash", dir + "/ride", gen + "/crashr", dir + "/splash"};
         for (int pad = 0; pad < 12; pad++) b[pad] = new float[][]{sample(path[pad], 1f, 1f)};
         return b;
     }
