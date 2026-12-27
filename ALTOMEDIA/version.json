@@ -1,12 +1,12 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.82",
-  "version_code": 82,
+  "version_name": "0.1.83",
+  "version_code": 83,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "29f66572e481829c3044f2c4be0a2bdc3651e5f9369ffa404a7bc5d32efe58c1",
+  "sha256": "311ea63fa109e53a5288110f2d423f5f0a4e40ff3de16bb7647b38ded2174596",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
@@ -22,6 +22,7 @@
     "Splash memakai VideoView dengan z-order on top agar video tidak tertutup lapisan hitam",
     "Splash video memenuhi seluruh layar (center-crop), tidak menyisakan hitam di kanan",
     "Kick lebih bass: low-pass 240 Hz + sub-bass + body, tidak lagi snare-like",
-    "Volume output drum dinaikkan (makeup gain 4x + soft limiter), tidak lagi pelan"
+    "Volume output drum dinaikkan (makeup gain 4x + soft limiter), tidak lagi pelan",
+    "Kick lebih terdengar di speaker HP: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, level +30%"
   ]
 }
