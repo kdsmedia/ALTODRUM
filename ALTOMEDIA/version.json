@@ -1,12 +1,12 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.80",
-  "version_code": 80,
+  "version_name": "0.1.81",
+  "version_code": 81,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "1e2c69332610ce9e5a0524be8922bdd31c26e69a3e4a28aab23ee365ad3fb37c",
+  "sha256": "3835f472f60d51782340d639d564dc73f42e657ac374e1cc6665967e90238ba9",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
@@ -20,6 +20,7 @@
     "Tombol power dan pengaturan diperbesar; posisi knob disesuaikan agar tetap rapi",
     "Splashscreen video intro.mp4 (5 detik) saat aplikasi dibuka",
     "Splash memakai VideoView dengan z-order on top agar video tidak tertutup lapisan hitam",
-    "Splash video memenuhi seluruh layar (center-crop), tidak menyisakan hitam di kanan"
+    "Splash video memenuhi seluruh layar (center-crop), tidak menyisakan hitam di kanan",
+    "Kick lebih bass: low-pass 240 Hz + sub-bass + body, tidak lagi snare-like"
   ]
 }
