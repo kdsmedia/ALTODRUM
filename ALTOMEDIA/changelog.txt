@@ -1,2 +1,1 @@
-- Pad jauh lebih besar dan rapat
-- Aplikasi terbuka di tampilan drum penuh; tombol MENU membuka panel
+- Suara drum akustik asli (rekaman Virtuosity Drums, CC0)

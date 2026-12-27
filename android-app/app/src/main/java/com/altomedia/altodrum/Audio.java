@@ -16,6 +16,31 @@ final class Audio implements Runnable {
     private volatile boolean running;
     private Thread thread;
 
+    android.content.res.AssetManager assets;
+
+    /** WAV mono 16-bit 44,1 kHz (header 44 byte), disetel nadanya dan dipendekkan. */
+    private float[] sample(String name, float tune, float len) {
+        try (java.io.InputStream in = assets.open("drum/" + name + ".wav")) {
+            java.io.ByteArrayOutputStream all = new java.io.ByteArrayOutputStream();
+            byte[] tmp = new byte[8192];
+            for (int n; (n = in.read(tmp)) > 0; ) all.write(tmp, 0, n);
+            byte[] d = all.toByteArray();
+            int count = (d.length - 44) / 2;
+            double step = 44100.0 * tune / rate;
+            float[] o = new float[(int) ((count - 1) / step * Math.min(1, len))];
+            for (int i = 0; i < o.length; i++) {
+                double p = i * step;
+                int j = (int) p, a = 44 + 2 * j;
+                float x = (short) ((d[a] & 255) | (d[a + 1] << 8)), y = (short) ((d[a + 2] & 255) | (d[a + 3] << 8));
+                float fade = Math.min(1, (o.length - i) / (o.length * .2f));
+                o[i] = (float) ((x + (y - x) * (p - j)) / 32768 * fade);
+            }
+            return o;
+        } catch (java.io.IOException e) {
+            return new float[0];
+        }
+    }
+
     Audio() { Arrays.fill(mix, .8f); }
 
     void kit(final int k) { new Thread(() -> bank = build(k)).start(); }
@@ -39,6 +64,11 @@ final class Audio implements Runnable {
         b[8] = metal(1.6f * len, tune * .9f); b[9] = metal(1.8f * len, tune * 1.25f);
         b[10] = metal(1.4f * len, tune * .75f); b[11] = metal(.6f * len, tune * 1.5f);
         b[CLICK] = tone(1500, 0, .04f, 0);
+        if (k != 6) {                              // kit Electronic tetap sintesis
+            String[] file = {"kick", "snare", "htom", "htom", "ltom", "ltom", "hhc", "hho", "crash", "ride", "crash2", "crash"};
+            float[] pitch = {1, 1, 1.12f, .94f, 1.08f, .9f, 1, 1, 1, 1, 1, 1.5f};
+            for (int i = 0; i < 12; i++) b[i] = sample(file[i], pitch[i] * tune, len);
+        }
         return b;
     }
 

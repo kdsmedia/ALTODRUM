@@ -46,6 +46,7 @@ final class DrumView extends View {
         for (int i = 0; i < 12; i++) { audio.mix[i] = pr.getFloat("mix" + i, .8f); sens[i] = pr.getFloat("sens" + i, 1); }
         for (int i = 0; i < 4; i++) knob[i] = pr.getFloat("knob" + i, knob[i]);
         audio.knob = knob;
+        audio.assets = c.getAssets();
         audio.kit(kit);
         fullMode = power;                  // layar awal: drum penuh
         try { version = "v" + c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; }
