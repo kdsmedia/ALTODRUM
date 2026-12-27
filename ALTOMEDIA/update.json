@@ -1,6 +1,6 @@
 {
-  "versionCode": 10,
-  "versionName": "0.1.10",
+  "versionCode": 11,
+  "versionName": "0.1.11",
   "date": "2026-12-27",
-  "changelog": "Hi-Hat kini tampil pada satu tiang seperti drum asli\nBingkai layar LCD dan popup lebih bersih, tanpa latar hitam"
+  "changelog": "Tampilan set drum 3D baru dengan posisi seperti drum fisik\nPotensio 3D\nAnimasi saat pad dipukul"
 }

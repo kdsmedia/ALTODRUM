@@ -1,17 +1,18 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.10",
-  "version_code": 10,
+  "version_name": "0.1.11",
+  "version_code": 11,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "f7cfc6871f953d5646463cc90f57bc8bb823599dece46c093819018d577b38fd",
+  "sha256": "e2a0a402f03554352506b8276f13818ee804ec8006f22e270c982924e2e9e259",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Hi-Hat kini tampil pada satu tiang seperti drum asli",
-    "Bingkai layar LCD dan popup lebih bersih, tanpa latar hitam"
+    "Tampilan set drum 3D baru dengan posisi seperti drum fisik",
+    "Potensio 3D",
+    "Animasi saat pad dipukul"
   ]
 }
