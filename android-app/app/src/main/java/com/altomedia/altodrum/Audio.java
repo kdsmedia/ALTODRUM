@@ -16,7 +16,7 @@ final class Audio implements Runnable {
     private volatile int gen;                       // penjaga agar kit yang terakhir dipilih menang
     private volatile boolean running;
     private Thread thread;
-    private int rr;                                 // round-robin (jika ada varian)
+    private int rr[] = new int[16];                // round-robin per pad (jika ada varian)
 
     android.content.res.AssetManager assets;
 
@@ -112,9 +112,19 @@ final class Audio implements Runnable {
             // velocity memilih lapisan (soft -> hard); round-robin di sekitar lapisan itu
             int base = (int) Math.round((v - 1) / 126.0 * (cnt - 1));
             int lo = Math.max(0, base - 1), hi = Math.min(cnt - 1, base + 1);
-            var = lo + (rr++ % (hi - lo + 1));
+            var = lo + (rr[pad]++ % (hi - lo + 1));
         }
         queue.add(new float[]{pad, var, g * (pad == CLICK ? 1 : mix[pad]), 0});
+    }
+
+    /** Indeks 3 varian (urut soft->hard) untuk kit k, pad, dari pool berukuran n. */
+    static int[] picks(int k, int pad, int n) {
+        int base = Math.min(k, n - 1);
+        if (pad == 4) base = (base + n / 2) % n;                                  // TOM 3: mid tom lain
+        if (pad == 10) base = (base + ((k == 1 || k == 2) ? n / 3 : n / 2)) % n;   // CRASH 2
+        int[] idx = {base % n, (base + n / 3) % n, (base + 2 * n / 3) % n};
+        Arrays.sort(idx);
+        return idx;
     }
 
     private float[][][] build(int k) {
@@ -143,11 +153,7 @@ final class Audio implements Runnable {
         float[] tune = {1, 1, 1, 1, .85f, 1, 1, 1, 1, 1, 1, 1};
         for (int pad = 0; pad < 12; pad++) {
             int n = count[pad];
-            int base = Math.min(k, n - 1);
-            if (pad == 4) base = (base + n / 2) % n;                          // TOM 3: mid tom lain, pitch turun
-            if (pad == 10) base = (base + ((k == 1 || k == 2) ? n / 3 : n / 2)) % n; // CRASH 2
-            int[] idx = {base % n, (base + n / 3) % n, (base + 2 * n / 3) % n};
-            Arrays.sort(idx);
+            int[] idx = picks(k, pad, n);
             b[pad] = new float[][]{
                     sample("src/" + pool[pad] + "_" + (idx[0] + 1), tune[pad], 1f),
                     sample("src/" + pool[pad] + "_" + (idx[1] + 1), tune[pad], 1f),

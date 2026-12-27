@@ -114,6 +114,27 @@ public class CoreTest {
         return o.toByteArray();
     }
 
+    @Test public void variantsAreDistinctSortedAndInRange() {
+        int[] count = {10, 16, 9, 10, 10, 8, 9, 6, 9, 12, 9, 9};
+        for (int k : new int[] {0, 1, 2, 3, 4, 5, 7, 8, 9}) {
+            for (int pad = 0; pad < 12; pad++) {
+                int[] p = Audio.picks(k, pad, count[pad]);
+                assertEquals(3, p.length);
+                assertTrue(p[0] >= 0 && p[2] < count[pad]);
+                assertTrue(p[0] < p[1] && p[1] < p[2]);
+            }
+        }
+    }
+
+    @Test public void crash2UsesDifferentVariantsThanCrash() {
+        int[] a = Audio.picks(0, 8, 9), b = Audio.picks(0, 10, 9);
+        assertTrue(a[0] != b[0] || a[1] != b[1] || a[2] != b[2]);
+    }
+
+    @Test public void tom3DiffersFromTom2() {
+        assertTrue(Audio.picks(3, 4, 10)[0] != Audio.picks(3, 3, 10)[0]);
+    }
+
     @Test public void decodeWavPcm16Mono() {
         short[] v = {0, 1000, -1000, 16384, -16384};
         byte[] data = new byte[v.length * 2];
