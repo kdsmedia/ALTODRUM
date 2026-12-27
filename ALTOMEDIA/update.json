@@ -1,6 +1,6 @@
 {
-  "versionCode": 24,
-  "versionName": "0.1.24",
+  "versionCode": 26,
+  "versionName": "0.1.26",
   "date": "2026-12-27",
-  "changelog": "Semua kit memakai satu kick\\n- Set drum diperbesar dan jarak antar pad direnggangkan\\n- Tombol DRUM PLAY membuka mode main layar penuh\\n"
+  "changelog": "Suara drum (sintesis) untuk 10 kit\nMixer, efek reverb/delay, sensitivitas trigger\nRekam, putar, stop, dan metronome"
 }
