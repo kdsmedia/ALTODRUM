@@ -1,6 +1,6 @@
 {
-  "versionCode": 34,
-  "versionName": "0.1.34",
+  "versionCode": 36,
+  "versionName": "0.1.36",
   "date": "2026-12-27",
-  "changelog": "Tombol efek dan rekam dihapus, menu lebih ringkas\nPower dan pengaturan dipindah ke atas potensio"
+  "changelog": "Posisi, ukuran, dan gaya drum disesuaikan dengan contoh"
 }

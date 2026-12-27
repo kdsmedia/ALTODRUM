@@ -1,17 +1,16 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.34",
-  "version_code": 34,
+  "version_name": "0.1.36",
+  "version_code": 36,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "7b7556bfba7f9bc06a61e7663b781e92431e19a3588fcc3feae2f1fd3d9721d7",
+  "sha256": "0b98dca8468a0250a646406cf247aadcbca2d90986a12dc3724b6fc1f4cb69d4",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Tombol efek dan rekam dihapus, menu lebih ringkas",
-    "Power dan pengaturan dipindah ke atas potensio"
+    "Posisi, ukuran, dan gaya drum disesuaikan dengan contoh"
   ]
 }
