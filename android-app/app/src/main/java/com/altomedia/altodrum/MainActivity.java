@@ -13,11 +13,8 @@ import java.util.List;
 
 public class MainActivity extends Activity implements SerialInputOutputManager.Listener {
     private static final String PERMISSION = "com.altomedia.altodrum.USB_PERMISSION";
-    private static final String[] PADS = {"Kick", "Snare", "Tom 1", "Tom 2", "Tom 3",
-            "Floor Tom", "Hi-Hat 1", "Hi-Hat 2", "Crash", "Ride"};
-    private final TextView[] pads = new TextView[10];
     private final PacketParser parser = new PacketParser();
-    private TextView status;
+    private DrumView view;
     private UsbManager usb;
     private UsbSerialPort port;
     private SerialInputOutputManager io;
@@ -26,7 +23,7 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
         @Override public void onReceive(Context c, Intent i) {
             if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(i.getAction())) disconnect("ESP32 terputus");
             else if (i.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) connect(false);
-            else status.setText("Izin USB ditolak. Tekan Hubungkan untuk mencoba lagi.");
+            else view.status("Izin USB ditolak. Tekan Hubungkan untuk mencoba lagi.");
         }
     };
 
@@ -34,36 +31,10 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         usb = (UsbManager) getSystemService(USB_SERVICE);
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.rgb(18, 20, 24));
-        status = new TextView(this);
-        status.setTextColor(Color.WHITE);
-        root.addView(status);
-        Button button = new Button(this);
-        button.setText("Hubungkan");
-        button.setOnClickListener(v -> connect(true));
-        root.addView(button);
-        Button menu = new Button(this);
-        menu.setText("Menu");
-        menu.setOnClickListener(v -> InfoMenu.show(this));
-        root.addView(menu);
-        LinearLayout row = null;
-        for (int i = 0; i < 10; i++) {
-            if (i % 5 == 0) {
-                row = new LinearLayout(this);
-                root.addView(row, new LinearLayout.LayoutParams(-1, 0, 1));
-            }
-            pads[i] = new TextView(this);
-            pads[i].setText(PADS[i]);
-            pads[i].setTextColor(Color.WHITE);
-            pads[i].setGravity(Gravity.CENTER);
-            pads[i].setBackgroundColor(Color.rgb(45, 49, 58));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
-            lp.setMargins(6, 6, 6, 6);
-            row.addView(pads[i], lp);
-        }
-        setContentView(root);
+        view = new DrumView(this);
+        view.onConnect = () -> connect(true);
+        view.onSettings = () -> InfoMenu.show(this);
+        setContentView(view);
         IntentFilter filter = new IntentFilter(PERMISSION);
         filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
@@ -77,7 +48,7 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
     private void connect(boolean ask) {
         if (port != null) return;
         List<UsbSerialDriver> found = UsbSerialProber.getDefaultProber().findAllDrivers(usb);
-        if (found.isEmpty()) { status.setText("ESP32 tidak ditemukan. Periksa kabel OTG."); return; }
+        if (found.isEmpty()) { view.status("ESP32 tidak ditemukan. Periksa kabel OTG."); return; }
         UsbSerialDriver driver = found.get(0);
         if (!usb.hasPermission(driver.getDevice())) {
             if (ask) {
@@ -97,7 +68,7 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
             port.setRTS(false);
             io = new SerialInputOutputManager(port, this);
             io.start();
-            status.setText("Terhubung, menunggu data...");
+            view.status("Terhubung, menunggu data...");
         } catch (Exception e) {
             disconnect("Gagal membuka USB: " + e.getMessage());
         }
@@ -109,18 +80,20 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
             try { port.close(); } catch (Exception ignored) { }
             port = null;
         }
-        status.setText(why);
+        view.status(why);
     }
 
     @Override public void onNewData(byte[] data) {
         parser.feed(data, data.length, (type, sensor, peak, t, seq) -> runOnUiThread(() -> {
-            if (type == 2) { status.setText("Terhubung. Firmware v" + peak); return; }
-            int v = Velocity.map(peak, 120, 4095, 1.0);
-            TextView pad = pads[sensor];
-            pad.setText(PADS[sensor] + "\n" + v);
-            pad.setBackgroundColor(Color.rgb(40, 80 + v, 200));
-            pad.postDelayed(() -> pad.setBackgroundColor(Color.rgb(45, 49, 58)), 120);
+            if (type == 2) view.status("Terhubung (USB OTG) • firmware v" + peak);
+            else view.hit(sensor, Velocity.map(peak, 120, 4095, 1.0), peak);
         }));
+    }
+
+    @Override public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        if (focus) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
     }
 
     @Override public void onRunError(Exception e) { runOnUiThread(() -> disconnect("Koneksi USB terputus")); }
