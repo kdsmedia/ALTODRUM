@@ -1,3 +1,3 @@
-- Tombol silver 3D dengan ukuran dan teks yang konsisten
-- LCD tanpa blok dengan teks berwarna sesuai fitur
-- Tombol power tekan dengan lampu RGB berkedip
+- Tata letak drum baru tampak atas
+- 10 kit dengan warna dan corak berbeda, termasuk set dua kick
+- Simbal berayun saat dipukul; pad bisa diketuk di layar

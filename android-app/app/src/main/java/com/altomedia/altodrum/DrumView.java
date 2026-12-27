@@ -11,11 +11,11 @@ import android.widget.Toast;
 final class DrumView extends View {
     private static final String[] KITS = KitData.NAMES;
     private static final String[] NAMES = {"KICK", "SNARE", "TOM 1", "TOM 2", "TOM 3", "FLOOR TOM",
-            "HI-HAT 1", "HI-HAT 2", "CRASH", "RIDE"};
+            "CLOSE HH", "OPEN HH", "CRASH", "RIDE", "CRASH 2", "SPLASH"};
     private static final int CYAN = 0xFF5FD4F5, WHITE = 0xFFE8EAED, GREY = 0xFFA4AAB2, GREEN = 0xFF46E08A, ORANGE = 0xFFFFA23A;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final int[] vel = new int[10];
-    private final long[] hit = new long[10];
+    private final int[] vel = new int[12];
+    private final long[] hit = new long[12];
     private final int[] history = new int[24];
     private final float[] knob = {.82f, .90f, .35f, .40f};
     private String status = "BELUM TERHUBUNG";
@@ -104,84 +104,100 @@ final class DrumView extends View {
     /** 1 tepat saat dipukul, lalu turun ke 0. */
     private float glow(int pad) { return Math.max(0, 1 - (System.currentTimeMillis() - hit[pad]) / 260f); }
 
-    /** Gambar (2 piksel per satuan pada ukuran penuh) dipusatkan di x, dengan titik tinggi ay diletakkan di y. */
-    private void sprite(Canvas c, int id, float x, float y, float ay, int sample) {
-        Bitmap b = art(id, sample);
-        float w = b.getWidth() * sample / 2f, h = b.getHeight() * sample / 2f;
-        dst.set(x - w / 2, y - ay, x + w / 2, y - ay + h);
-        c.drawBitmap(b, null, dst, art);
+    private final Camera camera = new Camera();
+    private final Matrix tilt = new Matrix();
+    private static final long SWING_MS = 2400;
+    private static final int[] CYMBALS = {10, 11, 8, 9, 7, 6};
+
+    /** x, y, radius tiap pad (indeks = ID pad); dua kick memakai KICK2 untuk bass kedua. */
+    private static final float[][] SINGLE = {{405, 342, 95}, {242, 325, 68}, {228, 205, 54}, {337, 155, 60}, {448, 206, 60},
+            {575, 297, 78}, {113, 266, 69}, {103, 314, 68}, {415, 102, 66}, {567, 133, 87}, {122, 143, 78}, {253, 111, 54}};
+    private static final float[][] DOUBLE = {{300, 350, 88}, {390, 265, 64}, {285, 198, 54}, {390, 150, 58}, {495, 198, 54},
+            {605, 302, 74}, {140, 252, 62}, {128, 334, 62}, {465, 95, 66}, {590, 140, 82}, {145, 135, 76}, {285, 90, 54}};
+    private static final float[] KICK2 = {482, 350, 88};
+
+    private void disc(Canvas c, int id, float x, float y, float r, int sample) {
+        dst.set(x - r * 1.047f, y - r * 1.047f, x + r * 1.047f, y + r * 1.047f);
+        c.drawBitmap(art(id, sample), null, dst, art);
     }
 
-    /** Nama pad seperti sablon: tinta menempel di permukaan, dipipihkan mengikuti perspektifnya. */
-    private void print(Canvas c, String name, float x, float y, float size, float flat, int ink) {
-        c.save(); c.translate(x, y); c.scale(1, flat);
-        center(c, name, 0, size * .35f, size, ink);
+    /** Nama pad menempel di permukaan, sedikit miring seperti sablon. */
+    private void print(Canvas c, String name, float x, float y, float size, float angle, int ink) {
+        c.save(); c.rotate(angle, x, y);
+        center(c, name, x, y + size * .35f, size, ink);
         c.restore();
     }
 
-    private void drum(Canvas c, int k, int pad, int sample) {
-        float[] g = KitData.PADS[k][pad];
-        float x = g[0], y = g[1], rx = g[2], ry = g[3];
-        float lit = sample == 1 ? glow(pad) : 0, down = 4 * lit;
-        sprite(c, KitData.ART[k][pad], x, y + down, ry + 12, sample);
-        if (lit > 0) oval(c, x, y + down, rx - 8, ry - 6, ((int) (150 * lit) << 24) | 0x3FD2FF);
-        print(c, NAMES[pad], x, y + down + ry * .22f, 17, ry / rx + .12f, KitData.DARK_HEAD[k] ? 0xF0DCE3EE : 0xD8262A33);
-    }
-
-    private void cymbal(Canvas c, int k, int pad, String name, int sample) {
-        float[] g = KitData.PADS[k][pad];
-        float x = g[0], y = g[1], rx = g[2], ry = g[3];
-        float lit = sample == 1 ? glow(pad) : 0;
-        c.save();
-        c.rotate((float) Math.sin((System.currentTimeMillis() - hit[pad]) / 28.0) * 5 * lit, x, y);
-        sprite(c, KitData.ART[k][pad], x, y, ry + 8, sample);
-        if (lit > 0) oval(c, x, y, rx, ry, ((int) (120 * lit) << 24) | 0x7FE3FF);
-        if (name != null) print(c, name, x, y + ry * .56f, 17, .7f, KitData.DARK_CYMBAL[k] ? 0xF0DCE3EE : 0xCC2E2004);
+    private void drum(Canvas c, int k, int pad, float[] g, int sample) {
+        float x = g[0], y = g[1], r = g[2], lit = sample == 1 ? glow(pad) : 0;
+        oval(c, x + 4, y + 8, r + 3, r + 3, 0x80000000);
+        c.save(); c.scale(1 - .035f * lit, 1 - .035f * lit, x, y);
+        disc(c, KitData.DRUM[k], x, y, r, sample);
+        if (lit > 0) oval(c, x, y, r * .86f, r * .86f, ((int) (110 * lit) << 24) | 0xFFFFFF);
+        if (pad == 0) {
+            oval(c, x, y, r * .5f, r * .5f, 0xFFE4E2DC);
+            print(c, NAMES[0], x, y, r * .32f, 0, KitData.RING[k] == 0xFFB9C0C8 ? 0xFF202228 : KitData.RING[k]);
+        } else print(c, NAMES[pad].startsWith("TOM") ? "TOM" : pad == 5 ? "FLOOR" : NAMES[pad], x - (pad == 5 ? r * .42f : 0),
+                y + r * (pad == 5 ? .48f : .71f), 15, pad == 5 ? 40 : 0, 0xFFFFFFFF);
         c.restore();
     }
 
-    private void kick(Canvas c, int k, float x, boolean named, int sample) {
-        float[] g = KitData.PADS[k][0];
-        float y = g[1], r = g[2], lit = sample == 1 ? glow(0) : 0;
-        sprite(c, KitData.ART[k][0], x, y, r + 30, sample);
-        if (lit > 0) {
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4 + 7 * lit); p.setColor(((int) (230 * lit) << 24) | 0x3FD2FF);
-            c.drawOval(x - r * .87f, y - r * .87f, x + r * .87f, y + r * .87f, p);
-            p.setStyle(Paint.Style.FILL);
+    /** Simbal berayun: miring 3D pada porosnya lalu meredam; makin keras makin lebar. */
+    private void cymbal(Canvas c, int k, int pad, float[] g, int sample) {
+        float x = g[0], y = g[1], r = g[2];
+        long age = System.currentTimeMillis() - hit[pad];
+        float ax = 0, ay = 0, az = 0;
+        if (sample == 1 && age >= 0 && age < SWING_MS) {
+            float t = age / 1000f, force = .35f + .65f * vel[pad] / 127f;
+            float a = (float) (force * Math.exp(-t / .65f) * (1 - age / (float) SWING_MS));
+            double w = 2 * Math.PI * (pad == 9 ? 2.0 : pad == 11 ? 3.4 : 2.6) * t;
+            ax = 26 * a * (float) Math.sin(w);
+            ay = 14 * a * (float) Math.sin(w * .83 + 1) * Math.min(1, t * 8);
+            az = 7 * a * (float) Math.sin(w * .5);
         }
-        if (named) print(c, NAMES[0], x, y + r * .43f, 18 * r / 98, 1,
-                k == 1 || k == 3 ? 0xE6202638 : 0xFFF2F4F7);      // tinta gelap untuk membran depan terang
+        oval(c, x + 6, y + 12, r, r * (1 - Math.abs(ax) / 90), 0x66000000);
+        camera.save(); camera.rotateX(ax); camera.rotateY(ay); camera.getMatrix(tilt); camera.restore();
+        tilt.preTranslate(-x, -y); tilt.postTranslate(x, y);
+        c.save(); c.concat(tilt); c.rotate(az, x, y);
+        disc(c, KitData.CYMBAL[k], x, y, r, sample);
+        if (ax != 0) oval(c, x, y, r, r, ax > 0 ? ((int) (ax * 3) << 24) | 0xFFFFFF : (int) (-ax * 4) << 24);
+        print(c, NAMES[pad], x + r * .18f, y + r * .7f, 15, -14, 0xE6201408);
+        c.restore();
     }
 
-    /** Set drum kit k pada panggung 1160 x 430. Kick digambar terakhir: paling depan. */
+    /** Set drum tampak atas pada bidang x 25..695, y 25..445. */
     private void stage(Canvas c, int k, int sample) {
-        Path rug = new Path();
-        rug.moveTo(170, 150); rug.lineTo(990, 150); rug.lineTo(1130, 428); rug.lineTo(30, 428); rug.close();
-        p.setColor(KitData.FLOOR[k]); c.drawPath(rug, p);
-        Bitmap hw = art(KitData.ART[k][10], sample);
-        dst.set(0, 0, hw.getWidth() * sample / 2f, hw.getHeight() * sample / 2f);
-        c.drawBitmap(hw, null, dst, art);
+        boolean twin = KitData.TWIN[k];
+        float[][] g = twin ? DOUBLE : SINGLE;
+        for (int pad = 2; pad <= 4; pad++) drum(c, k, pad, g[pad], sample);
+        if (twin) { drum(c, k, 0, g[0], sample); drum(c, k, 0, KICK2, sample); }
+        drum(c, k, 1, g[1], sample);
+        drum(c, k, 5, g[5], sample);
+        if (!twin) drum(c, k, 0, g[0], sample);
+        for (int pad : CYMBALS) cymbal(c, k, pad, g[pad], sample);
+    }
 
-        cymbal(c, k, 8, "CRASH", sample);
-        cymbal(c, k, 9, "RIDE", sample);
-        for (int pad = 2; pad <= 4; pad++) drum(c, k, pad, sample);     // tiga tom di tengah
-        cymbal(c, k, 7, null, sample);                                    // hi-hat: satu tiang, dua piringan
-        cymbal(c, k, 6, "HI-HAT", sample);
-        line(c, 140, 160, 140, 210, 4, 0xFFC9D0D8);
-        drum(c, k, 1, sample);
-        drum(c, k, 5, sample);
-        if (KitData.TWIN[k]) {                                            // dua bass drum, satu input
-            kick(c, k, 510, false, sample);
-            kick(c, k, 650, false, sample);
-            print(c, NAMES[0], 580, 403, 18, 1, 0xFFF2F4F7);
-        } else kick(c, k, 580, true, sample);
+    private float kitScale() { return Math.min((1004 + ex) / 670f, (435 + ey) / 420f); }
+    private float kitX() { return 170 + (1004 + ex) / 2 - 360 * kitScale(); }
+    private float kitY() { return 135 + (435 + ey) / 2 - 235 * kitScale(); }
+
+    /** Pad paling atas di titik layar (x, y), atau -1. */
+    private int padAt(float x, float y) {
+        float u = (x - kitX()) / kitScale(), v = (y - kitY()) / kitScale();
+        boolean twin = KitData.TWIN[kit];
+        float[][] g = twin ? DOUBLE : SINGLE;
+        int[] order = twin ? new int[]{6, 7, 9, 8, 11, 10, 5, 1, 0, 4, 3, 2} : new int[]{6, 7, 9, 8, 11, 10, 0, 5, 1, 4, 3, 2};
+        for (int pad : order)
+            if (Math.hypot(u - g[pad][0], v - g[pad][1]) <= g[pad][2]
+                    || pad == 0 && twin && Math.hypot(u - KICK2[0], v - KICK2[1]) <= KICK2[2]) return pad;
+        return -1;
     }
 
     private void kit(Canvas c) {
-        float s = Math.min((1004 + ex) / 1160f, (435 + ey) / 430f);
-        c.save();
-        c.translate(170 + (1004 + ex - 1160 * s) / 2, 135 + (435 + ey - 430 * s) / 2);
-        c.scale(s, s);
+        p.setColor(0xFF121316); c.drawRect(170, 136, 1174 + ex, 569 + ey, p);
+        c.save(); c.clipRect(170, 136, 1174 + ex, 569 + ey);
+        for (float x = -300; x < 1180 + ex; x += 16) line(c, x, 136, x + 450 + ey, 586 + ey, 5, 0xFF1C1E22);
+        c.translate(kitX(), kitY()); c.scale(kitScale(), kitScale());
         stage(c, kit, 1);
         c.restore();
     }
@@ -209,9 +225,9 @@ final class DrumView extends View {
                 c.drawRoundRect(r.left, r.top, r.right, r.bottom, 8, 8, p);
                 p.setStyle(Paint.Style.FILL);
             }
-            float s = Math.min((r.right - r.left - 8) / 1110f, (r.bottom - r.top - 26) / 400f);
+            float s = Math.min((r.right - r.left - 8) / 670f, (r.bottom - r.top - 26) / 420f);
             c.save();
-            c.translate((r.left + r.right) / 2 - 580 * s, (r.top + r.bottom - 24) / 2 - 232 * s);
+            c.translate((r.left + r.right) / 2 - 360 * s, (r.top + r.bottom - 24) / 2 - 235 * s);
             c.scale(s, s);
             stage(c, i, 4);
             c.restore();
@@ -395,7 +411,7 @@ final class DrumView extends View {
         if (picker) picker(c);
         if (power && !picker) postInvalidateDelayed(50);   // kedip RGB
         if (lastPad >= 0 && System.currentTimeMillis() - hit[lastPad] < 950) postInvalidateDelayed(16);
-        else for (int i = 0; i < 10; i++) if (glow(i) > 0) { postInvalidateDelayed(16); break; }
+        if (power) for (int i = 0; i < 12; i++) if (System.currentTimeMillis() - hit[i] < SWING_MS) { postInvalidateDelayed(16); break; }
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
@@ -413,6 +429,13 @@ final class DrumView extends View {
                 invalidate();
             }
             return true;
+        }
+        int down = e.getActionMasked();
+        if (down == MotionEvent.ACTION_DOWN || down == MotionEvent.ACTION_POINTER_DOWN) {
+            int i = e.getActionIndex();
+            float tx = (e.getX(i) - dx) / scale + 170, ty = (e.getY(i) - dy) / scale + 85;
+            int pad = ty > 136 && ty < 569 + ey ? padAt(tx, ty) : -1;
+            if (pad >= 0) hit(pad, 100, 3200);
         }
         if (e.getAction() == MotionEvent.ACTION_DOWN) {
             downY = y; dragKnob = by > 600 && by < 665 && kx > 802 && kx < 1082 ? (int) ((kx - 802) / 70) : -1;
