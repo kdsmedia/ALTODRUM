@@ -1,0 +1,334 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Panduan Play Console AltoDrum</title>
+<style>
+@page{size:A4;margin:17mm 15mm}
+body{font-family:DejaVu Sans,Arial,sans-serif;font-size:10pt;line-height:1.55;color:#17212b;margin:0}
+.cover{page-break-after:always;text-align:center;padding-top:25mm}
+.cover img{width:120mm;border-radius:5mm}
+.cover h1{font-size:25pt;color:#0b5f73;margin:8mm 0 3mm}
+.cover p{color:#4d5b69}
+.doc{page-break-before:always}
+.doc:first-of-type{page-break-before:auto}
+.doclabel{font-size:8pt;color:#7b8794;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3mm}
+h1{font-size:20pt;color:#0b5f73;margin:0 0 3mm;border-bottom:1px solid #d8e1e8;padding-bottom:2mm}
+h2{font-size:14pt;color:#0b5f73;margin:5mm 0 2mm}
+h3{font-size:11.5pt;color:#253746;margin:4mm 0 1.5mm}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm 5mm;padding:0}
+li{margin:1mm 0}
+table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:8.8pt}
+th,td{border:1px solid #b9c6d1;padding:1.5mm;text-align:left;vertical-align:top}
+th{background:#eaf6fa}
+code{background:#eef3f7;padding:.3mm 1mm;border-radius:1mm;font-family:DejaVu Sans Mono,monospace;font-size:.92em}
+pre{background:#f2f5f8;border:1px solid #d8e1e8;padding:2.5mm;border-radius:2mm;white-space:pre-wrap;font-size:8.5pt}
+blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background:#f4fbfd}
+</style></head><body>
+<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Panduan Play Console AltoDrum</h1><p>Store listing, app access, ads, rating, audience, data safety, permissions<br>ALTOMEDIA INDONESIA<br>2026-12-27</p><p>Versi aplikasi 0.1.85 • https://kdsmedia.github.io/ALTODRUM/</p></div>
+<section class="doc"><div class="doclabel">06_PLAY_CONSOLE/README.md</div><h1>Panduan pengisian Google Play Console</h1>
+<p>Dokumen ini berisi jawaban yang sesuai kondisi aplikasi <strong>AltoDrum 0.1.85</strong>. Tampilan Play Console dapat berubah; gunakan nama field/menu sebagai panduan.</p>
+<h2>Urutan</h2>
+<ol>
+<li>Buat akun developer dan verifikasi identitas.</li>
+<li>Buat aplikasi baru.</li>
+<li>Isi App content: privacy, ads, content rating, target audience, data safety, app access.</li>
+<li>Isi Store listing: nama, deskripsi, ikon, feature graphic, screenshot.</li>
+<li>Unggah AAB ke Internal testing.</li>
+<li>Uji dengan penguji internal.</li>
+<li>Closed testing jika diwajibkan.</li>
+<li>Ajukan production access.</li>
+<li>Kirim untuk review.</li>
+<li>Tangani penolakan jika ada.</li>
+<li>Terbitkan dan pantau.</li>
+</ol>
+<h2>Berkas</h2>
+<ul>
+<li><code>STORE_LISTING.md</code></li>
+<li><code>APP_ACCESS.md</code></li>
+<li><code>ADS_DECLARATION.md</code></li>
+<li><code>CONTENT_RATING.md</code></li>
+<li><code>TARGET_AUDIENCE.md</code></li>
+<li><code>DATA_SAFETY.md</code></li>
+<li><code>PERMISSIONS_DECLARATION.md</code></li>
+<li><code>PRICING_DISTRIBUTION.md</code></li>
+<li><code>PRIVACY_URL.md</code></li>
+<li><code>REVIEW_CHECKLIST.md</code></li>
+</ul>
+<h2>Catatan</h2>
+<ul>
+<li>Jangan mengisi “ya” untuk iklan/analytics jika tidak ada.</li>
+<li>Jangan mengunggah screenshot mockup ke production; ganti dengan capture perangkat.</li>
+<li><code>REQUEST_INSTALL_PACKAGES</code> harus dijelaskan sebagai update resmi, bukan toko aplikasi.</li>
+</ul></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/STORE_LISTING.md</div><h1>Store listing Play Console</h1>
+<h2>Nama aplikasi</h2>
+<p><code>AltoDrum: Drum Elektronik</code></p>
+<h2>Deskripsi singkat</h2>
+<p><code>Drum elektronik Android dengan trigger piezo ESP32 lewat USB OTG.</code></p>
+<h2>Deskripsi lengkap</h2>
+<p>Gunakan teks di <code>03_PLAY_STORE/listing/NAMA_DESKRIPSI.md</code> (bagian “Deskripsi lengkap”). Panjang di bawah 4000 karakter.</p>
+<h2>Kategori</h2>
+<p><code>Musik &amp; Audio</code></p>
+<h2>Tag</h2>
+<p><code>electronic drum</code>, <code>drum module</code>, <code>ESP32</code>, <code>piezo</code>, <code>USB OTG</code>, <code>MIDI</code>.</p>
+<h2>Kontak</h2>
+<ul>
+<li>Email: altomediaindonesia@gmail.com</li>
+<li>Website: https://kdsmedia.github.io/ALTODRUM/</li>
+<li>Privacy: https://kdsmedia.github.io/ALTODRUM/privacy-policy.html</li>
+</ul>
+<h2>Grafik</h2>
+<ul>
+<li>Ikon 512: <code>03_PLAY_STORE/icon-512.png</code></li>
+<li>Feature graphic: <code>03_PLAY_STORE/feature-graphic-1024x500.png</code></li>
+<li>Screenshot: <code>03_PLAY_STORE/screenshots/</code> (ganti mockup dengan capture perangkat)</li>
+<li>Video: opsional; jika ada, unggah ke YouTube dan masukkan URL.</li>
+</ul>
+<h2>Catatan</h2>
+<ul>
+<li>Jangan mencantumkan “download APK” di luar Play Store.</li>
+<li>Jangan memakai kata “terbaik”, “nomor 1”, atau klaim kompatibilitas semua HP.</li>
+</ul></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/APP_ACCESS.md</div><h1>App access</h1>
+<h2>Pertanyaan</h2>
+<p>“Apakah aplikasi memiliki bagian yang dibatasi dan memerlukan kredensial?”</p>
+<h2>Jawaban</h2>
+<p><strong>Tidak ada login/kredensial.</strong> Semua fitur aplikasi dapat dibuka tanpa akun.</p>
+<h2>Penjelasan untuk reviewer</h2>
+<ul>
+<li>Aplikasi tidak memiliki akun, langganan, atau konten berbayar.</li>
+<li>Fitur utama membutuhkan hardware ESP32 melalui USB OTG. Reviewer dapat membuka aplikasi dan melihat UI tanpa hardware; fitur trigger memerlukan hardware.</li>
+<li>Audio output memerlukan jack headphone/ampli; UI tetap dapat diuji tanpa audio.</li>
+<li>MIDI Studio memerlukan periferal MIDI; fitur opsional.</li>
+<li>Tidak ada test account yang perlu diberikan.</li>
+</ul>
+<h2>Catatan</h2>
+<p>Jika Play Console menanyakan “login required”, pilih <strong>No</strong>. Jangan membuat kredensial palsu.</p></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/ADS_DECLARATION.md</div><h1>Ads declaration</h1>
+<h2>Jawaban</h2>
+<p><strong>Aplikasi tidak menampilkan iklan.</strong></p>
+<ul>
+<li>Tidak ada SDK iklan.</li>
+<li>Tidak ada banner/interstitial/rewarded.</li>
+<li>Tidak ada pembelian dalam aplikasi.</li>
+<li>Tidak ada penawaran berbayar.</li>
+</ul>
+<h2>Catatan</h2>
+<p>Jika di masa depan menambahkan iklan, deklarasi ini harus diubah dan privacy policy diperbarui.</p></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/CONTENT_RATING.md</div><h1>Content rating</h1>
+<h2>Kategori aplikasi</h2>
+<p>Musik &amp; Audio; utilitas/hardware.</p>
+<h2>Jawaban kuesioner (ringkasan)</h2>
+<ul>
+<li>Kekerasan: tidak.</li>
+<li>Konten seksual/nuditas: tidak.</li>
+<li>Bahasa kasar: tidak.</li>
+<li>Narkoba/alkohol/tembakau: tidak.</li>
+<li>Perjudian: tidak.</li>
+<li>Konten menakutkan: tidak.</li>
+<li>UGC/chat/sharing: tidak.</li>
+<li>Iklan: tidak.</li>
+<li>Pembelian: tidak.</li>
+<li>Lokasi: tidak untuk iklan.</li>
+<li>Tautan eksternal: email, Play Store, GitHub (update).</li>
+</ul>
+<h2>Perkiraan rating</h2>
+<p>IARC/Google Play biasanya memberikan <strong>Everyone / PEGI 3 / rated for all</strong> untuk aplikasi tanpa konten sensitif. Rating final ditentukan oleh IARC/Play Console, bukan oleh dokumen ini.</p>
+<h2>Catatan</h2>
+<ul>
+<li>Aplikasi memiliki tautan eksternal dan update APK; pastikan reviewer dapat memahami bahwa itu bukan toko aplikasi.</li>
+<li>Jangan memilih kategori “Children” kecuali aplikasi memang dirancang untuk anak dan memenuhi Families Policy.</li>
+</ul></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/TARGET_AUDIENCE.md</div><h1>Target audience</h1>
+<h2>Jawaban</h2>
+<ul>
+<li><strong>Kelompok usia:</strong> 13–17 dan 18+.</li>
+<li><strong>Bukan untuk anak di bawah 13.</strong></li>
+<li><strong>Tidak mengikuti Families Policy.</strong></li>
+<li><strong>Tidak menampilkan iklan.</strong></li>
+</ul>
+<h2>Alasan</h2>
+<ul>
+<li>Aplikasi melibatkan perakitan elektronik, tegangan piezo, ampli, dan volume audio.</li>
+<li>Membutuhkan pemahaman hardware dan keselamatan listrik.</li>
+<li>Tidak ada konten anak, karakter, atau gameplay anak.</li>
+</ul>
+<h2>Catatan</h2>
+<p>Jika memilih 13+, Play Console mungkin meminta konfirmasi bahwa aplikasi tidak menarik untuk anak. Pastikan store listing tidak menampilkan maskot/anak.</p></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/DATA_SAFETY.md</div><h1>Data safety</h1>
+<h2>Ringkasan</h2>
+<p>Aplikasi <strong>tidak mengumpulkan atau membagikan data pengguna</strong> ke ALTOMEDIA. Tidak ada akun, analytics, iklan, atau crash reporting.</p>
+<h2>Jawaban utama</h2>
+<table>
+<thead>
+<tr>
+<th>Pertanyaan</th>
+<th>Jawaban</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apakah aplikasi mengumpulkan data?</td>
+<td><strong>Tidak</strong></td>
+</tr>
+<tr>
+<td>Apakah aplikasi membagikan data?</td>
+<td><strong>Tidak</strong></td>
+</tr>
+<tr>
+<td>Apakah data dienkripsi saat transit?</td>
+<td>Tidak berlaku untuk data yang dikumpulkan; update memakai HTTPS</td>
+</tr>
+<tr>
+<td>Apakah pengguna dapat meminta penghapusan?</td>
+<td><strong>Ya</strong> — clear data/uninstall; tidak ada data server</td>
+</tr>
+<tr>
+<td>Apakah aplikasi memakai cookie?</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Apakah aplikasi memakai ID iklan?</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Apakah aplikasi memakai analytics?</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Apakah aplikasi memakai crash reporting?</td>
+<td>Tidak</td>
+</tr>
+</tbody>
+</table>
+<h2>Data lokal (tidak dianggap “collected” oleh developer)</h2>
+<ul>
+<li>pengaturan kit/mixer/trigger/MIDI;</li>
+<li>MAC MIDI Bluetooth terakhir;</li>
+<li>cache video;</li>
+<li>APK update.</li>
+</ul>
+<p>Data ini tidak dikirim ke ALTOMEDIA.</p>
+<h2>Pihak ketiga</h2>
+<ul>
+<li>GitHub: hosting update; dapat mencatat IP.</li>
+<li>Google Play: distribusi/rating.</li>
+<li>Email: hanya jika pengguna menghubungi.</li>
+</ul>
+<h2>Penjelasan untuk reviewer</h2>
+<ul>
+<li>Tidak ada login.</li>
+<li>Tidak ada iklan.</li>
+<li>Tidak ada layanan analytics.</li>
+<li>Izin Bluetooth/lokasi hanya untuk MIDI BLE.</li>
+<li>Izin instalasi hanya untuk update resmi.</li>
+</ul>
+<h2>Catatan</h2>
+<p>Jika Play Console menanyakan “data collected”, jawab <strong>No</strong> untuk semua kategori. Jika kebijakan internal menganggap IP address yang dikirim ke GitHub sebagai “collection”, konsultasikan dengan reviewer; namun aplikasi tidak menyimpan/menjual data tersebut.</p></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/PERMISSIONS_DECLARATION.md</div><h1>Permissions declaration</h1>
+<h2><code>REQUEST_INSTALL_PACKAGES</code></h2>
+<p><strong>Digunakan?</strong> Ya.</p>
+<p><strong>Tujuan:</strong> memasang APK pembaruan resmi AltoDrum yang diunduh dari GitHub setelah verifikasi SHA-256 dan package name. Pengguna harus mengaktifkan izin “Install unknown apps” dan mengonfirmasi instalasi.</p>
+<p><strong>Bukan:</strong> toko aplikasi, sideloading aplikasi pihak ketiga, atau instalasi otomatis tanpa persetujuan.</p>
+<p><strong>Jika ditolak Play:</strong> hapus alur update APK mandiri dan arahkan pengguna ke Play Store. Perubahan ini memerlukan update aplikasi.</p>
+<h2><code>BLUETOOTH_SCAN</code></h2>
+<ul>
+<li><code>neverForLocation</code>.</li>
+<li>Hanya saat pengguna mengaktifkan MIDI Bluetooth.</li>
+<li>Tidak untuk lokasi/iklan.</li>
+</ul>
+<h2><code>BLUETOOTH_CONNECT</code></h2>
+<ul>
+<li>Hanya untuk MIDI Bluetooth.</li>
+</ul>
+<h2><code>ACCESS_FINE_LOCATION</code> (maxSdkVersion 30)</h2>
+<ul>
+<li>Hanya untuk scan BLE pada Android 11 ke bawah.</li>
+<li>Tidak disimpan/dikirim.</li>
+</ul>
+<h2><code>POST_NOTIFICATIONS</code></h2>
+<ul>
+<li>Notifikasi update lokal.</li>
+<li>Tidak ada push/FCM.</li>
+</ul>
+<h2><code>INTERNET</code></h2>
+<ul>
+<li>Cek/unduh update GitHub.</li>
+</ul>
+<h2>USB host</h2>
+<ul>
+<li><code>android.hardware.usb.host</code> required=true; fitur inti.</li>
+</ul>
+<h2>Catatan</h2>
+<p>Sertakan video/screenshot alur update jika Play meminta bukti. Jangan mengklaim izin yang tidak dipakai.</p></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/PRICING_DISTRIBUTION.md</div><h1>Pricing dan distribusi</h1>
+<ul>
+<li><strong>Harga:</strong> Gratis.</li>
+<li><strong>In-app purchases:</strong> Tidak.</li>
+<li><strong>Langganan:</strong> Tidak.</li>
+<li><strong>Iklan:</strong> Tidak.</li>
+<li><strong>Negara:</strong> Semua negara yang didukung Google Play; prioritas Indonesia.</li>
+<li><strong>Perangkat:</strong> Android 8.0+; USB host wajib.</li>
+<li><strong>Tablet/lipat:</strong> didukung secara UI landscape; uji perangkat.</li>
+<li><strong>Program:</strong> tidak mengikuti Families, tidak mengikuti Play Pass.</li>
+</ul>
+<h2>Catatan</h2>
+<ul>
+<li>Jika ingin membatasi ke Indonesia terlebih dahulu, pilih negara Indonesia; perbarui saat siap global.</li>
+<li>AAB 0.1.85 siap untuk internal testing.</li>
+<li>Jangan mengaktifkan production sebelum uji perangkat dan privacy URL aktif.</li>
+</ul></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/PRIVACY_URL.md</div><h1>Privacy policy URL</h1>
+<h2>URL yang direkomendasikan</h2>
+<p><code>https://kdsmedia.github.io/ALTODRUM/privacy-policy.html</code></p>
+<h2>Status</h2>
+<p>Halaman privacy policy sudah dibuat di <code>08_WEBSITE/privacy-policy.html</code>. URL di atas baru aktif setelah GitHub Pages/hosting diaktifkan oleh pemilik repo.</p>
+<h2>Cara mengaktifkan GitHub Pages</h2>
+<ol>
+<li>Buka repo <code>kdsmedia/ALTODRUM</code> → Settings → Pages.</li>
+<li>Source: branch <code>main</code>, folder <code>/</code> atau <code>/docs</code>.</li>
+<li>Salin isi <code>08_WEBSITE/</code> ke root/<code>docs</code> repo.</li>
+<li>Tunggu deployment; buka URL.</li>
+<li>Pastikan halaman dapat diakses tanpa login dan menampilkan kebijakan terbaru.</li>
+</ol>
+<h2>Alternatif hosting</h2>
+<ul>
+<li>Netlify/Vercel/Cloudflare Pages.</li>
+<li>Hosting web biasa.</li>
+<li>Jangan memakai URL <code>file://</code>, Google Drive, atau halaman yang memerlukan login.</li>
+</ul>
+<h2>Catatan</h2>
+<ul>
+<li>Play Console memerlukan URL publik yang valid.</li>
+<li>Perbarui URL di store listing dan Data safety setelah hosting aktif.</li>
+</ul></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/REVIEW_CHECKLIST.md</div><h1>Checklist review Play Console</h1>
+<h2>Sebelum unggah</h2>
+<ul>
+<li>[ ] AAB 0.1.85 siap.</li>
+<li>[ ] Nama/deskripsi final.</li>
+<li>[ ] Ikon 512 dan feature graphic 1024×500.</li>
+<li>[ ] Screenshot perangkat nyata (bukan mockup).</li>
+<li>[ ] Privacy policy URL aktif.</li>
+<li>[ ] Data safety diisi.</li>
+<li>[ ] Content rating diisi.</li>
+<li>[ ] Target audience 13+.</li>
+<li>[ ] App access “No login”.</li>
+<li>[ ] Ads “No”.</li>
+<li>[ ] Permissions declaration <code>REQUEST_INSTALL_PACKAGES</code>.</li>
+<li>[ ] Kontak developer aktif.</li>
+</ul>
+<h2>Internal testing</h2>
+<ul>
+<li>[ ] AAB diunggah.</li>
+<li>[ ] Catatan rilis diisi.</li>
+<li>[ ] Penguji ditambahkan.</li>
+<li>[ ] Link opt-in dibagikan.</li>
+<li>[ ] Uji instalasi dari Play.</li>
+<li>[ ] Uji USB/ESP32/audio/MIDI.</li>
+<li>[ ] Tidak ada crash blocker.</li>
+</ul>
+<h2>Sebelum production</h2>
+<ul>
+<li>[ ] Closed testing selesai (jika diwajibkan).</li>
+<li>[ ] Semua temuan blocker diperbaiki.</li>
+<li>[ ] Privacy/Data safety konsisten.</li>
+<li>[ ] Screenshot final.</li>
+<li>[ ] Kebijakan <code>REQUEST_INSTALL_PACKAGES</code> diterima.</li>
+<li>[ ] Review checklist internal selesai.</li>
+</ul>
+<h2>Setelah tayang</h2>
+<ul>
+<li>[ ] Pantau crash/ANR.</li>
+<li>[ ] Pantau ulasan.</li>
+<li>[ ] Siapkan update berikutnya.</li>
+</ul></section>
+</body></html>

@@ -1,0 +1,1004 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Dokumentasi Teknis AltoDrum</title>
+<style>
+@page{size:A4;margin:17mm 15mm}
+body{font-family:DejaVu Sans,Arial,sans-serif;font-size:10pt;line-height:1.55;color:#17212b;margin:0}
+.cover{page-break-after:always;text-align:center;padding-top:25mm}
+.cover img{width:120mm;border-radius:5mm}
+.cover h1{font-size:25pt;color:#0b5f73;margin:8mm 0 3mm}
+.cover p{color:#4d5b69}
+.doc{page-break-before:always}
+.doc:first-of-type{page-break-before:auto}
+.doclabel{font-size:8pt;color:#7b8794;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3mm}
+h1{font-size:20pt;color:#0b5f73;margin:0 0 3mm;border-bottom:1px solid #d8e1e8;padding-bottom:2mm}
+h2{font-size:14pt;color:#0b5f73;margin:5mm 0 2mm}
+h3{font-size:11.5pt;color:#253746;margin:4mm 0 1.5mm}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm 5mm;padding:0}
+li{margin:1mm 0}
+table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:8.8pt}
+th,td{border:1px solid #b9c6d1;padding:1.5mm;text-align:left;vertical-align:top}
+th{background:#eaf6fa}
+code{background:#eef3f7;padding:.3mm 1mm;border-radius:1mm;font-family:DejaVu Sans Mono,monospace;font-size:.92em}
+pre{background:#f2f5f8;border:1px solid #d8e1e8;padding:2.5mm;border-radius:2mm;white-space:pre-wrap;font-size:8.5pt}
+blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background:#f4fbfd}
+</style></head><body>
+<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Dokumentasi Teknis AltoDrum</h1><p>Arsitektur, protokol USB, firmware, audio, MIDI, permissions, data, API, security<br>ALTOMEDIA INDONESIA<br>2026-12-27</p><p>Versi aplikasi 0.1.85 • https://kdsmedia.github.io/ALTODRUM/</p></div>
+<section class="doc"><div class="doclabel">05_TECHNICAL/PACKAGE_AND_VERSION.md</div><h1>Package dan versi</h1>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nama aplikasi</td>
+<td>AltoDrum</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>ALTOMEDIA INDONESIA</td>
+</tr>
+<tr>
+<td>Package name</td>
+<td><code>com.altomedia.altodrum</code></td>
+</tr>
+<tr>
+<td>Application ID</td>
+<td><code>com.altomedia.altodrum</code></td>
+</tr>
+<tr>
+<td>Version name</td>
+<td><code>0.1.85</code></td>
+</tr>
+<tr>
+<td>Version code</td>
+<td><code>85</code></td>
+</tr>
+<tr>
+<td>Minimum SDK</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Target SDK</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Compile SDK</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Bahasa utama</td>
+<td>Indonesia</td>
+</tr>
+<tr>
+<td>Orientasi</td>
+<td>Landscape (<code>sensorLandscape</code>)</td>
+</tr>
+<tr>
+<td>Kategori Play Store</td>
+<td>Musik &amp; Audio</td>
+</tr>
+<tr>
+<td>Harga</td>
+<td>Gratis</td>
+</tr>
+<tr>
+<td>Iklan</td>
+<td>Tidak ada</td>
+</tr>
+<tr>
+<td>In-app purchase</td>
+<td>Tidak ada</td>
+</tr>
+<tr>
+<td>Akun/login</td>
+<td>Tidak ada</td>
+</tr>
+</tbody>
+</table>
+<h2>Activity</h2>
+<ul>
+<li><code>com.altomedia.altodrum.SplashActivity</code> — launcher, video intro, exported.</li>
+<li><code>com.altomedia.altodrum.MainActivity</code> — layar utama, exported false.</li>
+<li><code>androidx.core.content.FileProvider</code> — untuk instalasi APK pembaruan.</li>
+</ul>
+<h2>Build</h2>
+<p>APK/AAB 0.1.85 dibuat oleh CI run 85. Version code berasal dari <code>GITHUB_RUN_NUMBER</code>; version name <code>0.1.&lt;run&gt;</code>.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/ARCHITECTURE.md</div><h1>Arsitektur sistem</h1>
+<h2>Alur utama</h2>
+<pre><code>Piezo pad
+  → rangkaian proteksi (10k seri, 1M bleeder, BAT54S/TVS)
+  → ADC ESP32 12-bit
+  → firmware trigger (threshold + peak window + mask)
+  → paket USB serial 12 byte, 921600 baud
+  → USB OTG HP
+  → Android UsbSerial + PacketParser
+  → Audio.play (thread serial)
+  → AudioTrack low-latency
+  → jack headphone HP
+  → ampli / speaker aktif
+</code></pre>
+<h2>Pembagian tugas</h2>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Tugas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32</td>
+<td>Membaca 12 piezo, mendeteksi puncak, mengirim HIT/STATUS. Tidak memutar audio.</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Menerima trigger, memetakan velocity, memutar sampel, UI, mixer, trigger setup, MIDI Studio, update.</td>
+</tr>
+<tr>
+<td>Ampli/speaker</td>
+<td>Menerima audio analog dari jack headphone. Tidak dikontrol aplikasi.</td>
+</tr>
+</tbody>
+</table>
+<h2>Penting</h2>
+<ul>
+<li>USB hanya untuk trigger serial dan daya ESP32. <strong>Audio tidak lewat USB.</strong></li>
+<li>Tidak ada server aplikasi, login, cloud sync, atau database server.</li>
+<li>Tidak ada iklan/analytics SDK.</li>
+<li>Pengaturan disimpan lokal di <code>SharedPreferences("alto")</code>.</li>
+<li>Firmware tidak menyalakan WiFi/Bluetooth karena pin ADC2 dipakai untuk 6 input.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/USB_PROTOCOL.md</div><h1>Protokol USB serial v1</h1>
+<p>Sumber: <code>protocol/README.md</code>, <code>esp32-firmware/include/protocol.h</code>, <code>android-app/.../PacketParser.java</code>.</p>
+<h2>Parameter</h2>
+<ul>
+<li>Baud: <strong>921600</strong>, 8N1, no parity.</li>
+<li>Frame: <strong>12 byte</strong>, big-endian.</li>
+<li>CRC: CRC-8 poly <code>0x07</code>, initial 0, atas byte 1–10.</li>
+<li>Sensor: 12 (ID 0–11).</li>
+<li>Tipe: 1 = HIT, 2 = STATUS.</li>
+</ul>
+<h2>Layout</h2>
+<table>
+<thead>
+<tr>
+<th>Byte</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>SYNC = <code>0xA5</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Versi protokol = 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tipe: 1 HIT, 2 STATUS</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ID sensor 0–11 (STATUS = 0)</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>Peak ADC 12-bit (STATUS = versi firmware)</td>
+</tr>
+<tr>
+<td>6–9</td>
+<td>Timestamp mikrodetik ESP32</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Nomor urut 0–255</td>
+</tr>
+<tr>
+<td>11</td>
+<td>CRC-8 byte 1–10</td>
+</tr>
+</tbody>
+</table>
+<h2>Parser</h2>
+<p><code>PacketParser.feed()</code> menerima fragmen byte, mencari SYNC, memvalidasi versi/tipe/sensor/CRC, lalu memanggil listener. Byte rusak dibuang satu per satu sampai SYNC berikutnya.</p>
+<h2>Status</h2>
+<p>Firmware mengirim STATUS setiap 1000 ms dengan versi firmware di field peak. Aplikasi menampilkan:</p>
+<p><code>Terhubung (USB OTG) • firmware v2</code></p>
+<h2>Aturan</h2>
+<ul>
+<li>Jangan mengirim teks debug di port serial; aliran harus biner.</li>
+<li>Jangan mengubah baud/pin/protokol tanpa memperbarui firmware, app, dokumentasi, dan <code>tools/check_esp32_sync.py</code>.</li>
+<li>Timestamp adalah <code>micros()</code> ESP32, bukan waktu Android; tidak dipakai untuk sinkronisasi jam.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/FIRMWARE.md</div><h1>Firmware ESP32</h1>
+<h2>Target</h2>
+<ul>
+<li>Board: ESP32 WROOM-32 DevKit V1 (30/38 pin).</li>
+<li>Framework: Arduino/PlatformIO.</li>
+<li>File: <code>esp32-firmware/src/main.cpp</code>, <code>include/protocol.h</code>, <code>include/trigger.h</code>.</li>
+<li>Firmware version: <strong>2</strong>.</li>
+<li>WiFi/Bluetooth: tidak dinyalakan.</li>
+</ul>
+<h2>Pin</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pad</th>
+<th>GPIO</th>
+<th>ADC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Kick</td>
+<td>32</td>
+<td>ADC1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Snare</td>
+<td>33</td>
+<td>ADC1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tom 1</td>
+<td>34</td>
+<td>ADC1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tom 2</td>
+<td>35</td>
+<td>ADC1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tom 3</td>
+<td>36 (VP)</td>
+<td>ADC1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Floor Tom</td>
+<td>39 (VN)</td>
+<td>ADC1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hi-Hat 1</td>
+<td>25</td>
+<td>ADC2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Hi-Hat 2</td>
+<td>26</td>
+<td>ADC2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Crash</td>
+<td>27</td>
+<td>ADC2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Ride</td>
+<td>14</td>
+<td>ADC2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Crash 2</td>
+<td>13</td>
+<td>ADC2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Splash</td>
+<td>4</td>
+<td>ADC2</td>
+</tr>
+</tbody>
+</table>
+<p>GPIO 34/35/36/39 input-only; wajib 1M ke GND. GPIO 25/26/27/14/13/4 adalah ADC2; WiFi/BT harus mati.</p>
+<h2>Trigger</h2>
+<ul>
+<li><code>threshold = 120</code> ADC.</li>
+<li><code>window_us = 3000</code> — mengumpulkan peak 3 ms sebelum mengirim.</li>
+<li><code>mask_us = 30000</code> — anti double-hit 30 ms.</li>
+<li>ADC 12-bit, attenuation 11 dB.</li>
+</ul>
+<h2>Loop</h2>
+<p><code>loop()</code> membaca 12 pin secara berurutan, memanggil <code>Trigger.update()</code>, mengirim HIT jika ada, dan STATUS setiap 1 detik. Tidak ada <code>delay()</code>.</p>
+<h2>Build dan flash</h2>
+<p>Lihat <code>01_SOURCE_CODE/ALTODRUM/BUILD_INSTRUCTIONS.md</code> dan <code>TUTORIAL_ESP32_PIEZO.txt</code>.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/ANDROID_APP.md</div><h1>Aplikasi Android</h1>
+<h2>Kelas utama</h2>
+<table>
+<thead>
+<tr>
+<th>Kelas</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SplashActivity</code></td>
+<td>Video intro 5 detik, full-screen, fallback 8 detik</td>
+</tr>
+<tr>
+<td><code>FullScreenVideoView</code></td>
+<td>VideoView yang memenuhi layar (center-crop)</td>
+</tr>
+<tr>
+<td><code>MainActivity</code></td>
+<td>USB permission, SerialInputOutputManager, parser, status</td>
+</tr>
+<tr>
+<td><code>DrumView</code></td>
+<td>UI drum, pad, mixer, efek, trigger setup, MIDI, pengaturan</td>
+</tr>
+<tr>
+<td><code>Audio</code></td>
+<td>AudioTrack low-latency, 10 kit, mixer, reverb/delay, kick synthesis</td>
+</tr>
+<tr>
+<td><code>Trigger</code></td>
+<td>Threshold/ceiling/sensitivity/curve → velocity 1–127</td>
+</tr>
+<tr>
+<td><code>PacketParser</code></td>
+<td>Parser protokol v1 + CRC-8</td>
+</tr>
+<tr>
+<td><code>MidiStudio</code></td>
+<td>MIDI Out/In USB &amp; Bluetooth, clock, program change</td>
+</tr>
+<tr>
+<td><code>Updater</code></td>
+<td>Cek <code>version.json</code>, unduh APK, SHA-256, install</td>
+</tr>
+<tr>
+<td><code>InfoMenu</code></td>
+<td>Dialog Tentang, Versi, Update, Kontak, Rating, Disclaimer</td>
+</tr>
+<tr>
+<td><code>KitData</code></td>
+<td>10 kit dan warna</td>
+</tr>
+</tbody>
+</table>
+<h2>Fitur</h2>
+<ul>
+<li>10 drum kit: Acoustic Rock, Hard Rock, Heavy Metal, Jazz, Pop, Funk, Electronic, Latin, Dangdut, Studio Custom.</li>
+<li>12 pad: Kick, Snare, Tom 1–3, Floor Tom, Close/Open Hi-Hat, Crash, Ride, Crash 2, Splash.</li>
+<li>Mixer volume per pad.</li>
+<li>Efek master/drum/reverb/delay.</li>
+<li>Trigger Setup: threshold, ceiling, sensitivity, curve, min/max velocity.</li>
+<li>MIDI Studio: MIDI Out/In USB &amp; Bluetooth, note per pad, learn, program change, clock, velocity curve, panic, monitor.</li>
+<li>Update APK dari GitHub dengan verifikasi SHA-256.</li>
+<li>Splash video, tampilan landscape, kontrol power.</li>
+</ul>
+<h2>Threading</h2>
+<ul>
+<li>USB callback berjalan di thread <code>SerialInputOutputManager</code>.</li>
+<li>HIT memanggil <code>DrumView.hitNow()</code> → <code>Audio.play()</code> langsung di thread serial.</li>
+<li>Update visual di-<code>post()</code> ke UI.</li>
+<li>Audio thread berprioritas <code>THREAD_PRIORITY_URGENT_AUDIO</code>.</li>
+<li><code>Audio.play()</code> disinkronkan agar producer serial/UI tidak berebut indeks round-robin.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/AUDIO_LATENCY.md</div><h1>Audio dan latency</h1>
+<h2>Output</h2>
+<ul>
+<li><code>AudioTrack</code> mono, sample rate native (biasanya 48 kHz), PCM 16-bit.</li>
+<li><code>USAGE_GAME</code>; Android merutekan ke media route aktif, termasuk jack headphone.</li>
+<li><code>PERFORMANCE_MODE_LOW_LATENCY</code>.</li>
+<li>Block audio <strong>192 frame</strong> (±4 ms pada 48 kHz).</li>
+<li>Buffer minimum <code>AudioTrack.getMinBufferSize</code>, minimal 192×4 byte.</li>
+</ul>
+<h2>Rantai latency</h2>
+<table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Perkiraan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan ADC + trigger firmware</td>
+<td>1–3 ms</td>
+</tr>
+<tr>
+<td>Peak window firmware</td>
+<td>3 ms</td>
+</tr>
+<tr>
+<td>USB 12 byte @921600 + USB OTG</td>
+<td>1–3 ms</td>
+</tr>
+<tr>
+<td>Parser + queue</td>
+<td>&lt;1 ms</td>
+</tr>
+<tr>
+<td>AudioTrack buffer</td>
+<td>±10–20 ms (tergantung HP)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>±15–25 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Angka ini perkiraan; latency aktual bergantung pada HP, driver audio, dan beban sistem.</p>
+<h2>Penguatan</h2>
+<ul>
+<li>Makeup gain 4× + soft limiter <code>tanh</code>.</li>
+<li>Ceiling 0.95.</li>
+<li>Kick: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, sub 48–90 Hz; level kick +30%.</li>
+<li>Tujuan: kick terdengar di speaker HP, bukan hanya sub-bass yang tidak reproducible.</li>
+</ul>
+<h2>Catatan</h2>
+<ul>
+<li>Audio tidak lewat USB.</li>
+<li>Tidak ada fitur perekaman audio.</li>
+<li>Volume mengikuti stream media Android.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/MIDI.md</div><h1>MIDI Studio</h1>
+<h2>Fitur</h2>
+<ul>
+<li>MIDI Out/In melalui USB MIDI dan Bluetooth MIDI (Android MIDI API).</li>
+<li>Note default per pad (36, 38, 48, 45, 41, 43, 42, 46, 49, 51, 57, 55).</li>
+<li>Learn note per pad.</li>
+<li>Program Change untuk kit.</li>
+<li>MIDI Clock 40–300 BPM.</li>
+<li>Velocity curve.</li>
+<li>Panic (all notes off).</li>
+<li>Monitor perangkat MIDI.</li>
+</ul>
+<h2>Izin</h2>
+<ul>
+<li>Android 12+: <code>BLUETOOTH_SCAN</code> (neverForLocation), <code>BLUETOOTH_CONNECT</code>.</li>
+<li>Android 11 ke bawah: <code>BLUETOOTH</code>, <code>BLUETOOTH_ADMIN</code>, <code>ACCESS_FINE_LOCATION</code> untuk scan BLE.</li>
+<li>Fitur MIDI hardware opsional (<code>android.software.midi</code> required=false).</li>
+</ul>
+<h2>Data lokal</h2>
+<ul>
+<li><code>MidiStudio</code> menyimpan pengaturan di <code>SharedPreferences("alto")</code>.</li>
+<li>Alamat MAC perangkat Bluetooth MIDI terakhir dapat disimpan lokal sebagai <code>midiBtMac</code> untuk reconnect.</li>
+<li>Data MIDI tidak dikirim ke server ALTOMEDIA.</li>
+</ul>
+<h2>Batasan</h2>
+<ul>
+<li>Perilaku MIDI hardware belum diuji bench pada paket ini.</li>
+<li>Dukungan bergantung pada perangkat Android dan periferal MIDI.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/PERMISSIONS.md</div><h1>Permissions dan fitur hardware</h1>
+<p>Sumber: <code>android-app/app/src/main/AndroidManifest.xml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Permission / feature</th>
+<th>Tujuan</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INTERNET</code></td>
+<td>Cek update <code>version.json</code> dan unduh APK dari GitHub</td>
+<td>HTTPS</td>
+</tr>
+<tr>
+<td><code>REQUEST_INSTALL_PACKAGES</code></td>
+<td>Memasang APK pembaruan setelah SHA-256 cocok</td>
+<td>Sensitive; perlu deklarasi Play</td>
+</tr>
+<tr>
+<td><code>POST_NOTIFICATIONS</code></td>
+<td>Notifikasi pembaruan (Android 13+)</td>
+<td>Opsional</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH</code> (maxSdk 30)</td>
+<td>MIDI Bluetooth lama</td>
+<td>Hanya saat MIDI BT</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH_ADMIN</code> (maxSdk 30)</td>
+<td>Scan/pair MIDI BT lama</td>
+<td>Hanya saat MIDI BT</td>
+</tr>
+<tr>
+<td><code>ACCESS_FINE_LOCATION</code> (maxSdk 30)</td>
+<td>Scan BLE pada Android 11 ke bawah</td>
+<td>Tidak dipakai untuk lokasi</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH_SCAN</code></td>
+<td>Scan MIDI BLE Android 12+</td>
+<td><code>neverForLocation</code></td>
+</tr>
+<tr>
+<td><code>BLUETOOTH_CONNECT</code></td>
+<td>Hubungkan MIDI BLE</td>
+<td>Hanya saat MIDI BT</td>
+</tr>
+<tr>
+<td><code>android.hardware.usb.host</code></td>
+<td>USB OTG ESP32</td>
+<td><strong>required=true</strong></td>
+</tr>
+<tr>
+<td><code>android.software.midi</code></td>
+<td>MIDI API</td>
+<td>required=false</td>
+</tr>
+<tr>
+<td><code>android.hardware.bluetooth_le</code></td>
+<td>MIDI BLE</td>
+<td>required=false</td>
+</tr>
+</tbody>
+</table>
+<h2>Tidak diminta</h2>
+<ul>
+<li>Kamera</li>
+<li>Mikrofon</li>
+<li>Kontak</li>
+<li>Lokasi saat runtime untuk fitur selain scan BLE lama</li>
+<li>Penyimpanan luas / MANAGE_EXTERNAL_STORAGE</li>
+<li>SMS/telepon</li>
+</ul>
+<h2>Catatan Play Store</h2>
+<p><code>REQUEST_INSTALL_PACKAGES</code> dan <code>BLUETOOTH_SCAN</code> memerlukan perhatian kebijakan. Aplikasi tidak berfungsi sebagai toko aplikasi; izin instalasi hanya untuk update resmi AltoDrum dari URL GitHub yang diizinkan.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/DATA_STORAGE.md</div><h1>Data storage</h1>
+<h2>SharedPreferences</h2>
+<p>Nama file: <code>alto</code> (<code>Context.getSharedPreferences("alto", 0)</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kit</code></td>
+<td>Kit aktif 0–9</td>
+</tr>
+<tr>
+<td><code>power</code></td>
+<td>Status power UI</td>
+</tr>
+<tr>
+<td><code>mix0..mix11</code></td>
+<td>Volume per pad</td>
+</tr>
+<tr>
+<td><code>knob0..knob3</code></td>
+<td>Master, drum, reverb, delay</td>
+</tr>
+<tr>
+<td><code>trigsens0..11</code></td>
+<td>Sensitivitas trigger</td>
+</tr>
+<tr>
+<td><code>trigthr0..11</code></td>
+<td>Threshold aplikasi</td>
+</tr>
+<tr>
+<td><code>trigceil0..11</code></td>
+<td>Ceiling</td>
+</tr>
+<tr>
+<td><code>trigcurve0..11</code></td>
+<td>Curve</td>
+</tr>
+<tr>
+<td><code>trigminv0..11</code>, <code>trigmaxv0..11</code></td>
+<td>Min/max velocity</td>
+</tr>
+<tr>
+<td><code>midi*</code></td>
+<td>Pengaturan MIDI (out/in, channel, clock, BPM, note, curve, device)</td>
+</tr>
+<tr>
+<td><code>midiBtMac</code></td>
+<td>MAC perangkat Bluetooth MIDI terakhir (lokal)</td>
+</tr>
+</tbody>
+</table>
+<h2>File cache</h2>
+<ul>
+<li><code>cacheDir/intro.mp4</code> — salinan video splash untuk pemutaran.</li>
+<li><code>getExternalFilesDir(DOWNLOADS)/altodrum-&lt;code&gt;.apk</code> — APK pembaruan yang diunduh.</li>
+<li>File APK dihapus/diverifikasi sebelum dipasang.</li>
+</ul>
+<h2>Tidak ada</h2>
+<ul>
+<li>SQLite/Room.</li>
+<li>Database server.</li>
+<li>Cloud sync.</li>
+<li>Akun pengguna.</li>
+<li>Analytics/crash reporting.</li>
+<li>Iklan.</li>
+</ul>
+<h2>Penghapusan</h2>
+<p>Pengguna dapat menghapus data lokal dengan:</p>
+<p><code>Settings → Apps → AltoDrum → Storage → Clear data</code></p>
+<p>atau uninstall aplikasi. Tidak ada data server yang perlu dihapus.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/API.md</div><h1>API dan integrasi</h1>
+<h2>API aplikasi</h2>
+<p>Aplikasi <strong>tidak</strong> menyediakan REST/GraphQL API publik. Tidak ada backend ALTOMEDIA.</p>
+<h2>Integrasi 1 — USB serial ESP32</h2>
+<ul>
+<li>Protokol biner v1, 12 byte, 921600 8N1.</li>
+<li>Lihat <code>05_TECHNICAL/USB_PROTOCOL.md</code>.</li>
+<li>Arah: ESP32 → Android untuk HIT/STATUS.</li>
+<li>Tidak ada perintah Android → ESP32 pada protokol saat ini.</li>
+</ul>
+<h2>Integrasi 2 — update statis GitHub</h2>
+<ul>
+<li><code>GET https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/version.json</code></li>
+<li><code>GET</code> APK pada <code>apk_url</code> (harus diawali base URL yang sama).</li>
+<li>Verifikasi <code>version_code</code> &gt; installed, <code>sha256</code> APK, package name.</li>
+<li>Tidak ada autentikasi; file publik.</li>
+</ul>
+<h2>Integrasi 3 — Android MIDI API</h2>
+<ul>
+<li>MIDI Out/In USB dan Bluetooth.</li>
+<li>Tidak memakai API jaringan.</li>
+</ul>
+<h2>Integrasi 4 — email/Play Store</h2>
+<ul>
+<li><code>mailto:altomediaindonesia@gmail.com</code></li>
+<li><code>market://details?id=com.altomedia.altodrum</code></li>
+<li>Dibuka melalui intent Android; tidak ada data yang dikirim otomatis.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/SERVER.md</div><h1>Server dan hosting</h1>
+<h2>Server aplikasi</h2>
+<p><strong>Tidak ada server aplikasi.</strong> Tidak ada backend, API login, database cloud, atau push server.</p>
+<h2>Update</h2>
+<ul>
+<li>File statis di GitHub:</li>
+<li><code>ALTOMEDIA/version.json</code></li>
+<li><code>ALTOMEDIA/update.json</code> (kompatibilitas)</li>
+<li><code>ALTOMEDIA/apk/AltoDrum.apk</code></li>
+<li>Host: <code>raw.githubusercontent.com</code> (HTTPS).</li>
+<li>Aplikasi memeriksa update saat dibuka dan setiap 6 jam; juga manual dari PENGATURAN.</li>
+<li>APK diverifikasi SHA-256 dan package name sebelum dipasang.</li>
+</ul>
+<h2>Website/legal</h2>
+<ul>
+<li>Halaman HTML disediakan di <code>08_WEBSITE/</code>.</li>
+<li>Rekomendasi hosting: GitHub Pages repo <code>kdsmedia/ALTODRUM</code>, folder root atau <code>docs/</code>.</li>
+<li>URL yang dituju: <code>https://kdsmedia.github.io/ALTODRUM/</code>.</li>
+<li>Privacy policy: <code>https://kdsmedia.github.io/ALTODRUM/privacy-policy.html</code>.</li>
+<li>Tidak ada cookie/analytics di halaman yang disediakan.</li>
+</ul>
+<h2>Catatan</h2>
+<ul>
+<li>GitHub dapat mencatat IP/akses sesuai kebijakan GitHub.</li>
+<li>Tidak ada data pengguna yang disimpan oleh ALTOMEDIA.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/DATABASE.md</div><h1>Database</h1>
+<h2>Aplikasi Android</h2>
+<p>Tidak ada database relasional. Data disimpan di <code>SharedPreferences("alto")</code>; lihat <code>DATA_STORAGE.md</code>.</p>
+<h2>Firmware</h2>
+<p>Tidak ada database/flash storage aplikasi. Firmware hanya menyimpan state di RAM (trigger, seq, status timer).</p>
+<h2>Server</h2>
+<p>Tidak ada database server.</p>
+<h2>Backup</h2>
+<p>Karena tidak ada database, backup database tidak berlaku. Yang perlu dibackup:</p>
+<ul>
+<li>source code,</li>
+<li>aset,</li>
+<li>konfigurasi build,</li>
+<li>keystore (terpisah, aman),</li>
+<li>metadata rilis (<code>version.json</code>, <code>release.json</code>, changelog).</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/SECURITY.md</div><h1>Keamanan</h1>
+<h2>Prinsip</h2>
+<ul>
+<li>Tidak ada akun/password di aplikasi.</li>
+<li>Tidak ada analytics/ads SDK.</li>
+<li>Tidak ada data pengguna yang dikirim ke server ALTOMEDIA.</li>
+<li>Update APK memakai HTTPS dan verifikasi SHA-256.</li>
+<li>URL APK dibatasi harus diawali base URL GitHub yang diizinkan.</li>
+<li>Package APK diverifikasi sebelum instalasi.</li>
+</ul>
+<h2>Permission berisiko</h2>
+<ul>
+<li><code>REQUEST_INSTALL_PACKAGES</code>: hanya untuk update resmi; pengguna harus mengaktifkan izin sumber tidak dikenal.</li>
+<li><code>BLUETOOTH_SCAN</code>/<code>CONNECT</code>: hanya saat MIDI Studio Bluetooth digunakan.</li>
+<li><code>ACCESS_FINE_LOCATION</code> maxSdk30: hanya untuk scan BLE lama; tidak untuk lokasi.</li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li>Piezo menghasilkan transient tinggi; wajib 10k seri, 1M bleeder, BAT54S/TVS.</li>
+<li>Jangan beri 5V ke GPIO ESP32.</li>
+<li>Jangan sambung piezo langsung ke GPIO.</li>
+<li>Jangan mencampur ground audio/ampli sembarangan; hindari ground loop.</li>
+</ul>
+<h2>Supply chain</h2>
+<ul>
+<li>Dependensi: <code>usb-serial-for-android 3.8.1</code>, <code>androidx.core 1.15.0</code>, JUnit 4.13.2.</li>
+<li>CI build dari source repo; artifact di-commit.</li>
+<li>Jangan commit keystore/password/token.</li>
+</ul>
+<h2>Batasan</h2>
+<ul>
+<li>APK v2 signed; tidak ada v1 (minSdk 26).</li>
+<li>Sertifikat upload key self-signed; normal untuk upload key.</li>
+<li>Uji keamanan perangkat fisik dan Play Console belum dilakukan.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/COMPATIBILITY.md</div><h1>Kompatibilitas</h1>
+<h2>Android</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum</td>
+<td>Android 8.0 (API 26)</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Android 15 (API 35)</td>
+</tr>
+<tr>
+<td>Orientasi</td>
+<td>Landscape</td>
+</tr>
+<tr>
+<td>ABI</td>
+<td>Tidak ada native lib khusus; Java/Kotlin runtime</td>
+</tr>
+<tr>
+<td>USB host</td>
+<td>Wajib untuk trigger ESP32</td>
+</tr>
+<tr>
+<td>Jack headphone</td>
+<td>Diperlukan untuk output ke ampli</td>
+</tr>
+<tr>
+<td>Bluetooth MIDI</td>
+<td>Opsional</td>
+</tr>
+<tr>
+<td>USB MIDI</td>
+<td>Opsional</td>
+</tr>
+</tbody>
+</table>
+<h2>Perangkat yang disarankan</h2>
+<ul>
+<li>HP Android dengan USB OTG dan jack headphone (atau adapter audio).</li>
+<li>ESP32 WROOM-32 DevKit V1.</li>
+<li>12 piezo + rangkaian proteksi.</li>
+<li>Ampli/speaker aktif.</li>
+<li>OTG hub berdaya jika HP membatasi arus.</li>
+</ul>
+<h2>Layar</h2>
+<ul>
+<li>UI dirancang untuk landscape; mendukung berbagai rasio.</li>
+<li>Screenshot Play Store memakai 1920×1080.</li>
+<li>Uji perangkat lipat/tablet tetap diperlukan.</li>
+</ul>
+<h2>Batasan</h2>
+<ul>
+<li>Belum diuji pada Android 8–15 fisik.</li>
+<li>Beberapa HP tidak mendukung OTG atau membatasi arus.</li>
+<li>Perilaku audio/latency berbeda per HP.</li>
+<li>MIDI Bluetooth bergantung pada stack Android/periferal.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/NOTIFICATIONS.md</div><h1>Notifikasi</h1>
+<h2>Jenis</h2>
+<ul>
+<li>Notifikasi pembaruan lokal saat <code>version.json</code> lebih baru.</li>
+<li>Channel: <code>update</code>, importance default.</li>
+<li>Ikon: <code>android.R.drawable.stat_sys_download_done</code>.</li>
+</ul>
+<h2>Izin</h2>
+<ul>
+<li>Android 13+: <code>POST_NOTIFICATIONS</code>.</li>
+<li>Jika ditolak, notifikasi tidak tampil; dialog update tetap bisa muncul saat aplikasi dibuka.</li>
+</ul>
+<h2>Bukan push notification</h2>
+<ul>
+<li>Tidak ada FCM, OneSignal, atau push server.</li>
+<li>Tidak ada token perangkat.</li>
+<li>Pemeriksaan update dilakukan lokal setiap 6 jam saat aplikasi berjalan dan saat manual.</li>
+</ul>
+<h2>Catatan Play</h2>
+<ul>
+<li>Data safety: tidak ada token push yang dikumpulkan.</li>
+<li>Notification permission harus dijelaskan di listing jika relevan.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/UPDATE_SYSTEM.md</div><h1>Sistem pembaruan aplikasi</h1>
+<h2>Alur</h2>
+<ol>
+<li><code>Updater.check()</code> memanggil <code>version.json</code> HTTPS.</li>
+<li>Validasi <code>apk_url</code> harus diawali <code>https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/</code>.</li>
+<li>Bandingkan <code>version_code</code> dengan versi terpasang.</li>
+<li>Jika lebih baru, tampilkan dialog + changelog.</li>
+<li>Unduh APK ke <code>getExternalFilesDir(DOWNLOADS)</code>.</li>
+<li>Verifikasi SHA-256 dan package name.</li>
+<li>Buka pemasang Android (butuh izin sumber tidak dikenal).</li>
+<li>Pengguna mengonfirmasi instalasi.</li>
+</ol>
+<h2>File metadata</h2>
+<ul>
+<li><code>ALTOMEDIA/version.json</code> — metadata utama.</li>
+<li><code>ALTOMEDIA/update.json</code> — kompatibilitas versi lama.</li>
+<li><code>ALTOMEDIA/apk/AltoDrum.apk</code> — APK.</li>
+<li><code>ALTOMEDIA/release.json</code> — minimum version/mandatory.</li>
+</ul>
+<h2>Keamanan</h2>
+<ul>
+<li>HTTPS.</li>
+<li>SHA-256.</li>
+<li>Package name check.</li>
+<li>URL allowlist.</li>
+<li>Tidak ada auto-install tanpa konfirmasi pengguna.</li>
+</ul>
+<h2>Risiko</h2>
+<ul>
+<li><code>REQUEST_INSTALL_PACKAGES</code> dapat ditinjau Google Play.</li>
+<li>Jika hosting GitHub berubah, <code>BASE</code> harus diperbarui.</li>
+<li>Jangan memakai APK dari sumber tidak resmi.</li>
+</ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/TESTING_REPORT.md</div><h1>Laporan testing dan quality control</h1>
+<p>Tanggal: 27 Desember 2026. Build: 0.1.85 (85).</p>
+<h2>Yang diuji</h2>
+<table>
+<thead>
+<tr>
+<th>Uji</th>
+<th>Metode</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kompilasi Android</td>
+<td><code>javac</code> API 35 + AAR</td>
+<td>Lulus (<code>MAIN_EXIT=0</code>)</td>
+</tr>
+<tr>
+<td>Unit test</td>
+<td>JUnit <code>CoreTest</code></td>
+<td><strong>17 tes lulus</strong></td>
+</tr>
+<tr>
+<td>Protokol firmware</td>
+<td><code>tests/test_protocol.cpp</code></td>
+<td><code>protocol OK</code></td>
+</tr>
+<tr>
+<td>Trigger firmware</td>
+<td><code>tests/test_trigger.cpp</code></td>
+<td><code>trigger OK</code></td>
+</tr>
+<tr>
+<td>Sinkronisasi</td>
+<td><code>tools/check_esp32_sync.py</code></td>
+<td><code>SYNC OK</code></td>
+</tr>
+<tr>
+<td>APK package/version</td>
+<td>androguard</td>
+<td><code>com.altomedia.altodrum</code>, 0.1.85, 84</td>
+</tr>
+<tr>
+<td>APK signature</td>
+<td>androguard v2</td>
+<td>Signed v2; cert <code>0A:81:BD:C3:E0:D9:94:C6:1E:E8:5F:E9:7A:EC:05:CF:81:20:50:FA:81:BB:31:AD:C7:77:CA:93:53:9C:E7:2D</code></td>
+</tr>
+<tr>
+<td>AAB signature</td>
+<td>jarsigner</td>
+<td><code>jar verified</code></td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>SHA-256</td>
+<td>Cocok dengan metadata</td>
+</tr>
+<tr>
+<td>Manifest permission</td>
+<td>androguard</td>
+<td>Sesuai daftar</td>
+</tr>
+<tr>
+<td>Splash class</td>
+<td>DEX string</td>
+<td>Ada; TextureView tidak ada</td>
+</tr>
+<tr>
+<td>Audio direct path</td>
+<td>DEX string <code>hitNow</code></td>
+<td>Ada</td>
+</tr>
+</tbody>
+</table>
+<h2>Yang belum diuji</h2>
+<ul>
+<li>Instalasi pada HP fisik (tidak ada ADB/device).</li>
+<li>USB OTG + ESP32 + 12 piezo.</li>
+<li>Audio ke ampli via jack headphone.</li>
+<li>MIDI USB/Bluetooth fisik.</li>
+<li>Berbagai ukuran layar/perangkat.</li>
+<li>Update APK end-to-end.</li>
+<li>Play Console upload/review.</li>
+<li>Performance/memory pada perangkat nyata.</li>
+</ul>
+<h2>Risiko yang perlu diuji</h2>
+<ol>
+<li>HP tertentu tidak memberi cukup daya OTG → reset ESP32.</li>
+<li>Latency audio berbeda per HP.</li>
+<li>ADC2 noise/ground loop.</li>
+<li>Izin <code>REQUEST_INSTALL_PACKAGES</code> ditinjau Google.</li>
+<li>Bluetooth MIDI bergantung periferal.</li>
+</ol>
+<h2>Kesimpulan</h2>
+<p>Build layak untuk <strong>internal testing</strong>. Belum layak dinyatakan production-ready tanpa uji perangkat fisik dan closed testing.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/TROUBLESHOOTING.md</div><h1>Troubleshooting teknis</h1>
+<h2>ESP32 tidak ditemukan</h2>
+<ul>
+<li>Kabel harus kabel data, bukan charger-only.</li>
+<li>Aktifkan OTG di HP.</li>
+<li>Cek driver USB serial (CP210x/CH340).</li>
+<li>Coba OTG hub berdaya.</li>
+<li>Cek port USB ESP32.</li>
+</ul>
+<h2>Terhubung tetapi tidak ada pukulan</h2>
+<ul>
+<li>Firmware v2 terpasang?</li>
+<li>Baud 921600?</li>
+<li>Pin sesuai tabel?</li>
+<li>Piezo menghasilkan sinyal? Ukur AC/oscilloscope.</li>
+<li>1M/10k/dioda benar?</li>
+<li>Threshold firmware tidak terlalu tinggi?</li>
+</ul>
+<h2>Pukulan palsu</h2>
+<ul>
+<li>Pasang 1M di semua input kosong.</li>
+<li>Kabel pendek/twisted/shielded.</li>
+<li>Perbaiki grounding.</li>
+<li>Naikkan threshold firmware.</li>
+<li>Jauhkan dari dimmer/motor/charger murah.</li>
+</ul>
+<h2>Double-hit</h2>
+<ul>
+<li>Naikkan <code>mask_us</code> 40000–60000.</li>
+<li>Tambah busa/damping.</li>
+<li>Pastikan piezo tidak memantul.</li>
+</ul>
+<h2>Velocity selalu kecil/127</h2>
+<ul>
+<li>Kecil: turunkan ceiling, naikkan sensitivity, cek mounting/polaritas.</li>
+<li>127: naikkan ceiling, turunkan sensitivity, cek clamp/pembagi.</li>
+</ul>
+<h2>ADC2 tidak membaca</h2>
+<ul>
+<li>WiFi/BT harus mati.</li>
+<li>Jangan menambahkan <code>WiFi.begin()</code>/<code>btStart()</code>.</li>
+<li>Pindahkan sensor ke ADC1 jika perlu.</li>
+</ul>
+<h2>Audio kecil</h2>
+<ul>
+<li>Volume media HP.</li>
+<li>MIXER per pad.</li>
+<li>MASTER/DRUM VOL.</li>
+<li>Speaker HP tidak mampu sub-bass; kick sudah diberi midrange.</li>
+<li>Gunakan headphone/ampli.</li>
+</ul>
+<h2>Update gagal</h2>
+<ul>
+<li>Internet.</li>
+<li>Izin sumber tidak dikenal.</li>
+<li>SHA-256/APK URL.</li>
+<li>GitHub raw dapat diakses.</li>
+<li>Jangan pasang APK dari sumber tidak resmi.</li>
+</ul></section>
+</body></html>

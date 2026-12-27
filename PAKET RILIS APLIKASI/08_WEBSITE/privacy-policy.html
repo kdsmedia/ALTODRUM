@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | AltoDrum</title>
+<meta name="description" content="Kebijakan privasi AltoDrum">
+<meta name="keywords" content="AltoDrum legal, privacy, terms, disclaimer, copyright">
+<meta name="author" content="ALTOMEDIA INDONESIA">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://kdsmedia.github.io/ALTODRUM/privacy-policy.html">
+<link rel="icon" type="image/png" href="assets/images/icon-512.png">
+<link rel="apple-touch-icon" href="assets/images/icon-512.png">
+<link rel="stylesheet" href="css/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AltoDrum">
+<meta property="og:title" content="Privacy Policy | AltoDrum">
+<meta property="og:description" content="Kebijakan privasi AltoDrum">
+<meta property="og:url" content="https://kdsmedia.github.io/ALTODRUM/privacy-policy.html">
+<meta property="og:image" content="https://kdsmedia.github.io/ALTODRUM/assets/images/og-image.png">
+<meta property="og:image:alt" content="AltoDrum — drum elektronik Android + ESP32">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy | AltoDrum">
+<meta name="twitter:description" content="Kebijakan privasi AltoDrum">
+<meta name="twitter:image" content="https://kdsmedia.github.io/ALTODRUM/assets/images/og-image.png">
+
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html" aria-label="AltoDrum beranda">
+      <img src="assets/images/icon-512.png" alt="Ikon aplikasi AltoDrum" width="42" height="42">
+      <span><strong>ALTO DRUM</strong><small>ALTOMEDIA INDONESIA</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="blog.html">Artikel</a>
+      <a href="about.html">Tentang</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Kontak</a>
+      <a class="nav-cta" href="articles/05-tutorial-instalasi.html">Instalasi</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap section"><div class="prose"><h1>Kebijakan Privasi — AltoDrum</h1>
+<p><strong>Berlaku efektif:</strong> 27 Desember 2026<br />
+<strong>Pengendali data:</strong> ALTOMEDIA INDONESIA<br />
+<strong>Aplikasi:</strong> AltoDrum (<code>com.altomedia.altodrum</code>), versi 0.1.85<br />
+<strong>Kontak privasi:</strong> altomediaindonesia@gmail.com<br />
+<strong>URL publik:</strong> https://kdsmedia.github.io/ALTODRUM/privacy-policy.html</p>
+<h2>1. Ringkasan</h2>
+<p>AltoDrum adalah aplikasi drum elektronik Android yang menerima trigger dari perangkat ESP32 rakitan melalui USB OTG. Aplikasi <strong>tidak membuat akun</strong>, <strong>tidak menampilkan iklan</strong>, <strong>tidak memakai analytics</strong>, dan <strong>tidak mengirim data pribadi ke server ALTOMEDIA</strong>.</p>
+<p>Kami tidak menjual, menyewakan, atau membagikan data pribadi kepada pihak ketiga untuk pemasaran.</p>
+<h2>2. Data yang tidak kami kumpulkan</h2>
+<p>Kami tidak mengumpulkan:</p>
+<ul>
+<li>nama, email, nomor telepon, atau alamat;</li>
+<li>kontak, SMS, riwayat panggilan;</li>
+<li>foto, video, atau mikrofon;</li>
+<li>lokasi presisi untuk fitur lokasi;</li>
+<li>data kesehatan;</li>
+<li>riwayat penelusuran;</li>
+<li>ID iklan;</li>
+<li>data pembayaran;</li>
+<li>data akun Google.</li>
+</ul>
+<h2>3. Data yang diproses di perangkat</h2>
+<p>Aplikasi menyimpan pengaturan secara lokal di <code>SharedPreferences("alto")</code>:</p>
+<ul>
+<li>kit aktif, volume per pad, master/drum/reverb/delay;</li>
+<li>threshold, ceiling, sensitivity, curve, min/max velocity;</li>
+<li>pengaturan MIDI (out/in, channel, clock, BPM, note, velocity curve);</li>
+<li>nama/alamat MAC perangkat Bluetooth MIDI terakhir, jika pengguna memilih Bluetooth MIDI;</li>
+<li>status power dan preferensi tampilan.</li>
+</ul>
+<p>Data ini <strong>tidak dikirim</strong> ke ALTOMEDIA. Data dapat dihapus dengan:</p>
+<p><code>Settings → Apps → AltoDrum → Storage → Clear data</code></p>
+<p>atau dengan uninstal aplikasi.</p>
+<h2>4. USB dan perangkat ESP32</h2>
+<p>Aplikasi meminta izin USB untuk membuka port serial ESP32. Data yang dibaca adalah paket trigger biner (12 byte) dan status firmware. Aplikasi juga dapat mengirim/menerima MIDI ke perangkat MIDI USB jika MIDI Studio diaktifkan.</p>
+<p>Data USB/MIDI diproses secara lokal dan tidak dikirim ke server ALTOMEDIA.</p>
+<h2>5. Bluetooth MIDI</h2>
+<p>Jika pengguna mengaktifkan MIDI Bluetooth, aplikasi dapat memindai dan menyambung perangkat MIDI Bluetooth. Pada Android 12+, izin <code>BLUETOOTH_SCAN</code> dan <code>BLUETOOTH_CONNECT</code> digunakan. Pada Android 11 ke bawah, pemindaian BLE memerlukan <code>ACCESS_FINE_LOCATION</code>; aplikasi tidak menggunakan lokasi untuk keperluan lain.</p>
+<p>Alamat MAC perangkat MIDI terakhir dapat disimpan lokal untuk menyambung ulang. Data ini tidak dikirim ke ALTOMEDIA.</p>
+<h2>6. Internet dan pembaruan</h2>
+<p>Aplikasi memakai <code>INTERNET</code> untuk:</p>
+<ul>
+<li>memeriksa <code>version.json</code> di GitHub;</li>
+<li>mengunduh APK pembaruan dari URL GitHub yang diizinkan;</li>
+<li>memverifikasi SHA-256 sebelum pemasangan.</li>
+</ul>
+<p>Permintaan HTTPS tersebut mengirim alamat IP dan user-agent standar ke GitHub. GitHub adalah pihak ketiga independen dan dapat mencatat akses sesuai <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Kebijakan Privasi GitHub</a>. ALTOMEDIA tidak menerima atau menyimpan log tersebut.</p>
+<p>Aplikasi tidak memakai Firebase, crash reporting, analytics, atau server API ALTOMEDIA.</p>
+<h2>7. Email, Play Store, dan tautan eksternal</h2>
+<p>Tombol <strong>Hubungi Admin</strong> membuka aplikasi email. Tombol <strong>Beri Rating</strong> membuka Google Play Store. Email/Play Store memiliki kebijakan privasi masing-masing. Kami hanya menerima informasi yang pengguna kirim secara sukarela melalui email dukungan.</p>
+<h2>8. Anak-anak</h2>
+<p>Aplikasi tidak dirancang untuk anak di bawah 13 tahun. Aplikasi tidak mengumpulkan data pribadi dan tidak menampilkan iklan. Orang tua/wali harus mendampingi penggunaan perangkat keras dan audio.</p>
+<h2>9. Keamanan</h2>
+<ul>
+<li>Update APK diverifikasi SHA-256 dan package name.</li>
+<li>URL APK dibatasi pada host GitHub yang diizinkan.</li>
+<li>Tidak ada password/akun di aplikasi.</li>
+<li>Tidak ada keystore/password di aplikasi.</li>
+<li>Data pengaturan disimpan di penyimpanan privat aplikasi.</li>
+</ul>
+<p>Tidak ada sistem yang 100% aman. Laporkan masalah keamanan ke altomediaindonesia@gmail.com.</p>
+<h2>10. Perubahan kebijakan</h2>
+<p>Kebijakan dapat diperbarui jika fitur/data berubah. Versi baru akan diberi tanggal efektif baru dan dipublikasikan di URL ini. Perubahan material akan diumumkan melalui catatan rilis.</p>
+<h2>11. Kontak</h2>
+<p>ALTOMEDIA INDONESIA<br />
+Email: altomediaindonesia@gmail.com<br />
+Lokasi: Karawang, Jawa Barat, Indonesia</p>
+<h2>Ringkasan Bahasa Inggris</h2>
+<p>AltoDrum does not create accounts, show ads, use analytics, or send personal data to ALTOMEDIA servers. Settings are stored locally. Internet is used only to check/download updates from GitHub over HTTPS; GitHub may log IP addresses under its own policy. USB/Bluetooth MIDI data stays on the device. Clear app data or uninstall to delete local data. Contact: altomediaindonesia@gmail.com.</p></div></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <strong>ALTO DRUM</strong>
+      <p>Modul drum elektronik Android + trigger piezo ESP32. Audio lewat jack headphone ke ampli/speaker aktif.</p>
+      <p class="muted">© 2026 ALTOMEDIA INDONESIA. Hak cipta dilindungi.</p>
+    </div>
+    <div>
+      <strong>Informasi</strong>
+      <a href="about.html">Tentang aplikasi</a>
+      <a href="faq.html">FAQ</a>
+      <a href="articles/08-pembaruan-riwayat-versi.html">Riwayat versi</a>
+      <a href="contact.html">Kontak</a>
+    </div>
+    <div>
+      <strong>Legal</strong>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="data-deletion.html">Data Deletion</a>
+      <a href="security.html">Security</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+      <a href="copyright.html">Copyright</a>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

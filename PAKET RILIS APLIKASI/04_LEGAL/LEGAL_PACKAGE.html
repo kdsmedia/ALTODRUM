@@ -1,0 +1,447 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Dokumen Legal AltoDrum</title>
+<style>
+@page{size:A4;margin:17mm 15mm}
+body{font-family:DejaVu Sans,Arial,sans-serif;font-size:10pt;line-height:1.55;color:#17212b;margin:0}
+.cover{page-break-after:always;text-align:center;padding-top:25mm}
+.cover img{width:120mm;border-radius:5mm}
+.cover h1{font-size:25pt;color:#0b5f73;margin:8mm 0 3mm}
+.cover p{color:#4d5b69}
+.doc{page-break-before:always}
+.doc:first-of-type{page-break-before:auto}
+.doclabel{font-size:8pt;color:#7b8794;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3mm}
+h1{font-size:20pt;color:#0b5f73;margin:0 0 3mm;border-bottom:1px solid #d8e1e8;padding-bottom:2mm}
+h2{font-size:14pt;color:#0b5f73;margin:5mm 0 2mm}
+h3{font-size:11.5pt;color:#253746;margin:4mm 0 1.5mm}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm 5mm;padding:0}
+li{margin:1mm 0}
+table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:8.8pt}
+th,td{border:1px solid #b9c6d1;padding:1.5mm;text-align:left;vertical-align:top}
+th{background:#eaf6fa}
+code{background:#eef3f7;padding:.3mm 1mm;border-radius:1mm;font-family:DejaVu Sans Mono,monospace;font-size:.92em}
+pre{background:#f2f5f8;border:1px solid #d8e1e8;padding:2.5mm;border-radius:2mm;white-space:pre-wrap;font-size:8.5pt}
+blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background:#f4fbfd}
+</style></head><body>
+<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Dokumen Legal AltoDrum</h1><p>Privacy, Terms, Disclaimer, Copyright, Data, Permissions, Security, Cookie<br>ALTOMEDIA INDONESIA<br>2026-12-27</p><p>Versi aplikasi 0.1.85 • https://kdsmedia.github.io/ALTODRUM/</p></div>
+<section class="doc"><div class="doclabel">04_LEGAL/PRIVACY_POLICY.md</div><h1>Kebijakan Privasi — AltoDrum</h1>
+<p><strong>Berlaku efektif:</strong> 27 Desember 2026<br />
+<strong>Pengendali data:</strong> ALTOMEDIA INDONESIA<br />
+<strong>Aplikasi:</strong> AltoDrum (<code>com.altomedia.altodrum</code>), versi 0.1.85<br />
+<strong>Kontak privasi:</strong> altomediaindonesia@gmail.com<br />
+<strong>URL publik:</strong> https://kdsmedia.github.io/ALTODRUM/privacy-policy.html</p>
+<h2>1. Ringkasan</h2>
+<p>AltoDrum adalah aplikasi drum elektronik Android yang menerima trigger dari perangkat ESP32 rakitan melalui USB OTG. Aplikasi <strong>tidak membuat akun</strong>, <strong>tidak menampilkan iklan</strong>, <strong>tidak memakai analytics</strong>, dan <strong>tidak mengirim data pribadi ke server ALTOMEDIA</strong>.</p>
+<p>Kami tidak menjual, menyewakan, atau membagikan data pribadi kepada pihak ketiga untuk pemasaran.</p>
+<h2>2. Data yang tidak kami kumpulkan</h2>
+<p>Kami tidak mengumpulkan:</p>
+<ul>
+<li>nama, email, nomor telepon, atau alamat;</li>
+<li>kontak, SMS, riwayat panggilan;</li>
+<li>foto, video, atau mikrofon;</li>
+<li>lokasi presisi untuk fitur lokasi;</li>
+<li>data kesehatan;</li>
+<li>riwayat penelusuran;</li>
+<li>ID iklan;</li>
+<li>data pembayaran;</li>
+<li>data akun Google.</li>
+</ul>
+<h2>3. Data yang diproses di perangkat</h2>
+<p>Aplikasi menyimpan pengaturan secara lokal di <code>SharedPreferences("alto")</code>:</p>
+<ul>
+<li>kit aktif, volume per pad, master/drum/reverb/delay;</li>
+<li>threshold, ceiling, sensitivity, curve, min/max velocity;</li>
+<li>pengaturan MIDI (out/in, channel, clock, BPM, note, velocity curve);</li>
+<li>nama/alamat MAC perangkat Bluetooth MIDI terakhir, jika pengguna memilih Bluetooth MIDI;</li>
+<li>status power dan preferensi tampilan.</li>
+</ul>
+<p>Data ini <strong>tidak dikirim</strong> ke ALTOMEDIA. Data dapat dihapus dengan:</p>
+<p><code>Settings → Apps → AltoDrum → Storage → Clear data</code></p>
+<p>atau dengan uninstal aplikasi.</p>
+<h2>4. USB dan perangkat ESP32</h2>
+<p>Aplikasi meminta izin USB untuk membuka port serial ESP32. Data yang dibaca adalah paket trigger biner (12 byte) dan status firmware. Aplikasi juga dapat mengirim/menerima MIDI ke perangkat MIDI USB jika MIDI Studio diaktifkan.</p>
+<p>Data USB/MIDI diproses secara lokal dan tidak dikirim ke server ALTOMEDIA.</p>
+<h2>5. Bluetooth MIDI</h2>
+<p>Jika pengguna mengaktifkan MIDI Bluetooth, aplikasi dapat memindai dan menyambung perangkat MIDI Bluetooth. Pada Android 12+, izin <code>BLUETOOTH_SCAN</code> dan <code>BLUETOOTH_CONNECT</code> digunakan. Pada Android 11 ke bawah, pemindaian BLE memerlukan <code>ACCESS_FINE_LOCATION</code>; aplikasi tidak menggunakan lokasi untuk keperluan lain.</p>
+<p>Alamat MAC perangkat MIDI terakhir dapat disimpan lokal untuk menyambung ulang. Data ini tidak dikirim ke ALTOMEDIA.</p>
+<h2>6. Internet dan pembaruan</h2>
+<p>Aplikasi memakai <code>INTERNET</code> untuk:</p>
+<ul>
+<li>memeriksa <code>version.json</code> di GitHub;</li>
+<li>mengunduh APK pembaruan dari URL GitHub yang diizinkan;</li>
+<li>memverifikasi SHA-256 sebelum pemasangan.</li>
+</ul>
+<p>Permintaan HTTPS tersebut mengirim alamat IP dan user-agent standar ke GitHub. GitHub adalah pihak ketiga independen dan dapat mencatat akses sesuai <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Kebijakan Privasi GitHub</a>. ALTOMEDIA tidak menerima atau menyimpan log tersebut.</p>
+<p>Aplikasi tidak memakai Firebase, crash reporting, analytics, atau server API ALTOMEDIA.</p>
+<h2>7. Email, Play Store, dan tautan eksternal</h2>
+<p>Tombol <strong>Hubungi Admin</strong> membuka aplikasi email. Tombol <strong>Beri Rating</strong> membuka Google Play Store. Email/Play Store memiliki kebijakan privasi masing-masing. Kami hanya menerima informasi yang pengguna kirim secara sukarela melalui email dukungan.</p>
+<h2>8. Anak-anak</h2>
+<p>Aplikasi tidak dirancang untuk anak di bawah 13 tahun. Aplikasi tidak mengumpulkan data pribadi dan tidak menampilkan iklan. Orang tua/wali harus mendampingi penggunaan perangkat keras dan audio.</p>
+<h2>9. Keamanan</h2>
+<ul>
+<li>Update APK diverifikasi SHA-256 dan package name.</li>
+<li>URL APK dibatasi pada host GitHub yang diizinkan.</li>
+<li>Tidak ada password/akun di aplikasi.</li>
+<li>Tidak ada keystore/password di aplikasi.</li>
+<li>Data pengaturan disimpan di penyimpanan privat aplikasi.</li>
+</ul>
+<p>Tidak ada sistem yang 100% aman. Laporkan masalah keamanan ke altomediaindonesia@gmail.com.</p>
+<h2>10. Perubahan kebijakan</h2>
+<p>Kebijakan dapat diperbarui jika fitur/data berubah. Versi baru akan diberi tanggal efektif baru dan dipublikasikan di URL ini. Perubahan material akan diumumkan melalui catatan rilis.</p>
+<h2>11. Kontak</h2>
+<p>ALTOMEDIA INDONESIA<br />
+Email: altomediaindonesia@gmail.com<br />
+Lokasi: Karawang, Jawa Barat, Indonesia</p>
+<h2>Ringkasan Bahasa Inggris</h2>
+<p>AltoDrum does not create accounts, show ads, use analytics, or send personal data to ALTOMEDIA servers. Settings are stored locally. Internet is used only to check/download updates from GitHub over HTTPS; GitHub may log IP addresses under its own policy. USB/Bluetooth MIDI data stays on the device. Clear app data or uninstall to delete local data. Contact: altomediaindonesia@gmail.com.</p></section><section class="doc"><div class="doclabel">04_LEGAL/TERMS_AND_CONDITIONS.md</div><h1>Syarat dan Ketentuan — AltoDrum</h1>
+<p><strong>Berlaku:</strong> 27 Desember 2026<br />
+<strong>Penyedia:</strong> ALTOMEDIA INDONESIA<br />
+<strong>Aplikasi:</strong> AltoDrum (<code>com.altomedia.altodrum</code>)</p>
+<h2>1. Penerimaan</h2>
+<p>Dengan mengunduh, memasang, atau menggunakan AltoDrum, Anda menyetujui syarat ini. Jika tidak setuju, jangan gunakan aplikasi.</p>
+<h2>2. Lisensi penggunaan</h2>
+<p>Kami memberikan lisensi terbatas, non-eksklusif, tidak dapat dipindahtangankan, dan dapat dicabut untuk menggunakan aplikasi pada perangkat yang Anda miliki/kendalikan, sesuai hukum yang berlaku.</p>
+<p>Anda tidak boleh:</p>
+<ul>
+<li>menjual kembali aplikasi sebagai produk utuh tanpa izin;</li>
+<li>menghapus notice hak cipta;</li>
+<li>menggunakan aplikasi untuk melanggar hukum;</li>
+<li>menyebarkan malware atau memodifikasi aplikasi untuk menipu pengguna lain.</li>
+</ul>
+<h2>3. Perangkat keras dan risiko</h2>
+<p>Aplikasi ini berpasangan dengan ESP32, piezo, catu daya, dan ampli rakitan. Rangkaian elektronik adalah tanggung jawab pengguna. Kesalahan polaritas, tegangan, grounding, atau soldering dapat merusak ESP32, HP, ampli, atau melukai pengguna.</p>
+<p>Selalu:</p>
+<ul>
+<li>gunakan resistor seri/bleeder dan clamp/TVS;</li>
+<li>ukur tegangan sebelum diberi daya;</li>
+<li>mulai volume rendah;</li>
+<li>jangan menyentuh rangkaian saat daya terhubung.</li>
+</ul>
+<h2>4. Audio dan volume</h2>
+<p>Suara drum dapat keras. Gunakan volume rendah saat pengujian. Jangan memakai earphone pada volume tinggi dalam waktu lama. Risiko gangguan pendengaran adalah tanggung jawab pengguna.</p>
+<h2>5. Ketersediaan dan perubahan</h2>
+<p>Kami dapat memperbarui, mengubah, atau menghentikan fitur. Pembaruan dapat mengubah kompatibilitas firmware/hardware. Kami tidak menjamin aplikasi bebas bug atau berjalan di semua perangkat.</p>
+<h2>6. Konten dan kekayaan intelektual</h2>
+<p>Nama, ikon, UI, kode, audio, dan dokumentasi AltoDrum dimiliki ALTOMEDIA INDONESIA atau pemberi lisensi. Hak cipta dilindungi. Lihat <code>COPYRIGHT_NOTICE.md</code>.</p>
+<h2>7. Layanan pihak ketiga</h2>
+<p>Aplikasi dapat membuka GitHub, email, Play Store, atau MIDI/perangkat USB pihak ketiga. Penggunaan layanan tersebut tunduk pada syarat masing-masing.</p>
+<h2>8. Penafian dan batasan tanggung jawab</h2>
+<p>Aplikasi disediakan <strong>“AS IS”</strong> dan <strong>“AS AVAILABLE”</strong>. Sejauh diizinkan hukum, ALTOMEDIA INDONESIA tidak bertanggung jawab atas kerusakan tidak langsung, kehilangan data, kerusakan hardware, atau kerugian akibat penggunaan. Tanggung jawab total tidak melebihi jumlah yang Anda bayarkan untuk aplikasi (aplikasi gratis: nol), sejauh diizinkan hukum.</p>
+<h2>9. Hukum yang berlaku</h2>
+<p>Syarat ini tunduk pada hukum Republik Indonesia. Sengketa diselesaikan secara musyawarah; jika gagal, melalui pengadilan yang berwenang di Indonesia.</p>
+<h2>10. Kontak</h2>
+<p>ALTOMEDIA INDONESIA<br />
+Email: altomediaindonesia@gmail.com</p></section><section class="doc"><div class="doclabel">04_LEGAL/DISCLAIMER.md</div><h1>Disclaimer — AltoDrum</h1>
+<h2>1. Aplikasi dan hardware</h2>
+<p>AltoDrum adalah modul suara drum elektronik dan pengontrol untuk perangkat drum rakitan berbasis ESP32. Aplikasi tidak memproduksi, menjual, atau menjamin keamanan rangkaian hardware yang Anda rakit.</p>
+<h2>2. Risiko listrik dan audio</h2>
+<ul>
+<li>Piezo dapat menghasilkan lonjakan tegangan.</li>
+<li>Sambungan langsung ke GPIO, polaritas salah, atau 5V ke GPIO dapat merusak ESP32/HP.</li>
+<li>Ground loop dapat menimbulkan noise.</li>
+<li>Volume tinggi dapat merusak pendengaran dan speaker.</li>
+</ul>
+<p>Selalu gunakan proteksi yang dijelaskan di <code>TUTORIAL_ESP32_PIEZO.txt</code>, ukur dengan multimeter/osiloskop, dan mulai volume rendah.</p>
+<h2>3. Kinerja</h2>
+<p>Latency, kestabilan, dan kualitas audio berbeda pada setiap HP, kabel OTG, daya, dan ampli. Angka latency di dokumentasi adalah perkiraan, bukan jaminan.</p>
+<h2>4. Tidak ada jaminan</h2>
+<p>Aplikasi dan dokumentasi disediakan “AS IS”. Tidak ada jaminan cocok untuk tujuan tertentu, bebas bug, atau kompatibel dengan semua perangkat.</p>
+<h2>5. Bukan perangkat medis</h2>
+<p>Aplikasi bukan alat medis, terapi, atau alat keselamatan. Jangan menggunakannya untuk diagnosis/pengobatan.</p>
+<h2>6. Tautan eksternal</h2>
+<p>Tautan GitHub, email, Play Store, dan pihak ketiga bukan kendali ALTOMEDIA. Kami tidak bertanggung jawab atas konten/kebijakan mereka.</p>
+<h2>7. Kontak</h2>
+<p>altomediaindonesia@gmail.com</p></section><section class="doc"><div class="doclabel">04_LEGAL/COPYRIGHT_NOTICE.md</div><h1>Copyright Notice</h1>
+<p>Copyright © 2026 <strong>ALTOMEDIA INDONESIA</strong>. All rights reserved.</p>
+<h2>Aplikasi</h2>
+<ul>
+<li>Nama: <strong>AltoDrum</strong></li>
+<li>Package: <code>com.altomedia.altodrum</code></li>
+<li>Kode, UI, ikon, dokumentasi, dan aset visual: ALTOMEDIA INDONESIA, kecuali dinyatakan lain.</li>
+<li>Sampel audio: aset proyek AltoDrum; digunakan sesuai lisensi proyek.</li>
+</ul>
+<h2>Merek</h2>
+<p>“ALTOMEDIA”, “ALTO DRUM”, dan logo terkait adalah identitas ALTOMEDIA INDONESIA. Penggunaan tanpa izin tertulis tidak diizinkan.</p>
+<h2>Komponen pihak ketiga</h2>
+<ul>
+<li><code>usb-serial-for-android</code> (mik3y) — lisensi proyek open source; lihat repo asal.</li>
+<li>AndroidX Core — Apache License 2.0.</li>
+<li>JUnit — Eclipse Public License 1.0 (hanya test).</li>
+<li>Android MIDI API — bagian dari Android SDK.</li>
+</ul>
+<p>Semua merek pihak ketiga adalah milik pemiliknya.</p>
+<h2>Penggunaan yang diizinkan</h2>
+<ul>
+<li>Menggunakan aplikasi pada perangkat sendiri.</li>
+<li>Menyertakan kutipan singkat dokumentasi dengan atribusi.</li>
+<li>Fork/modifikasi source sesuai lisensi yang berlaku.</li>
+</ul>
+<h2>Penggunaan yang tidak diizinkan</h2>
+<ul>
+<li>Menjual ulang aplikasi sebagai produk utuh tanpa izin.</li>
+<li>Menghapus notice hak cipta.</li>
+<li>Mengklaim aplikasi sebagai karya sendiri.</li>
+<li>Menggunakan merek/logo untuk menyesatkan.</li>
+</ul>
+<h2>Kontak</h2>
+<p>altomediaindonesia@gmail.com</p></section><section class="doc"><div class="doclabel">04_LEGAL/DATA_COLLECTION_DISCLOSURE.md</div><h1>Data Collection Disclosure</h1>
+<p><strong>Aplikasi:</strong> AltoDrum 0.1.85 (<code>com.altomedia.altodrum</code>)<br />
+<strong>Tanggal:</strong> 27 Desember 2026</p>
+<h2>Ringkasan</h2>
+<p>Aplikasi <strong>tidak mengumpulkan data pribadi</strong> ke server ALTOMEDIA. Tidak ada akun, iklan, analytics, atau crash reporting.</p>
+<h2>Tabel data</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Dikumpulkan?</th>
+<th>Disimpan di mana</th>
+<th>Dikirim ke siapa</th>
+<th>Tujuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nama/email/telepon</td>
+<td>Tidak</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Kontak/SMS</td>
+<td>Tidak</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Foto/mikrofon</td>
+<td>Tidak</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td>Tidak untuk fitur lokasi</td>
+<td>—</td>
+<td>—</td>
+<td>Izin lama hanya untuk scan BLE Android ≤11</td>
+</tr>
+<tr>
+<td>Pengaturan drum</td>
+<td>Ya, lokal</td>
+<td><code>SharedPreferences</code></td>
+<td>Tidak dikirim</td>
+<td>Menyimpan preferensi</td>
+</tr>
+<tr>
+<td>MAC MIDI BT terakhir</td>
+<td>Ya, lokal</td>
+<td><code>SharedPreferences</code></td>
+<td>Tidak dikirim</td>
+<td>Reconnect perangkat</td>
+</tr>
+<tr>
+<td>Trigger USB</td>
+<td>Diproses lokal</td>
+<td>Memori</td>
+<td>Tidak dikirim</td>
+<td>Memicu audio</td>
+</tr>
+<tr>
+<td>MIDI USB/BT</td>
+<td>Diproses lokal</td>
+<td>Memori</td>
+<td>Tidak dikirim</td>
+<td>MIDI out/in</td>
+</tr>
+<tr>
+<td>Alamat IP saat update</td>
+<td>Tidak disimpan ALTOMEDIA</td>
+<td>Log GitHub</td>
+<td>GitHub</td>
+<td>Update APK</td>
+</tr>
+<tr>
+<td>Email dukungan</td>
+<td>Hanya jika Anda kirim</td>
+<td>Email admin</td>
+<td>Admin</td>
+<td>Dukungan</td>
+</tr>
+</tbody>
+</table>
+<h2>Pihak ketiga</h2>
+<ul>
+<li><strong>GitHub</strong> — hosting <code>version.json</code>/APK; log akses sesuai kebijakan GitHub.</li>
+<li><strong>Google Play</strong> — distribusi/rating; kebijakan Google.</li>
+<li><strong>Penyedia email</strong> — jika pengguna mengirim email.</li>
+</ul>
+<h2>Tidak ada</h2>
+<ul>
+<li>Penjualan data.</li>
+<li>Iklan bertarget.</li>
+<li>Profiling.</li>
+<li>Data biometrik.</li>
+<li>Data pembayaran.</li>
+</ul>
+<h2>Kontak</h2>
+<p>altomediaindonesia@gmail.com</p></section><section class="doc"><div class="doclabel">04_LEGAL/DATA_DELETION_POLICY.md</div><h1>Data Deletion Policy</h1>
+<p><strong>Aplikasi:</strong> AltoDrum (<code>com.altomedia.altodrum</code>)</p>
+<h2>1. Tidak ada akun/server</h2>
+<p>Aplikasi tidak memiliki akun atau database server ALTOMEDIA. Karena itu tidak ada data akun yang perlu dihapus di server.</p>
+<h2>2. Data lokal</h2>
+<p>Data berikut tersimpan di perangkat:</p>
+<ul>
+<li>pengaturan kit/mixer/trigger/MIDI;</li>
+<li>alamat MAC MIDI Bluetooth terakhir;</li>
+<li>cache video splash;</li>
+<li>APK pembaruan yang diunduh.</li>
+</ul>
+<h3>Cara menghapus</h3>
+<ol>
+<li><strong>Clear data</strong>: <code>Settings → Apps → AltoDrum → Storage → Clear data</code>.</li>
+<li><strong>Uninstall</strong>: hapus aplikasi; data aplikasi ikut terhapus.</li>
+<li><strong>Hapus cache/APK</strong>: dari pengaturan penyimpanan aplikasi atau file manager.</li>
+</ol>
+<h2>3. Email dukungan</h2>
+<p>Jika Anda pernah mengirim email ke altomediaindonesia@gmail.com, Anda dapat meminta penghapusan email tersebut. Kami akan menghapus sesuai kebutuhan operasional/legal. Sertakan alamat email yang digunakan.</p>
+<h2>4. Data pihak ketiga</h2>
+<p>GitHub/Google Play menyimpan log/akun sesuai kebijakan mereka. Permintaan penghapusan untuk data tersebut harus diajukan ke pihak terkait.</p>
+<h2>5. Waktu</h2>
+<p>Penghapusan lokal terjadi segera setelah clear data/uninstall. Permintaan penghapusan email diproses dalam waktu wajar (biasanya ≤30 hari), kecuali ada kewajiban hukum menyimpan.</p>
+<h2>6. Kontak</h2>
+<p>altomediaindonesia@gmail.com</p></section><section class="doc"><div class="doclabel">04_LEGAL/APP_PERMISSIONS.md</div><h1>Informasi izin aplikasi</h1>
+<p>Aplikasi: AltoDrum 0.1.85 (<code>com.altomedia.altodrum</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Izin</th>
+<th>Mengapa</th>
+<th>Kapan</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INTERNET</code></td>
+<td>Cek/unduh update GitHub</td>
+<td>Saat cek update</td>
+<td>IP dikirim ke GitHub</td>
+</tr>
+<tr>
+<td><code>REQUEST_INSTALL_PACKAGES</code></td>
+<td>Pasang APK update</td>
+<td>Saat pengguna menekan Pasang</td>
+<td>APK lokal</td>
+</tr>
+<tr>
+<td><code>POST_NOTIFICATIONS</code></td>
+<td>Notifikasi update</td>
+<td>Android 13+</td>
+<td>Lokal</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH_SCAN</code></td>
+<td>Scan MIDI BLE</td>
+<td>Saat MIDI BT</td>
+<td>Lokal</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH_CONNECT</code></td>
+<td>Hubungkan MIDI BLE</td>
+<td>Saat MIDI BT</td>
+<td>Lokal</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH</code>/<code>BLUETOOTH_ADMIN</code></td>
+<td>MIDI BT Android ≤11</td>
+<td>Saat MIDI BT</td>
+<td>Lokal</td>
+</tr>
+<tr>
+<td><code>ACCESS_FINE_LOCATION</code></td>
+<td>Scan BLE Android ≤11</td>
+<td>Saat MIDI BT</td>
+<td>Tidak disimpan</td>
+</tr>
+<tr>
+<td>USB host feature</td>
+<td>ESP32 trigger</td>
+<td>Saat colok USB</td>
+<td>Lokal</td>
+</tr>
+<tr>
+<td>MIDI feature</td>
+<td>MIDI API</td>
+<td>Opsional</td>
+<td>Lokal</td>
+</tr>
+</tbody>
+</table>
+<h2>Tidak diminta</h2>
+<p>Kamera, mikrofon, kontak, SMS, telepon, penyimpanan luas, lokasi untuk iklan.</p>
+<h2>Penjelasan izin sensitif</h2>
+<ul>
+<li><strong>REQUEST_INSTALL_PACKAGES</strong>: hanya untuk update resmi dari GitHub setelah verifikasi SHA-256; pengguna tetap mengonfirmasi instalasi.</li>
+<li><strong>BLUETOOTH_SCAN</strong>: <code>neverForLocation</code>; tidak digunakan untuk lokasi.</li>
+<li><strong>ACCESS_FINE_LOCATION</strong>: hanya Android ≤11 untuk scan BLE; tidak untuk lokasi.</li>
+</ul></section><section class="doc"><div class="doclabel">04_LEGAL/SECURITY_INFORMATION.md</div><h1>Security Information</h1>
+<h2>1. Update</h2>
+<ul>
+<li>HTTPS ke <code>raw.githubusercontent.com</code>.</li>
+<li>Allowlist URL APK.</li>
+<li>Verifikasi SHA-256.</li>
+<li>Verifikasi package name.</li>
+<li>Pengguna mengonfirmasi instalasi.</li>
+</ul>
+<h2>2. Data</h2>
+<ul>
+<li>Tidak ada akun/password.</li>
+<li>Tidak ada analytics/ads.</li>
+<li>Pengaturan lokal di penyimpanan privat aplikasi.</li>
+<li>Tidak ada server data ALTOMEDIA.</li>
+</ul>
+<h2>3. Permission</h2>
+<ul>
+<li>Minimal sesuai fitur.</li>
+<li>Bluetooth/lokasi hanya untuk MIDI BT.</li>
+<li><code>REQUEST_INSTALL_PACKAGES</code> hanya untuk update.</li>
+</ul>
+<h2>4. Hardware</h2>
+<ul>
+<li>Proteksi piezo wajib.</li>
+<li>Jangan 5V ke GPIO.</li>
+<li>Hindari ground loop.</li>
+<li>Uji dengan volume rendah.</li>
+</ul>
+<h2>5. Supply chain</h2>
+<ul>
+<li>Dependensi sedikit: usb-serial-for-android, AndroidX Core, JUnit.</li>
+<li>Build CI dari source.</li>
+<li>Jangan commit keystore/token.</li>
+</ul>
+<h2>6. Pelaporan</h2>
+<p>Laporkan kerentanan ke altomediaindonesia@gmail.com dengan:</p>
+<ul>
+<li>versi aplikasi;</li>
+<li>langkah reproduksi;</li>
+<li>dampak;</li>
+<li>bukti (tanpa data pribadi orang lain).</li>
+</ul>
+<p>Kami akan meninjau dan menindaklanjuti secara wajar.</p>
+<h2>7. Batasan</h2>
+<p>Tidak ada audit keamanan pihak ketiga. Uji perangkat fisik dan Play Console belum dilakukan.</p></section><section class="doc"><div class="doclabel">04_LEGAL/COOKIE_POLICY.md</div><h1>Cookie Policy</h1>
+<p><strong>Berlaku:</strong> 27 Desember 2026</p>
+<h2>Aplikasi Android</h2>
+<p>Aplikasi AltoDrum <strong>tidak memakai cookie</strong>, webview, atau pelacakan iklan. Tidak ada cookie yang disimpan oleh aplikasi.</p>
+<h2>Website yang disediakan</h2>
+<p>Halaman HTML di <code>08_WEBSITE/</code> tidak menyertakan cookie, analytics, atau script iklan. Jika pemilik website menambahkan layanan pihak ketiga (misalnya analytics, komentar, atau iklan), kebijakan ini harus diperbarui dan consent diberlakukan sesuai hukum.</p>
+<h2>Hosting</h2>
+<p>Penyedia hosting (misalnya GitHub Pages) dapat mencatat alamat IP dan user-agent dalam log server sesuai kebijakan penyedia. ALTOMEDIA tidak mengontrol log tersebut.</p>
+<h2>Perubahan</h2>
+<p>Jika cookie/analytics ditambahkan, halaman ini akan diperbarui dengan kategori cookie, tujuan, durasi, dan cara menolak.</p>
+<h2>Kontak</h2>
+<p>altomediaindonesia@gmail.com</p></section>
+</body></html>

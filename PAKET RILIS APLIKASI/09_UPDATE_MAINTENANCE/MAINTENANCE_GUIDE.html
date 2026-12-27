@@ -1,0 +1,378 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Panduan Pemeliharaan AltoDrum</title>
+<style>
+@page{size:A4;margin:17mm 15mm}
+body{font-family:DejaVu Sans,Arial,sans-serif;font-size:10pt;line-height:1.55;color:#17212b;margin:0}
+.cover{page-break-after:always;text-align:center;padding-top:25mm}
+.cover img{width:120mm;border-radius:5mm}
+.cover h1{font-size:25pt;color:#0b5f73;margin:8mm 0 3mm}
+.cover p{color:#4d5b69}
+.doc{page-break-before:always}
+.doc:first-of-type{page-break-before:auto}
+.doclabel{font-size:8pt;color:#7b8794;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3mm}
+h1{font-size:20pt;color:#0b5f73;margin:0 0 3mm;border-bottom:1px solid #d8e1e8;padding-bottom:2mm}
+h2{font-size:14pt;color:#0b5f73;margin:5mm 0 2mm}
+h3{font-size:11.5pt;color:#253746;margin:4mm 0 1.5mm}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm 5mm;padding:0}
+li{margin:1mm 0}
+table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:8.8pt}
+th,td{border:1px solid #b9c6d1;padding:1.5mm;text-align:left;vertical-align:top}
+th{background:#eaf6fa}
+code{background:#eef3f7;padding:.3mm 1mm;border-radius:1mm;font-family:DejaVu Sans Mono,monospace;font-size:.92em}
+pre{background:#f2f5f8;border:1px solid #d8e1e8;padding:2.5mm;border-radius:2mm;white-space:pre-wrap;font-size:8.5pt}
+blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background:#f4fbfd}
+</style></head><body>
+<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Panduan Pemeliharaan AltoDrum</h1><p>Version history, changelog, update, build AAB, bug/crash, backup<br>ALTOMEDIA INDONESIA<br>2026-12-27</p><p>Versi aplikasi 0.1.85 • https://kdsmedia.github.io/ALTODRUM/</p></div>
+<section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/VERSION_HISTORY.md</div><h1>Version history</h1>
+<table>
+<thead>
+<tr>
+<th>Versi</th>
+<th>Build</th>
+<th>Tanggal</th>
+<th>Ringkasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.85</td>
+<td>84</td>
+<td>27 Des 2026</td>
+<td>Trigger USB langsung di thread serial; buffer audio 192 frame; kick lebih terdengar; tutorial wiring dikoreksi</td>
+</tr>
+<tr>
+<td>0.1.83</td>
+<td>83</td>
+<td>27 Des 2026</td>
+<td>Kick band-pass 90–300 Hz, body/punch/click, level +30%</td>
+</tr>
+<tr>
+<td>0.1.82</td>
+<td>82</td>
+<td>27 Des 2026</td>
+<td>Volume output 4× + soft limiter</td>
+</tr>
+<tr>
+<td>0.1.81</td>
+<td>81</td>
+<td>27 Des 2026</td>
+<td>Kick lebih bass, tidak snare-like</td>
+</tr>
+<tr>
+<td>0.1.80</td>
+<td>80</td>
+<td>27 Des 2026</td>
+<td>FullScreenVideoView; splash video memenuhi layar</td>
+</tr>
+<tr>
+<td>0.1.79</td>
+<td>79</td>
+<td>27 Des 2026</td>
+<td>Kembali ke VideoView + z-order on top</td>
+</tr>
+<tr>
+<td>0.1.78</td>
+<td>78</td>
+<td>27 Des 2026</td>
+<td>Splash video intro</td>
+</tr>
+<tr>
+<td>0.1.77</td>
+<td>77</td>
+<td>27 Des 2026</td>
+<td>Pengaturan/power/knob</td>
+</tr>
+<tr>
+<td>0.1.76</td>
+<td>76</td>
+<td>27 Des 2026</td>
+<td>MIDI Studio, panel, tutorial</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Riwayat lengkap ada di <code>ALTOMEDIA/changelog.txt</code> dan riwayat Git. Tabel ini hanya merangkum build yang relevan dengan paket 0.1.85.</p>
+</blockquote>
+<h2>Status rilis</h2>
+<ul>
+<li>0.1.85: build CI sukses; APK/AAB tersedia.</li>
+<li>Uji perangkat fisik: belum.</li>
+<li>Play Store: belum diunggah.</li>
+</ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/CHANGELOG.md</div><h1>Changelog — AltoDrum</h1>
+<p>Sumber kanonik: <code>ALTOMEDIA/changelog.txt</code>.</p>
+<h2>0.1.85</h2>
+<ul>
+<li>Trigger USB/OTG diproses langsung di thread serial; buffer audio 192 frame, latency turun.</li>
+<li>Kick lebih terdengar di speaker HP: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, level +30%.</li>
+<li>Volume output drum dinaikkan (makeup gain 4× + soft limiter), tidak lagi pelan.</li>
+<li>Kick lebih bass: low-pass 240 Hz + sub-bass + body, tidak lagi snare-like.</li>
+<li>Splash video memenuhi seluruh layar (center-crop), tidak menyisakan hitam di kanan.</li>
+<li>Splash memakai VideoView dengan z-order on top agar video tidak tertutup lapisan hitam.</li>
+<li>Splashscreen video intro.mp4 (5 detik) saat aplikasi dibuka.</li>
+<li>Tombol power dan pengaturan diperbesar; posisi knob disesuaikan agar tetap rapi.</li>
+<li>Panduan ESP32 dan kebijakan privasi tidak lagi ditampilkan di popup aplikasi; dipindah ke dokumentasi repo.</li>
+<li>Panel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar.</li>
+<li>Tampilan popup pengaturan baru: kartu menu, ikon, dialog teks konsisten.</li>
+<li>Tutorial perakitan ESP32 + piezo tersedia di repo.</li>
+<li>MIDI Studio: MIDI Out/In USB &amp; Bluetooth, program change, clock, velocity curve.</li>
+<li>Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas.</li>
+</ul>
+<h2>Catatan</h2>
+<p>Changelog ini adalah ringkasan kumulatif build 0.1.85. Untuk riwayat per build, lihat Git history/CI artifacts.</p></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/RELEASE_NOTES_0.1.85.md</div><h1>Release notes — AltoDrum 0.1.85</h1>
+<h2>Yang baru</h2>
+<ul>
+<li>Trigger USB OTG diproses langsung di thread serial; audio tidak menunggu UI.</li>
+<li>Buffer audio 192 frame; latency lebih rendah.</li>
+<li>Kick lebih terdengar di speaker HP: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, level +30%.</li>
+<li>Output drum lebih keras dengan makeup gain 4× + soft limiter.</li>
+<li>Splash video 5 detik memenuhi layar.</li>
+<li>MIDI Studio USB/Bluetooth, program change, clock, velocity curve.</li>
+<li>Tutorial wiring ESP32/piezo diperbarui.</li>
+</ul>
+<h2>Perbaikan</h2>
+<ul>
+<li>Mengurangi delay audio akibat hop UI thread.</li>
+<li>Mengurangi risiko race pada <code>Audio.play()</code>.</li>
+<li>Kick tidak lagi didominasi sub-bass yang tidak reproducible di speaker HP.</li>
+<li>Tutorial: polaritas piezo, BAT54S, clamp, dan pembagi tegangan dikoreksi.</li>
+</ul>
+<h2>Persyaratan</h2>
+<ul>
+<li>Android 8.0+.</li>
+<li>USB OTG + kabel data.</li>
+<li>ESP32 firmware v2.</li>
+<li>Jack headphone + ampli/speaker untuk audio.</li>
+</ul>
+<h2>Catatan</h2>
+<ul>
+<li>Uji perangkat fisik masih diperlukan.</li>
+<li>Tidak ada iklan/akun/analytics.</li>
+<li>Audio tidak lewat USB.</li>
+</ul>
+<h2>Checksum</h2>
+<ul>
+<li>APK SHA-256: <code>e6ef934e62ea930152f2a34c7d4482873f3722390a71345dfe119a8ec0f1eaf9</code></li>
+<li>AAB SHA-256: <code>a4e320204b1a6429c2a5322c86163e23d0694de98f0bcb77029552869b4db6a5</code></li>
+</ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/UPDATE_PROCEDURE.md</div><h1>Prosedur update aplikasi</h1>
+<h2>1. Siapkan perubahan</h2>
+<ul>
+<li>Buat branch.</li>
+<li>Ubah kode/firmware/dokumentasi.</li>
+<li>Jalankan test:
+  <code>bash
+  gradle -p android-app testDebugUnitTest assembleRelease bundleRelease
+  pio run -d esp32-firmware
+  python3 tools/check_esp32_sync.py
+  g++ -std=c++17 tests/test_protocol.cpp -o /tmp/tp &amp;&amp; /tmp/tp
+  g++ -std=c++17 tests/test_trigger.cpp -o /tmp/tt &amp;&amp; /tmp/tt</code></li>
+<li>Uji di HP/ESP32 fisik.</li>
+</ul>
+<h2>2. Naikkan versi</h2>
+<p>CI memakai <code>GITHUB_RUN_NUMBER</code> untuk <code>versionCode</code> dan <code>versionName</code>. Setiap push ke <code>main</code> menghasilkan build baru. Jangan menurunkan nomor.</p>
+<p>Untuk build lokal:</p>
+<pre><code class="language-bash">GITHUB_RUN_NUMBER=85 gradle -p android-app assembleRelease bundleRelease
+</code></pre>
+<h2>3. Commit dan push</h2>
+<pre><code class="language-bash">git add .
+git commit -m &quot;Rilis 0.1.85: ...&quot;
+git push origin main
+</code></pre>
+<h2>4. Pantau CI</h2>
+<ul>
+<li>Workflow Build harus sukses.</li>
+<li>Artifact APK/AAB/firmware dihasilkan.</li>
+<li>Job publish memperbarui <code>ALTOMEDIA/apk</code>, <code>aab</code>, <code>firmware</code>, <code>version.json</code>, <code>update.json</code>.</li>
+</ul>
+<h2>5. Verifikasi</h2>
+<ul>
+<li>Cek <code>ALTOMEDIA/version.json</code> (version_code/name/sha256).</li>
+<li>Download APK, cocokkan SHA-256.</li>
+<li>Install APK.</li>
+<li>Uji update dari versi lama.</li>
+</ul>
+<h2>6. Play Store</h2>
+<ul>
+<li>Unggah AAB baru ke Internal testing.</li>
+<li>Uji.</li>
+<li>Promosikan ke Closed/Production.</li>
+<li>Isi release notes.</li>
+</ul>
+<h2>7. Rollback</h2>
+<ul>
+<li>Jangan menurunkan versionCode di Play.</li>
+<li>Jika build baru bermasalah, hentikan rollout, perbaiki, naikkan versionCode, unggah lagi.</li>
+<li>Simpan APK/AAB lama di arsip.</li>
+</ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/VERSION_CODE_PROCEDURE.md</div><h1>Prosedur menaikkan version code</h1>
+<h2>CI (disarankan)</h2>
+<p><code>android-app/app/build.gradle</code>:</p>
+<pre><code class="language-gradle">versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+versionName('0.1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0'))
+</code></pre>
+<p>Setiap CI run menaikkan version code. Tidak perlu edit manual.</p>
+<h2>Build lokal</h2>
+<pre><code class="language-bash">GITHUB_RUN_NUMBER=85 gradle -p android-app assembleRelease bundleRelease
+</code></pre>
+<h2>Aturan</h2>
+<ul>
+<li>versionCode harus <strong>naik</strong> setiap upload Play.</li>
+<li>Jangan pernah menurunkan.</li>
+<li>Jangan memakai versionCode yang sudah dipakai.</li>
+<li>Catat versionCode/versionName di <code>version.json</code>.</li>
+<li>AAB dan APK harus memakai versionCode yang sama.</li>
+</ul>
+<h2>Verifikasi</h2>
+<pre><code class="language-bash">aapt dump badging app-release.apk | grep versionCode
+# atau androguard
+</code></pre></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/BUILD_AAB.md</div><h1>Prosedur build AAB baru</h1>
+<ol>
+<li>Pastikan JDK 17, Android SDK 35, Gradle 8.9.</li>
+<li>Set env signing (jangan tulis password di file):
+   <code>bash
+   export KEYSTORE_PATH=/path/release.jks
+   export KEYSTORE_PASSWORD=...
+   export KEY_ALIAS=upload
+   export KEY_PASSWORD=...</code></li>
+<li>Set <code>GITHUB_RUN_NUMBER</code> ke nomor build baru.</li>
+<li>Build:
+   <code>bash
+   gradle -p android-app clean testDebugUnitTest assembleRelease bundleRelease</code></li>
+<li>Verifikasi:
+   <code>bash
+   jarsigner -verify -verbose -certs android-app/app/build/outputs/bundle/release/app-release.aab</code></li>
+<li>Salin ke <code>ALTOMEDIA/aab/AltoDrum.aab</code> (CI melakukan otomatis).</li>
+<li>Unggah ke Play Console Internal testing.</li>
+<li>Uji.</li>
+<li>Naikkan ke track berikutnya.</li>
+</ol>
+<h2>Jangan</h2>
+<ul>
+<li>Mengunggah AAB yang tidak ditandatangani.</li>
+<li>Mengganti applicationId.</li>
+<li>Menurunkan versionCode.</li>
+<li>Mengunggah keystore ke repo.</li>
+</ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/BUG_CRASH.md</div><h1>Penanganan bug dan crash</h1>
+<h2>1. Reproduksi</h2>
+<ul>
+<li>Catat versi aplikasi (0.1.85/84), HP, Android, firmware.</li>
+<li>Catat langkah, input, dan hasil.</li>
+<li>Cek apakah terjadi tanpa ESP32.</li>
+</ul>
+<h2>2. Log</h2>
+<pre><code class="language-bash">adb logcat -c
+adb logcat -s AltoSplash:V AndroidRuntime:E
+</code></pre>
+<p>Untuk crash:</p>
+<pre><code class="language-bash">adb logcat -b crash
+</code></pre>
+<h2>3. Klasifikasi</h2>
+<ul>
+<li>Blocker: crash saat buka, USB tidak terdeteksi, audio tidak keluar.</li>
+<li>Major: fitur utama gagal.</li>
+<li>Minor: UI/teks.</li>
+</ul>
+<h2>4. Perbaiki</h2>
+<ul>
+<li>Buat test regresi jika logika.</li>
+<li>Uji di perangkat.</li>
+<li>Naikkan versionCode.</li>
+<li>Update changelog.</li>
+</ul>
+<h2>5. Pantau Play</h2>
+<ul>
+<li>Android vitals: crash/ANR.</li>
+<li>Ulasan.</li>
+<li>Email dukungan.</li>
+</ul>
+<h2>6. Rollback</h2>
+<p>Hentikan rollout, perbaiki, unggah versionCode baru. Jangan menurunkan versionCode.</p></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/NOTIFICATION_UPDATE.md</div><h1>Notifikasi pembaruan</h1>
+<h2>In-app</h2>
+<ul>
+<li><code>Updater.check()</code> saat aplikasi dibuka dan setiap 6 jam.</li>
+<li>Manual: PENGATURAN → Periksa Pembaruan.</li>
+<li>Dialog menampilkan versi, tanggal, changelog, tombol Unduh/Nanti.</li>
+<li>Jika <code>mandatory</code>/di bawah minimum, tombol Nanti tidak ditampilkan.</li>
+</ul>
+<h2>Android notification</h2>
+<ul>
+<li>Channel <code>update</code>.</li>
+<li>Ikon download.</li>
+<li>Izin <code>POST_NOTIFICATIONS</code> Android 13+.</li>
+<li>Bukan push notification; tidak ada token/FCM.</li>
+</ul>
+<h2>Metadata</h2>
+<p><code>ALTOMEDIA/version.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;version_code&quot;: 84,
+  &quot;version_name&quot;: &quot;0.1.85&quot;,
+  &quot;minimum_version_code&quot;: 1,
+  &quot;mandatory&quot;: false,
+  &quot;apk_url&quot;: &quot;https://raw.githubusercontent.com/.../AltoDrum.apk&quot;,
+  &quot;sha256&quot;: &quot;...&quot;,
+  &quot;changelog&quot;: [&quot;...&quot;]
+}
+</code></pre>
+<h2>Uji</h2>
+<ul>
+<li>Ubah version_code lebih tinggi di server uji.</li>
+<li>Pastikan dialog muncul.</li>
+<li>Unduh, verifikasi SHA, install.</li>
+<li>Pastikan package name cocok.</li>
+</ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/MAINTENANCE_CALENDAR.md</div><h1>Kalender pemeliharaan</h1>
+<table>
+<thead>
+<tr>
+<th>Frekuensi</th>
+<th>Tugas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setiap rilis</td>
+<td>Test unit/firmware/sync, build AAB/APK, checksum, changelog</td>
+</tr>
+<tr>
+<td>Mingguan</td>
+<td>Cek crash/ANR Play, ulasan, email dukungan</td>
+</tr>
+<tr>
+<td>Bulanan</td>
+<td>Cek dependensi/keamanan, backup source/aset, cek link privacy</td>
+</tr>
+<tr>
+<td>Kuartalan</td>
+<td>Uji perangkat Android baru, review permission/data safety</td>
+</tr>
+<tr>
+<td>Tahunan</td>
+<td>Review legal, copyright, sertifikat, roadmap</td>
+</tr>
+</tbody>
+</table>
+<h2>Checklist rilis</h2>
+<ul>
+<li>[ ] versionCode naik.</li>
+<li>[ ] AAB signed.</li>
+<li>[ ] APK tested.</li>
+<li>[ ] changelog.</li>
+<li>[ ] privacy/data safety konsisten.</li>
+<li>[ ] screenshot actual.</li>
+<li>[ ] backup.</li>
+</ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/BACKUP_DATABASE.md</div><h1>Backup database</h1>
+<p>Aplikasi <strong>tidak memakai database</strong>. Data lokal ada di <code>SharedPreferences("alto")</code> dan cache/APK.</p>
+<h2>Yang perlu dibackup</h2>
+<ul>
+<li>Source code.</li>
+<li>Aset audio/gambar.</li>
+<li>Konfigurasi build.</li>
+<li>Metadata rilis.</li>
+<li>Keystore (terpisah, aman).</li>
+</ul>
+<h2>Tidak ada</h2>
+<ul>
+<li>SQL dump.</li>
+<li>Server database.</li>
+<li>Cloud backup pengguna.</li>
+</ul>
+<h2>Reset data</h2>
+<p><code>Settings → Apps → AltoDrum → Storage → Clear data</code>.</p></section>
+</body></html>

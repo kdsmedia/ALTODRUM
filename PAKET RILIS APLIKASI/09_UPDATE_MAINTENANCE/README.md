@@ -1,0 +1,13 @@
+# Update dan pemeliharaan
+
+- `VERSION_HISTORY.md`
+- `CHANGELOG.md`
+- `RELEASE_NOTES_0.1.85.md`
+- `UPDATE_PROCEDURE.md`
+- `VERSION_CODE_PROCEDURE.md`
+- `BUILD_AAB.md`
+- `BUG_CRASH.md`
+- `NOTIFICATION_UPDATE.md`
+- `MAINTENANCE_CALENDAR.md`
+- `BACKUP_DATABASE.md`
+- `MAINTENANCE_GUIDE.pdf` / `.docx` / `.html`

@@ -1,0 +1,32 @@
+Set sampel drum per kit (k0..k5, k7..k9) + crash kedua (std/, hard/):
+
+Sumber: "Real Drums Vol. 1" oleh George Rennie
+- 162 one-shot: kick, snare, tom, hi-hat, crash, ride, splash, clap, perkusi.
+  Direkam dengan Zoom H2N, diproses ringan. Demo/loop bonus tidak dipakai.
+- Halaman paket: https://soundpacks.com/free-sound-packs/real-drums-vol-1/
+- README asli: AUDIO/README_GEORGE_RENNIE.rtf
+- Arsip: Real Drums Vol. 1.zip (157.068.281 byte)
+  sha256 05f0df6d9ff381ee99b121fbcf0554deae8490d82bcbe1f2832f074c5d5c7ec6
+
+Lisensi (kutipan dari README paket):
+"You are hereby granted a license to use the samples in this folder for both
+non-commercial and commercial purposes, provided that the samples are not used
+as part of another sample library or a virtual instrument."
+
+Kredit: George Rennie. Demo track oleh One Minute
+(https://soundcloud.com/one-minutemusic).
+
+Catatan:
+- ALTO DRUM adalah drum module/virtual instrument. Klausul "virtual instrument"
+  di atas berpotensi membatasi pemakaian di aplikasi ini. Untuk distribusi
+  publik (Play Store / APK publik), mintakan izin tertulis dari George Rennie
+  atau gunakan paket CC0.
+- Semua file di folder ini diturunkan dari paket di atas: mono 16-bit
+  44.1 kHz, di-trim dan dinormalisasi (peak ~0.95).
+
+Alternatif CC0: Virtuosity Drums (Versilian Studios), CC0 1.0
+https://github.com/sfzinstruments/virtuosity_drums
+
+Pemetaan: folder src/ berisi 98 sampel unik (satu kali simpan). Tiap pad
+memakai 3 varian (soft/mid/hard) yang dipilih dari pool berdasarkan velocity
+plus round-robin, jadi pukulan berulang tidak terdengar identik.

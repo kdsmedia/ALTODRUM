@@ -1,0 +1,29 @@
+{
+  "app_name": "AltoDrum",
+  "version_name": "0.1.85",
+  "version_code": 85,
+  "minimum_version_code": 1,
+  "mandatory": false,
+  "apk_file": "AltoDrum.apk",
+  "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
+  "sha256": "e6ef934e62ea930152f2a34c7d4482873f3722390a71345dfe119a8ec0f1eaf9",
+  "release_date": "2026-12-27",
+  "title": "Pembaruan AltoDrum",
+  "description": "Pembaruan aplikasi AltoDrum.",
+  "changelog": [
+    "Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas",
+    "MIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve",
+    "Tutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)",
+    "Tampilan popup pengaturan baru: kartu menu, ikon, dialog teks konsisten",
+    "Panel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar",
+    "Panduan ESP32 dan kebijakan privasi tidak lagi ditampilkan di popup aplikasi; dipindah ke dokumentasi repo",
+    "Tombol power dan pengaturan diperbesar; posisi knob disesuaikan agar tetap rapi",
+    "Splashscreen video intro.mp4 (5 detik) saat aplikasi dibuka",
+    "Splash memakai VideoView dengan z-order on top agar video tidak tertutup lapisan hitam",
+    "Splash video memenuhi seluruh layar (center-crop), tidak menyisakan hitam di kanan",
+    "Kick lebih bass: low-pass 240 Hz + sub-bass + body, tidak lagi snare-like",
+    "Volume output drum dinaikkan (makeup gain 4x + soft limiter), tidak lagi pelan",
+    "Kick lebih terdengar di speaker HP: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, level +30%",
+    "Trigger USB/OTG diproses langsung di thread serial; buffer audio 192 frame, latency turun"
+  ]
+}
