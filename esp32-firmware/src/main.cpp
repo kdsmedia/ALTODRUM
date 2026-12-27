@@ -3,9 +3,9 @@
 #include "protocol.h"
 #include "trigger.h"
 
-// Urutan = ID sensor: Kick, Snare, Tom1, Tom2, Tom3, FloorTom, HiHat1, HiHat2, Crash, Ride
-static const uint8_t PINS[alto::SENSORS] = {32, 33, 34, 35, 36, 39, 25, 26, 27, 14};
-static const uint16_t FW_VERSION = 1;
+// Urutan = ID sensor: Kick, Snare, Tom1, Tom2, Tom3, FloorTom, HiHat1, HiHat2, Crash, Ride, Crash2, Splash
+static const uint8_t PINS[alto::SENSORS] = {32, 33, 34, 35, 36, 39, 25, 26, 27, 14, 13, 4};
+static const uint16_t FW_VERSION = 2;
 
 static alto::Trigger triggers[alto::SENSORS];
 static uint8_t seq = 0;

@@ -7,7 +7,7 @@ Paket tetap 12 byte, big-endian.
 | 0 | SYNC = 0xA5 |
 | 1 | Versi = 1 |
 | 2 | Tipe: 1 = HIT, 2 = STATUS |
-| 3 | ID sensor 0-9 (STATUS: 0) |
+| 3 | ID sensor 0-11 (STATUS: 0) |
 | 4-5 | Peak ADC (STATUS: versi firmware) |
 | 6-9 | Timestamp mikrodetik |
 | 10 | Nomor urut (0-255, berputar) |

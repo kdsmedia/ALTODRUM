@@ -20,7 +20,7 @@ public final class PacketParser {
     }
     private void drop() { System.arraycopy(f, 1, f, 0, --n); }
     private boolean valid() {
-        return f[1] == 1 && (f[2] == 1 || f[2] == 2) && f[3] >= 0 && f[3] < 10 && crc8(f, 1, 10) == (f[11] & 0xFF);
+        return f[1] == 1 && (f[2] == 1 || f[2] == 2) && f[3] >= 0 && f[3] < 12 && crc8(f, 1, 10) == (f[11] & 0xFF);
     }
     static int crc8(byte[] d, int from, int len) {
         int c = 0;

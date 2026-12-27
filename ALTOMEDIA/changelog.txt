@@ -1,3 +1,1 @@
-- Suara drum (sintesis) untuk 10 kit
-- Mixer, efek reverb/delay, sensitivitas trigger
-- Rekam, putar, stop, dan metronome
+- Mendukung 12 sensor (Crash 2 dan Splash), perlu firmware ESP32 versi 2

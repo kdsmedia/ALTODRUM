@@ -12,6 +12,8 @@
 | 7 | Hi-Hat 2 | 26 |
 | 8 | Crash | 27 |
 | 9 | Ride | 14 |
+| 10 | Crash 2 | 13 |
+| 11 | Splash | 4 |
 
 ## Rangkaian per piezo (prototipe awal, wajib diukur)
 
@@ -24,3 +26,5 @@
 Anoda dioda atas di sisi GPIO; katoda dioda bawah di sisi GPIO.
 Jangan sambungkan piezo langsung ke GPIO. Uji satu pad dulu: ukur dengan multimeter/osiloskop
 pada pukulan paling keras, pastikan tegangan di GPIO tetap aman sebelum memasang sisanya.
+
+Pin sensor yang belum dipasangi piezo tetap diberi resistor 1M ke GND, supaya tidak memicu pukulan palsu.

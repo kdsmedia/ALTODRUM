@@ -3,7 +3,7 @@
 #include <stddef.h>
 
 namespace alto {
-constexpr uint8_t SYNC = 0xA5, VERSION = 1, HIT = 1, STATUS = 2, SENSORS = 10;
+constexpr uint8_t SYNC = 0xA5, VERSION = 1, HIT = 1, STATUS = 2, SENSORS = 12;
 constexpr size_t FRAME = 12;
 
 struct Packet { uint8_t type, sensor; uint16_t peak; uint32_t time_us; uint8_t seq; };

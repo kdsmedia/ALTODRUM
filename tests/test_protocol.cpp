@@ -9,6 +9,6 @@ int main() {
   assert(decode(f, out) && out.sensor == 9 && out.peak == 4095 && out.time_us == in.time_us && out.seq == 255);
   for (size_t i = 0; i < FRAME; i++)
     for (int b = 0; b < 8; b++) { f[i] ^= 1 << b; assert(!decode(f, out)); f[i] ^= 1 << b; }
-  in.sensor = 10; encode(in, f); assert(!decode(f, out));
+  in.sensor = 12; encode(in, f); assert(!decode(f, out));
   puts("protocol OK");
 }
