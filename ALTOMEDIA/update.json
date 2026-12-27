@@ -1,6 +1,6 @@
 {
-  "versionCode": 48,
-  "versionName": "0.1.48",
+  "versionCode": 54,
+  "versionName": "0.1.54",
   "date": "2026-12-27",
   "changelog": "Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas"
 }
