@@ -263,10 +263,7 @@ final class MidiStudio {
         closeIn();
         closeOut();
         if (device != null) {
-            if (usingBt && mm != null) {
-                try { mm.closeBluetoothDevice(device); }
-                catch (Throwable e) { try { device.close(); } catch (Throwable ignored) { } }
-            } else try { device.close(); } catch (Throwable ignored) { }
+            try { device.close(); } catch (Throwable ignored) { }
             device = null;
         }
         usingBt = false;
