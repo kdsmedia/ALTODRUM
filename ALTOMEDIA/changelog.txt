@@ -1,3 +1,1 @@
-- Tata letak drum baru tampak atas
-- 10 kit dengan warna dan corak berbeda, termasuk set dua kick
-- Simbal berayun saat dipukul; pad bisa diketuk di layar
+- Panel atas baru: tombol di kiri, LCD di tengah, potensio di kanan\n- Tombol power dan pengaturan berada di dalam LCD\n- Posisi set drum diturunkan\n
