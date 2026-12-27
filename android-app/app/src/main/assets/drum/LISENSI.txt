@@ -1,7 +1,12 @@
-Sampel drum lama (snare, tom, hi-hat, crash, ride):
-Virtuosity Drums (Versilian Studios), lisensi CC0 1.0.
-https://github.com/sfzinstruments/virtuosity_drums
+Set sampel drum akustik (std/, hard/) dan kick1..kick10:
+Berasal dari aplikasi "Real Drum" (Kolb Apps). Sampel kit diekstrak melalui
+port komunitas github.com/hayukimori/RealDrum-Ursina-Version, kick dari paket
+"Kick.zip" yang disediakan pengembang.
 
-Sampel kick (kick1.wav - kick10.wav):
-Berasal dari paket "Kick.zip" yang disediakan pengembang. Sumber/lisensi
-belum dicatat di repo; konfirmasi hak penggunaan sebelum rilis publik.
+PENTING: lisensi penggunaan tidak disertakan. Aset ini HANYA untuk
+pengembangan/privat. Wajib memperoleh izin/lisensi dari pemegang hak cipta
+sebelum distribusi publik (Play Store / repo publik).
+
+Alternatif bebas royalti bila perlu rilis publik:
+Virtuosity Drums (Versilian Studios), CC0 1.0.
+https://github.com/sfzinstruments/virtuosity_drums

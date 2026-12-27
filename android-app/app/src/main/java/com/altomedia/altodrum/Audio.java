@@ -16,8 +16,11 @@ final class Audio implements Runnable {
     private volatile int gen;                       // penjaga agar kit yang terakhir dipilih menang
     private volatile boolean running;
     private Thread thread;
-    private static final int KICK_LAYERS = 10;
-    private int rr;                                 // round-robin kick
+    private int rr;                                 // round-robin (jika ada varian)
+
+    // Kick Real Drum khas per kit (kit Electronic memakai sintesis).
+    private static final String[] KIT_KICK = {
+            "kick2", "hard/kick", "kick10", "kick1", "kick5", "kick7", null, "kick8", "kick9", "kick6"};
 
     android.content.res.AssetManager assets;
 
@@ -117,30 +120,35 @@ final class Audio implements Runnable {
     }
 
     private float[][][] build(int k) {
-        float tune = new float[]{1, .9f, .8f, 1.15f, 1.08f, 1.22f, 1, 1.3f, 1.12f, .96f}[k];
-        float len = new float[]{1, 1.15f, 1.3f, .85f, .9f, .75f, .8f, .95f, .9f, 1.1f}[k];
         float[][][] b = new float[13][][];
-        b[0] = new float[][]{tone(55 * tune, 120, .35f * len, .05f)};
-        b[1] = new float[][]{tone(185 * tune, 60, .22f * len, k == 6 ? .9f : .7f)};
-        b[2] = new float[][]{tone(220 * tune, 70, .35f * len, .08f)};
-        b[3] = new float[][]{tone(170 * tune, 55, .4f * len, .08f)};
-        b[4] = new float[][]{tone(135 * tune, 45, .45f * len, .08f)};
-        b[5] = new float[][]{tone(95 * tune, 30, .6f * len, .1f)};
-        b[6] = new float[][]{metal(.07f, tune)};
-        b[7] = new float[][]{metal(.5f * len, tune)};
-        b[8] = new float[][]{metal(1.6f * len, tune * .9f)};
-        b[9] = new float[][]{metal(1.8f * len, tune * 1.25f)};
-        b[10] = new float[][]{metal(1.4f * len, tune * .75f)};
-        b[11] = new float[][]{metal(.6f * len, tune * 1.5f)};
         b[CLICK] = new float[][]{tone(1500, 0, .04f, 0)};
-        if (k != 6) {                              // kit Electronic tetap sintesis
-            String[] file = {"snare", "htom", "htom", "ltom", "ltom", "hhc", "hho", "crash", "ride", "crash2", "crash"};
-            float[] pitch = {1, 1.12f, .94f, 1.08f, .9f, 1, 1, 1, 1, 1, 1.5f};
-            for (int i = 1; i < 12; i++) b[i] = new float[][]{sample(file[i - 1], pitch[i - 1] * tune, len)};
-            // Kick: 10 lapisan velocity dari paling dalam (kick1) ke paling cerah (kick10)
-            float[][] kick = new float[KICK_LAYERS][];
-            for (int v = 0; v < KICK_LAYERS; v++) kick[v] = sample("kick" + (v + 1), tune, len);
-            b[0] = kick;
+        if (k == 6) {                              // kit Electronic tetap sintesis
+            float tune = new float[]{1, .9f, .8f, 1.15f, 1.08f, 1.22f, 1, 1.3f, 1.12f, .96f}[k];
+            float len = new float[]{1, 1.15f, 1.3f, .85f, .9f, .75f, .8f, .95f, .9f, 1.1f}[k];
+            b[0] = new float[][]{tone(55 * tune, 120, .35f * len, .05f)};
+            b[1] = new float[][]{tone(185 * tune, 60, .22f * len, .9f)};
+            b[2] = new float[][]{tone(220 * tune, 70, .35f * len, .08f)};
+            b[3] = new float[][]{tone(170 * tune, 55, .4f * len, .08f)};
+            b[4] = new float[][]{tone(135 * tune, 45, .45f * len, .08f)};
+            b[5] = new float[][]{tone(95 * tune, 30, .6f * len, .1f)};
+            b[6] = new float[][]{metal(.07f, tune)};
+            b[7] = new float[][]{metal(.5f * len, tune)};
+            b[8] = new float[][]{metal(1.6f * len, tune * .9f)};
+            b[9] = new float[][]{metal(1.8f * len, tune * 1.25f)};
+            b[10] = new float[][]{metal(1.4f * len, tune * .75f)};
+            b[11] = new float[][]{metal(.6f * len, tune * 1.5f)};
+            return b;
+        }
+        // Kit akustik: set sampel Real Drum asli, tanpa pitch-shift.
+        String folder = (k == 1 || k == 2) ? "hard" : "std";
+        String[] inst = {"kick", "snare", "tom1", "tom2", "tom3", "floor", "closehh", "openhh", "crashl", "ride", "crashr", "crashm"};
+        String kick = KIT_KICK[k];
+        for (int pad = 0; pad < 12; pad++) {
+            String src = folder;
+            // Tom/ride Hard Rock sangat panjang/pelan; pakai versi Standard agar konsisten.
+            if (folder.equals("hard") && (inst[pad].startsWith("tom") || inst[pad].equals("ride"))) src = "std";
+            String name = pad == 0 ? (kick != null ? kick : folder + "/kick") : src + "/" + inst[pad];
+            b[pad] = new float[][]{sample(name, 1f, 1f)};
         }
         return b;
     }

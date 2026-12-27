@@ -399,16 +399,17 @@ final class DrumView extends View {
     }
 
     private void knob(Canvas c, float x, float y, float value, int color) {
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3.5f);
-        p.setColor(0xFF17191D); c.drawArc(x - 25, y - 25, x + 25, y + 25, 135, 270, false, p);
-        p.setColor(color); c.drawArc(x - 25, y - 25, x + 25, y + 25, 135, 270 * value, false, p);
+        float r = knobR(), s = r / 25f;
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3.5f * s);
+        p.setColor(0xFF17191D); c.drawArc(x - r, y - r, x + r, y + r, 135, 270, false, p);
+        p.setColor(color); c.drawArc(x - r, y - r, x + r, y + r, 135, 270 * value, false, p);
         p.setStyle(Paint.Style.FILL);
-        dst.set(x - 24.5f, y - 23.6f, x + 24.5f, y + 28.9f);
+        dst.set(x - 24.5f * s, y - 23.6f * s, x + 24.5f * s, y + 28.9f * s);
         c.drawBitmap(knobArt, null, dst, art);
         double a = Math.toRadians(135 + 270 * value);
         float cos = (float) Math.cos(a), sin = (float) Math.sin(a);
-        line(c, x + cos * 5, y + sin * 5, x + cos * 13, y + sin * 13, 4, 0xFF15171A);
-        line(c, x + cos * 6, y + sin * 6, x + cos * 12, y + sin * 12, 2, color);
+        line(c, x + cos * 5 * s, y + sin * 5 * s, x + cos * 13 * s, y + sin * 13 * s, 4 * s, 0xFF15171A);
+        line(c, x + cos * 6 * s, y + sin * 6 * s, x + cos * 12 * s, y + sin * 12 * s, 2 * s, color);
     }
 
     /** Tombol fisik silver: bayangan, bezel gelap, muka logam; turun saat ditekan. ox/oy = geseran kanvas. */
@@ -457,7 +458,9 @@ final class DrumView extends View {
     private RectF leftPanel() { return new RectF(174, 90, mid() - lcdHalf() - 4, 282); }
     private RectF rightPanel() { return new RectF(mid() + lcdHalf() + 4, 90, 1170 + ex, 282); }
     private float knobX(int i) { RectF a = rightPanel(); return a.left + 14 + (a.width() - 28) * (i + .5f) / 4; }
-    private static final float KNOB_Y = 214;
+    private static final float KNOB_Y = 217;
+    /** Radius knob: sebesar mungkin tanpa bertabrakan; tetap mudah disentuh (target ~48dp). */
+    private float knobR() { return Math.min(36f, Math.max(22f, (rightPanel().width() - 28) / 8f - 4)); }
 
     private static final String[] MENU = {"DRUM PLAY", "DRUM KIT", "MIXER", "TRIGGER SETUP", "MIDI STUDIO"};
 
@@ -545,9 +548,9 @@ final class DrumView extends View {
         String[] names = {"MASTER", "DRUM VOL", "REVERB", "EFFECTS"};
         for (int i = 0; i < 4; i++) {
             float x = knobX(i);
-            center(c, names[i], x, 174, 10, WHITE);
+            center(c, names[i], x, 170, 11, WHITE);
             knob(c, x, KNOB_Y, knob[i], i == 0 ? ORANGE : CYAN);
-            center(c, Math.round(knob[i] * 100) + "%", x, 258, 11, GREY);
+            center(c, Math.round(knob[i] * 100) + "%", x, 272, 12, GREY);
         }
     }
 
@@ -631,7 +634,14 @@ final class DrumView extends View {
         float ux = 170 + (x - 170) / PANEL, uy = 85 + (y - 85) / PANEL;
         if (down == MotionEvent.ACTION_DOWN) {
             downY = uy; dragKnob = -1;
-            for (int i = 0; i < 4; i++) if (Math.abs(ux - knobX(i)) < 30 && Math.abs(uy - KNOB_Y) < 34) dragKnob = i;
+            float hw = (rightPanel().width() - 28) / 8f + 6, best = Float.MAX_VALUE;
+            for (int i = 0; i < 4; i++) {
+                float dx = ux - knobX(i), dy = uy - KNOB_Y;
+                if (Math.abs(dx) < hw && Math.abs(dy) < 46) {
+                    float d = dx * dx + dy * dy;
+                    if (d < best) { best = d; dragKnob = i; }
+                }
+            }
         } else if (down == MotionEvent.ACTION_MOVE && dragKnob >= 0) {
             knob[dragKnob] = Math.max(0, Math.min(1, knob[dragKnob] + (downY - uy) / 120)); downY = uy;
         } else if (down == MotionEvent.ACTION_UP && dragKnob < 0 && y < kitTop()) {
