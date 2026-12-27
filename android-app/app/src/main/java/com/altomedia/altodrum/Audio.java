@@ -114,7 +114,7 @@ final class Audio implements Runnable {
             int lo = Math.max(0, base - 1), hi = Math.min(cnt - 1, base + 1);
             var = lo + (rr[pad]++ % (hi - lo + 1));
         }
-        queue.add(new float[]{pad, var, g * (pad == CLICK ? 1 : mix[pad]), 0});
+        queue.add(new float[]{pad, var, g * (pad == CLICK ? 1 : mix[pad]) * (pad == 0 ? 1.3f : 1f), 0});
     }
 
     /** Indeks 3 varian (urut soft->hard) untuk kit k, pad, dari pool berukuran n. */
@@ -133,7 +133,7 @@ final class Audio implements Runnable {
         if (k == 6) {                              // kit Electronic tetap sintesis
             float tune = new float[]{1, .9f, .8f, 1.15f, 1.08f, 1.22f, 1, 1.3f, 1.12f, .96f}[k];
             float len = new float[]{1, 1.15f, 1.3f, .85f, .9f, .75f, .8f, .95f, .9f, 1.1f}[k];
-            b[0] = new float[][]{tone(55 * tune, 120, .35f * len, .05f)};
+            b[0] = new float[][]{kick(tone(55 * tune, 120, .35f * len, .05f))};
             b[1] = new float[][]{tone(185 * tune, 60, .22f * len, .9f)};
             b[2] = new float[][]{tone(220 * tune, 70, .35f * len, .08f)};
             b[3] = new float[][]{tone(170 * tune, 55, .4f * len, .08f)};
@@ -165,25 +165,37 @@ final class Audio implements Runnable {
         return b;
     }
 
-    /** Kick: buang click/desis tinggi, lalu tambah sub-bass dan body agar tidak snare-like. */
+    /** Kick: band-pass sampel + sub-bass, body, punch, dan click pendek. */
     private float[] kick(float[] s) {
         if (s == null) s = new float[0];
         int n = Math.max(s.length, (int) (rate * .42f));
         float[] o = new float[n];
-        float a = (float) (1 - Math.exp(-2 * Math.PI * 240 / rate));
-        float lp1 = 0, lp2 = 0;
-        double sub = 0, body = 0;
+        float a300 = (float) (1 - Math.exp(-2 * Math.PI * 300 / rate));
+        float a90 = (float) (1 - Math.exp(-2 * Math.PI * 90 / rate));
+        float lp300 = 0, lp90 = 0;
+        double sub = 0, body = 0, punch = 0, click = 0;
         for (int i = 0; i < n; i++) {
             float x = i < s.length ? s[i] : 0;
-            lp1 += a * (x - lp1);
-            lp2 += a * (lp1 - lp2);
+            lp300 += a300 * (x - lp300);
+            lp90 += a90 * (x - lp90);
+            float band = lp300 - lp90;
             float t = i / (float) rate;
-            float env = (float) Math.exp(-5 * t / .42f);
+            float subEnv = (float) Math.exp(-5 * t / .42f);
+            float bodyEnv = (float) Math.exp(-7 * t / .25f);
+            float punchEnv = (float) Math.exp(-10 * t / .12f);
+            float clickEnv = (float) Math.exp(-t * 260);
             float subF = 48 + 42 * (float) Math.exp(-t * 30);
-            float bodyF = 95 + 35 * (float) Math.exp(-t * 25);
+            float bodyF = 120 + 45 * (float) Math.exp(-t * 25);
+            float punchF = 200 + 55 * (float) Math.exp(-t * 40);
             sub += 2 * Math.PI * subF / rate;
             body += 2 * Math.PI * bodyF / rate;
-            o[i] = lp2 * 1.2f + env * (.55f * (float) Math.sin(sub) + .25f * (float) Math.sin(body));
+            punch += 2 * Math.PI * punchF / rate;
+            click += 2 * Math.PI * 2400 / rate;
+            o[i] = band * 1.5f
+                    + subEnv * .10f * (float) Math.sin(sub)
+                    + bodyEnv * 1.0f * (float) Math.sin(body)
+                    + punchEnv * .60f * (float) Math.sin(punch)
+                    + clickEnv * .15f * (float) Math.sin(click);
         }
         float peak = 0;
         for (float v : o) peak = Math.max(peak, Math.abs(v));
