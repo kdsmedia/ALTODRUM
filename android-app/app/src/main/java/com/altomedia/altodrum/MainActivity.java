@@ -44,6 +44,10 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
         button.setText("Hubungkan");
         button.setOnClickListener(v -> connect(true));
         root.addView(button);
+        Button menu = new Button(this);
+        menu.setText("Menu");
+        menu.setOnClickListener(v -> InfoMenu.show(this));
+        root.addView(menu);
         LinearLayout row = null;
         for (int i = 0; i < 10; i++) {
             if (i % 5 == 0) {
