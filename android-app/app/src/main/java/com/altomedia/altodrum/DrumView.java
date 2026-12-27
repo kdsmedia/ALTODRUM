@@ -369,9 +369,9 @@ final class DrumView extends View {
         // panel bawah
         c.save(); c.translate(0, ey);
         line(c, 170, 570, 1174 + ex, 570, 2, 0xFF15171A);
-        String[] top = {"DRUM PLAY", "DRUM KIT", "MIXER", "EFFECTS"}, low = {"TRIGGER SETUP", "MIDI STUDIO", "● RECORDING"};
-        for (int i = 0; i < 4; i++) button(c, top[i], 186 + i * 90, 585, 267 + i * 90, 615, i == 0, 0, ey);
-        for (int i = 0; i < 3; i++) button(c, low[i], 186 + i * 120, 630, 297 + i * 120, 660, false, 0, ey);
+        String[] row1 = {"DRUM PLAY", "DRUM KIT", "MIXER", "EFFECTS"}, row2 = {"TRIGGER SETUP", "MIDI STUDIO", "● RECORDING"};
+        for (int i = 0; i < 4; i++) button(c, row1[i], 186 + i * 90, 585, 267 + i * 90, 615, i == 0, 0, ey);
+        for (int i = 0; i < 3; i++) button(c, row2[i], 186 + i * 120, 630, 297 + i * 120, 660, false, 0, ey);
         c.save(); c.translate(ex / 2, 0);
         line(c, 554, 575, 554, 668, 1, 0xFF15171A); line(c, 790, 575, 790, 668, 1, 0xFF15171A);
         center(c, "RECORDING & SONG PLAYER", 672, 592, 11, WHITE);
