@@ -21,7 +21,7 @@ Aplikasi drum elektronik Android + firmware ESP32, terhubung lewat USB OTG.
 ## Splashscreen
 Video pembuka berdurasi 5 detik diputar fullscreen oleh `SplashActivity`.
 File video: `android-app/app/src/main/res/raw/intro.mp4`.
-Audio video dimatikan saat splash; setelah selesai aplikasi masuk ke layar drum.
+Video diputar apa adanya, termasuk audio, lalu aplikasi masuk ke layar drum.
 
 ## Build dan verifikasi
 ```bash

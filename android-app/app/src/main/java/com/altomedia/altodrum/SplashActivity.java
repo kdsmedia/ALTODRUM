@@ -2,19 +2,26 @@ package com.altomedia.altodrum;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.VideoView;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+
 /** Splashscreen video intro (sekitar 5 detik), lalu masuk ke MainActivity. */
 public final class SplashActivity extends Activity {
+    private static final String TAG = "AltoSplash";
     private static final long FALLBACK_MS = 8000L;
     private VideoView video;
     private boolean resumed, completed, launched;
@@ -23,6 +30,7 @@ public final class SplashActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Log.d(TAG, "onCreate");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().setStatusBarColor(Color.BLACK);
         getWindow().setNavigationBarColor(Color.BLACK);
@@ -44,51 +52,92 @@ public final class SplashActivity extends Activity {
 
         video.setOnPreparedListener(mp -> {
             if (launched || isFinishing() || isDestroyed()) return;
+            Log.d(TAG, "prepared duration=" + mp.getDuration() + " video="
+                    + mp.getVideoWidth() + "x" + mp.getVideoHeight());
             mp.setLooping(false);
-            mp.setVolume(0f, 0f);
             try {
-                int w = mp.getVideoWidth(), h = mp.getVideoHeight();
-                if (w > 0 && h > 0) {
-                    float va = w / (float) h;
-                    float sa = getResources().getDisplayMetrics().widthPixels
-                            / (float) getResources().getDisplayMetrics().heightPixels;
-                    boolean close = Math.abs(va - sa) <= .25f;
-                    mp.setVideoScalingMode(close
-                            ? MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
-                            : MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT);
-                }
-            } catch (Exception ignored) { }
+                mp.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT);
+            } catch (Exception e) {
+                Log.w(TAG, "scaling mode", e);
+            }
             scheduleFallback(mp.getDuration());
             if (resumed) video.start();
         });
         video.setOnCompletionListener(mp -> {
+            Log.d(TAG, "completed");
             completed = true;
             if (resumed) launch();
         });
         video.setOnErrorListener((mp, what, extra) -> {
+            Log.e(TAG, "video error what=" + what + " extra=" + extra);
             completed = true;
             if (resumed) launch();
             return true;
         });
+
+        File cached = prepareVideo();
         try {
-            video.setVideoURI(Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.intro));
+            if (cached != null) {
+                Log.d(TAG, "play file bytes=" + cached.length());
+                video.setVideoPath(cached.getAbsolutePath());
+            } else {
+                Log.w(TAG, "cache copy failed; trying raw resource URI");
+                video.setVideoURI(Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.intro));
+            }
         } catch (Exception e) {
+            Log.e(TAG, "set video", e);
             launch();
             return;
         }
         video.postDelayed(launchRunnable, FALLBACK_MS);
     }
 
+    private File prepareVideo() {
+        File f = new File(getCacheDir(), "intro.mp4");
+        long rawLen = -1;
+        try (AssetFileDescriptor afd = getResources().openRawResourceFd(R.raw.intro)) {
+            if (afd != null) rawLen = afd.getLength();
+        } catch (Exception e) {
+            Log.w(TAG, "raw fd", e);
+        }
+        if (f.length() > 0 && (rawLen <= 0 || f.length() == rawLen)) return f;
+
+        File tmp = new File(getCacheDir(), "intro.tmp");
+        try (InputStream in = getResources().openRawResource(R.raw.intro);
+             FileOutputStream out = new FileOutputStream(tmp)) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        } catch (Exception e) {
+            Log.e(TAG, "copy video", e);
+            tmp.delete();
+            return null;
+        }
+        if (f.exists() && !f.delete()) {
+            Log.e(TAG, "delete old cache video");
+            tmp.delete();
+            return null;
+        }
+        if (!tmp.renameTo(f)) {
+            Log.e(TAG, "rename cache video");
+            tmp.delete();
+            return null;
+        }
+        Log.d(TAG, "copied bytes=" + f.length());
+        return f;
+    }
+
     private void scheduleFallback(long durationMs) {
         if (video == null) return;
         video.removeCallbacks(launchRunnable);
-        long delay = durationMs > 0 ? durationMs + 1500L : FALLBACK_MS;
+        long delay = durationMs > 0 ? durationMs + 3000L : FALLBACK_MS;
         video.postDelayed(launchRunnable, Math.max(1500L, delay));
     }
 
     private void launch() {
         if (launched) return;
         launched = true;
+        Log.d(TAG, "launch main");
         if (video != null) {
             video.removeCallbacks(launchRunnable);
             video.stopPlayback();
