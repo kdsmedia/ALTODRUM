@@ -1,6 +1,6 @@
 {
-  "versionCode": 32,
-  "versionName": "0.1.32",
+  "versionCode": 34,
+  "versionName": "0.1.34",
   "date": "2026-12-27",
-  "changelog": "Suara drum akustik asli (rekaman Virtuosity Drums, CC0)"
+  "changelog": "Tombol efek dan rekam dihapus, menu lebih ringkas\nPower dan pengaturan dipindah ke atas potensio"
 }
