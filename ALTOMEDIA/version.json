@@ -1,18 +1,18 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.17",
-  "version_code": 17,
+  "version_name": "0.1.19",
+  "version_code": 19,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "637c79be309c6d2b662bbd04df7128296c73d18247cdee6d37acf17d1eff9728",
+  "sha256": "6ae81c9c2b26985701cacc56d2d32f91288ad1da6a2b19924a60fcfab2ef8c83",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Tombol silver 3D dengan ukuran dan teks yang konsisten",
-    "LCD tanpa blok dengan teks berwarna sesuai fitur",
-    "Tombol power tekan dengan lampu RGB berkedip"
+    "Tata letak drum baru tampak atas",
+    "10 kit dengan warna dan corak berbeda, termasuk set dua kick",
+    "Simbal berayun saat dipukul; pad bisa diketuk di layar"
   ]
 }

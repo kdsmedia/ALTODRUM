@@ -1,6 +1,6 @@
 {
-  "versionCode": 17,
-  "versionName": "0.1.17",
+  "versionCode": 19,
+  "versionName": "0.1.19",
   "date": "2026-12-27",
-  "changelog": "Tombol silver 3D dengan ukuran dan teks yang konsisten\nLCD tanpa blok dengan teks berwarna sesuai fitur\nTombol power tekan dengan lampu RGB berkedip"
+  "changelog": "Tata letak drum baru tampak atas\n10 kit dengan warna dan corak berbeda, termasuk set dua kick\nSimbal berayun saat dipukul; pad bisa diketuk di layar"
 }
