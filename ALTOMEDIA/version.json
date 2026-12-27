@@ -1,16 +1,16 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.7",
-  "version_code": 7,
+  "version_name": "0.1.8",
+  "version_code": 8,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "5c97e478ba2fa32c09b8b3ee30b0c545056b5275008d5b3a85321ed7949cea55",
+  "sha256": "b55eedc95214d64f0bcf7521b3b3177e0c1fc05b619ca9fe52364e24e4c17812",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
-    "Tampilan layar penuh yang menyesuaikan ukuran layar HP"
+    "Bingkai baru untuk layar LCD dan popup"
   ]
 }

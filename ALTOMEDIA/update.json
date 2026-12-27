@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "0.1.7",
+  "versionCode": 8,
+  "versionName": "0.1.8",
   "date": "2026-12-27",
-  "changelog": "Tampilan layar penuh yang menyesuaikan ukuran layar HP"
+  "changelog": "Bingkai baru untuk layar LCD dan popup"
 }
