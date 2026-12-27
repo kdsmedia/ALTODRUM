@@ -1,6 +1,6 @@
 {
-  "versionCode": 70,
-  "versionName": "0.1.70",
+  "versionCode": 71,
+  "versionName": "0.1.71",
   "date": "2026-12-27",
-  "changelog": "Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas\nMIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve\nTutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)\nTampilan popup pengaturan baru: kartu menu, ikon, panduan ESP32, dialog teks konsisten"
+  "changelog": "Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas\nMIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve\nTutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)\nTampilan popup pengaturan baru: kartu menu, ikon, panduan ESP32, dialog teks konsisten\nPanel MIXER/EFEK/TRIGGER: subjudul dan nilai real-time di ujung bar"
 }
