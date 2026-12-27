@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "0.1.5",
+  "versionCode": 6,
+  "versionName": "0.1.6",
   "date": "2026-12-27",
-  "changelog": "- Popup pembaruan aplikasi\n- Tampilan utama sesuai desain\n- Ikon aplikasi\n"
+  "changelog": "Unduh pembaruan langsung di aplikasi dengan progres\nVerifikasi SHA-256 sebelum pemasangan\nCoba lagi jika unduhan gagal"
 }
