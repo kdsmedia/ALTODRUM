@@ -9,8 +9,7 @@ import android.widget.Toast;
 
 /** Layar utama; semua koordinat mengikuti piksel gambar desain (layar 170,85 - 1174,671). */
 final class DrumView extends View {
-    private static final String[] KITS = {"ACOUSTIC ROCK", "HARD ROCK", "HEAVY METAL", "JAZZ", "POP",
-            "FUNK", "ELECTRONIC", "LATIN", "DANGDUT"};
+    private static final String[] KITS = KitData.NAMES;
     private static final String[] NAMES = {"KICK", "SNARE", "TOM 1", "TOM 2", "TOM 3", "FLOOR TOM",
             "HI-HAT 1", "HI-HAT 2", "CRASH", "RIDE"};
     private static final int CYAN = 0xFF5FD4F5, WHITE = 0xFFE8EAED, GREY = 0xFFA4AAB2, GREEN = 0xFF46E08A, ORANGE = 0xFFFFA23A;
@@ -28,26 +27,46 @@ final class DrumView extends View {
 
     private String version = "";
     private final Frame frame;
-    private final Bitmap hardware, kick, snare, tom, floorTom, crash, ride, hatTop, hatBottom, knobArt;
+    private final Bitmap knobArt;
+    private final android.util.SparseArray<Bitmap> full = new android.util.SparseArray<>(), small = new android.util.SparseArray<>();
+    private boolean picker;
     private final Paint art = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF dst = new RectF();
 
-    private static Bitmap art(Context c, int id) { return BitmapFactory.decodeResource(c.getResources(), id); }
     DrumView(Context c) {
         super(c);
         frame = new Frame(c, 22);
-        hardware = art(c, R.drawable.kit_hardware);
-        kick = art(c, R.drawable.kick);
-        snare = art(c, R.drawable.snare);
-        tom = art(c, R.drawable.tom);
-        floorTom = art(c, R.drawable.floor_tom);
-        crash = art(c, R.drawable.crash);
-        ride = art(c, R.drawable.ride);
-        hatTop = art(c, R.drawable.hihat_top);
-        hatBottom = art(c, R.drawable.hihat_bottom);
-        knobArt = art(c, R.drawable.knob);
+        knobArt = BitmapFactory.decodeResource(c.getResources(), R.drawable.knob);
+        kit = c.getSharedPreferences("alto", 0).getInt("kit", 0) % KitData.NAMES.length;
         try { version = "v" + c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; }
         catch (Exception ignored) { }
+    }
+
+    /** Ambil gambar; sample 1 = ukuran penuh, 4 = pratinjau kecil. */
+    private Bitmap art(int id, int sample) {
+        android.util.SparseArray<Bitmap> cache = sample == 1 ? full : small;
+        Bitmap b = cache.get(id);
+        if (b == null) {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inSampleSize = sample;
+            b = BitmapFactory.decodeResource(getResources(), id, o);
+            cache.put(id, b);
+        }
+        return b;
+    }
+
+    private void choose(int k) {
+        k = (k + KITS.length) % KITS.length;
+        if (k != kit) full.clear();                 // hanya kit aktif yang disimpan ukuran penuh
+        kit = k;
+        getContext().getSharedPreferences("alto", 0).edit().putInt("kit", k).apply();
+        invalidate();
+    }
+
+    boolean closePicker() {
+        if (!picker) return false;
+        picker = false; invalidate();
+        return true;
     }
 
     void status(String s) { status = s.toUpperCase(); invalidate(); }
@@ -80,10 +99,11 @@ final class DrumView extends View {
     /** 1 tepat saat dipukul, lalu turun ke 0. */
     private float glow(int pad) { return Math.max(0, 1 - (System.currentTimeMillis() - hit[pad]) / 260f); }
 
-    /** Gambar PNG (2 piksel per satuan) dengan titik (ax, ay) miliknya diletakkan di (x, y). */
-    private void sprite(Canvas c, Bitmap b, float x, float y, float ax, float ay) {
-        float w = b.getWidth() / 2f, h = b.getHeight() / 2f;
-        dst.set(x - ax, y - ay, x - ax + w, y - ay + h);
+    /** Gambar (2 piksel per satuan pada ukuran penuh) dipusatkan di x, dengan titik tinggi ay diletakkan di y. */
+    private void sprite(Canvas c, int id, float x, float y, float ay, int sample) {
+        Bitmap b = art(id, sample);
+        float w = b.getWidth() * sample / 2f, h = b.getHeight() * sample / 2f;
+        dst.set(x - w / 2, y - ay, x + w / 2, y - ay + h);
         c.drawBitmap(b, null, dst, art);
     }
 
@@ -94,57 +114,104 @@ final class DrumView extends View {
         c.restore();
     }
 
-    private static final int INK = 0xD8262A33, BRASS_INK = 0xCC3A2804;
-
-    private void drum(Canvas c, Bitmap b, float x, float y, float rx, float ry, float anchorY, int pad) {
-        float k = glow(pad), down = 4 * k;
-        sprite(c, b, x, y + down, b.getWidth() / 4f, anchorY);
-        if (k > 0) oval(c, x, y + down, rx - 8, ry - 6, ((int) (150 * k) << 24) | 0x3FD2FF);
-        print(c, NAMES[pad], x, y + down + ry * .22f, 17, ry / rx + .12f, INK);
+    private void drum(Canvas c, int k, int pad, int sample) {
+        float[] g = KitData.PADS[k][pad];
+        float x = g[0], y = g[1], rx = g[2], ry = g[3];
+        float lit = sample == 1 ? glow(pad) : 0, down = 4 * lit;
+        sprite(c, KitData.ART[k][pad], x, y + down, ry + 12, sample);
+        if (lit > 0) oval(c, x, y + down, rx - 8, ry - 6, ((int) (150 * lit) << 24) | 0x3FD2FF);
+        print(c, NAMES[pad], x, y + down + ry * .22f, 17, ry / rx + .12f, KitData.DARK_HEAD[k] ? 0xF0DCE3EE : 0xD8262A33);
     }
 
-    private void cymbal(Canvas c, Bitmap b, float x, float y, float rx, float ry, float anchorY, int pad, String name) {
-        float k = glow(pad);
+    private void cymbal(Canvas c, int k, int pad, String name, int sample) {
+        float[] g = KitData.PADS[k][pad];
+        float x = g[0], y = g[1], rx = g[2], ry = g[3];
+        float lit = sample == 1 ? glow(pad) : 0;
         c.save();
-        c.rotate((float) Math.sin((System.currentTimeMillis() - hit[pad]) / 28.0) * 5 * k, x, y);
-        sprite(c, b, x, y, b.getWidth() / 4f, anchorY);
-        if (k > 0) oval(c, x, y, rx, ry, ((int) (120 * k) << 24) | 0x7FE3FF);
-        if (name != null) print(c, name, x, y + ry * .56f, 17, .7f, BRASS_INK);
+        c.rotate((float) Math.sin((System.currentTimeMillis() - hit[pad]) / 28.0) * 5 * lit, x, y);
+        sprite(c, KitData.ART[k][pad], x, y, ry + 8, sample);
+        if (lit > 0) oval(c, x, y, rx, ry, ((int) (120 * lit) << 24) | 0x7FE3FF);
+        if (name != null) print(c, name, x, y + ry * .56f, 17, .7f, KitData.DARK_CYMBAL[k] ? 0xF0DCE3EE : 0xCC2E2004);
         c.restore();
     }
 
-    /** Set drum dari sudut pandang drummer, pada panggung 1160 x 430. Kick digambar terakhir: paling depan. */
+    private void kick(Canvas c, int k, float x, boolean named, int sample) {
+        float[] g = KitData.PADS[k][0];
+        float y = g[1], r = g[2], lit = sample == 1 ? glow(0) : 0;
+        sprite(c, KitData.ART[k][0], x, y, r + 30, sample);
+        if (lit > 0) {
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4 + 7 * lit); p.setColor(((int) (230 * lit) << 24) | 0x3FD2FF);
+            c.drawOval(x - r * .87f, y - r * .87f, x + r * .87f, y + r * .87f, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+        if (named) print(c, NAMES[0], x, y + r * .43f, 18 * r / 98, 1,
+                k == 1 || k == 3 ? 0xE6202638 : 0xFFF2F4F7);      // tinta gelap untuk membran depan terang
+    }
+
+    /** Set drum kit k pada panggung 1160 x 430. Kick digambar terakhir: paling depan. */
+    private void stage(Canvas c, int k, int sample) {
+        Path rug = new Path();
+        rug.moveTo(170, 150); rug.lineTo(990, 150); rug.lineTo(1130, 428); rug.lineTo(30, 428); rug.close();
+        p.setColor(KitData.FLOOR[k]); c.drawPath(rug, p);
+        Bitmap hw = art(KitData.ART[k][10], sample);
+        dst.set(0, 0, hw.getWidth() * sample / 2f, hw.getHeight() * sample / 2f);
+        c.drawBitmap(hw, null, dst, art);
+
+        cymbal(c, k, 8, "CRASH", sample);
+        cymbal(c, k, 9, "RIDE", sample);
+        for (int pad = 2; pad <= 4; pad++) drum(c, k, pad, sample);     // tiga tom di tengah
+        cymbal(c, k, 7, null, sample);                                    // hi-hat: satu tiang, dua piringan
+        cymbal(c, k, 6, "HI-HAT", sample);
+        line(c, 140, 160, 140, 210, 4, 0xFFC9D0D8);
+        drum(c, k, 1, sample);
+        drum(c, k, 5, sample);
+        if (KitData.TWIN[k]) {                                            // dua bass drum, satu input
+            kick(c, k, 510, false, sample);
+            kick(c, k, 650, false, sample);
+            print(c, NAMES[0], 580, 403, 18, 1, 0xFFF2F4F7);
+        } else kick(c, k, 580, true, sample);
+    }
+
     private void kit(Canvas c) {
         float s = Math.min((1004 + ex) / 1160f, (435 + ey) / 430f);
         c.save();
         c.translate(170 + (1004 + ex - 1160 * s) / 2, 135 + (435 + ey - 430 * s) / 2);
         c.scale(s, s);
-        sprite(c, hardware, 0, 0, 0, 0);
-        cymbal(c, crash, 215, 112, 122, 56, 64, 8, "CRASH");
-        cymbal(c, ride, 950, 128, 138, 62, 70, 9, "RIDE");
-
-        // tiga tom sejajar di tengah
-        drum(c, tom, 392, 172, 82, 48, 60, 2);
-        drum(c, tom, 580, 172, 82, 48, 60, 3);
-        drum(c, tom, 768, 172, 82, 48, 60, 4);
-
-        // hi-hat: satu tiang, piringan atas = input 1, piringan bawah = input 2
-        cymbal(c, hatBottom, 140, 240, 102, 46, 54, 7, null);
-        cymbal(c, hatTop, 140, 218, 102, 46, 54, 6, "HI-HAT");
-        line(c, 140, 160, 140, 210, 4, 0xFFC9D0D8);
-
-        drum(c, snare, 372, 318, 96, 58, 70, 1);
-        drum(c, floorTom, 795, 314, 100, 60, 72, 5);
-
-        float k = glow(0);
-        sprite(c, kick, 580, 328, 128, 128);
-        if (k > 0) {
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4 + 7 * k); p.setColor(((int) (230 * k) << 24) | 0x3FD2FF);
-            c.drawOval(580 - 85, 328 - 85, 580 + 85, 328 + 85, p);
-            p.setStyle(Paint.Style.FILL);
-        }
-        print(c, NAMES[0], 580, 328 + 42, 18, 1, 0xFFDDE1E7);
+        stage(c, kit, 1);
         c.restore();
+    }
+
+    /** Kotak pilihan kit ke-i pada layar pemilihan (4 kolom). */
+    private RectF cell(int i) {
+        float w = (932 + ex) / 4, h = (466 + ey) / 3;
+        float l = 206 + (i % 4) * w + (i >= 8 ? w : 0), t = 156 + (i / 4) * h;
+        return new RectF(l + 4, t + 4, l + w - 4, t + h - 4);
+    }
+
+    private RectF closeBox() { return new RectF(1086 + ex, 112, 1142 + ex, 144); }
+
+    private void picker(Canvas c) {
+        p.setColor(0xD9000000); c.drawRect(170, 85, 1174 + ex, 671 + ey, p);
+        frame.draw(c, 178, 92, 1166 + ex, 664 + ey);
+        center(c, "PILIH DRUM KIT", 672 + ex / 2, 137, 20, CYAN);
+        RectF x = closeBox();
+        button(c, "TUTUP", x.left, x.top, x.right, x.bottom, false);
+        for (int i = 0; i < KITS.length; i++) {
+            RectF r = cell(i);
+            box(c, r.left, r.top, r.right, r.bottom, 8, i == kit ? 0xFF123B48 : 0xFF22262D, 0xFF101216);
+            if (i == kit) {
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3); p.setColor(CYAN);
+                c.drawRoundRect(r.left, r.top, r.right, r.bottom, 8, 8, p);
+                p.setStyle(Paint.Style.FILL);
+            }
+            float s = Math.min((r.right - r.left - 8) / 1110f, (r.bottom - r.top - 26) / 400f);
+            c.save();
+            c.translate((r.left + r.right) / 2 - 580 * s, (r.top + r.bottom - 24) / 2 - 232 * s);
+            c.scale(s, s);
+            stage(c, i, 4);
+            c.restore();
+            center(c, KITS[i], (r.left + r.right) / 2, r.bottom - 8, 13, i == kit ? CYAN : WHITE);
+        }
     }
 
     private void knob(Canvas c, float x, float y, float value, int color) {
@@ -179,7 +246,7 @@ final class DrumView extends View {
         c.save(); c.translate(ex / 2, 0);
         frame.draw(c, l, 90, r, 246);
 
-        text(c, "KIT 0" + (kit + 1) + " / 0" + KITS.length, l + 22, 113, 9, GREY, Paint.Align.LEFT);
+        text(c, String.format(java.util.Locale.US, "KIT %02d / %02d", kit + 1, KITS.length), l + 22, 113, 9, GREY, Paint.Align.LEFT);
         text(c, "120 BPM • 4/4 • METRONOME OFF", r - 22, 113, 9, GREY, Paint.Align.RIGHT);
         button(c, "PREV", l + 20, 121, l + 62, 145, false); button(c, "NEXT", r - 62, 121, r - 20, 145, false);
         center(c, KITS[kit], 672, 140, 19, CYAN);
@@ -292,6 +359,7 @@ final class DrumView extends View {
         center(c, "OFF", 1124, 662, 11, GREY);
         c.restore();
         c.restore();
+        if (picker) picker(c);
         if (lastPad >= 0 && System.currentTimeMillis() - hit[lastPad] < 950) postInvalidateDelayed(16);
         else for (int i = 0; i < 10; i++) if (glow(i) > 0) { postInvalidateDelayed(16); break; }
     }
@@ -299,6 +367,15 @@ final class DrumView extends View {
     @Override public boolean onTouchEvent(MotionEvent e) {
         float x = (e.getX() - dx) / scale + 170, y = (e.getY() - dy) / scale + 85;
         float by = y - ey, kx = x - ex, cx = x - ex / 2;
+        if (picker) {
+            if (e.getAction() == MotionEvent.ACTION_UP) {
+                for (int i = 0; i < KITS.length; i++)
+                    if (cell(i).contains(x, y)) { choose(i); picker = false; }
+                if (closeBox().contains(x, y)) picker = false;
+                invalidate();
+            }
+            return true;
+        }
         if (e.getAction() == MotionEvent.ACTION_DOWN) {
             downY = y; dragKnob = by > 600 && by < 665 && kx > 802 && kx < 1082 ? (int) ((kx - 802) / 70) : -1;
         } else if (e.getAction() == MotionEvent.ACTION_MOVE && dragKnob >= 0) {
@@ -306,8 +383,10 @@ final class DrumView extends View {
         } else if (e.getAction() == MotionEvent.ACTION_UP && dragKnob < 0) {
             if (kx > 1120 && y < 130) onSettings.run();
             else if (y > 215 && y < 244 && Math.abs(cx - 672) < lcdHalf()) onConnect.run();
-            else if (y > 116 && y < 150 && Math.abs(cx - (672 - lcdHalf() + 41)) < 28) kit = (kit + 8) % 9;
-            else if (y > 116 && y < 150 && Math.abs(cx - (672 + lcdHalf() - 41)) < 28) kit = (kit + 1) % 9;
+            else if (y > 116 && y < 150 && Math.abs(cx - (672 - lcdHalf() + 41)) < 28) choose(kit - 1);
+            else if (y > 116 && y < 150 && Math.abs(cx - (672 + lcdHalf() - 41)) < 28) choose(kit + 1);
+            else if ((by > 585 && by < 614 && x > 288 && x < 372)
+                    || (y > 122 && y < 150 && Math.abs(cx - 672) < 100)) picker = true;
             else if (by > 580 && ((x < 540 && !(x < 280 && by < 618)) || (cx > 560 && cx < 785)))
                 Toast.makeText(getContext(), "Fitur ini belum tersedia", Toast.LENGTH_SHORT).show();
         }

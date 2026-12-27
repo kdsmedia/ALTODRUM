@@ -1,2 +1,3 @@
-- Susunan drum baru: kick di depan, tiga tom di tengah, snare di bawah Tom 1
-- Nama pad kini tercetak seperti sablon
+- 10 drum kit dengan tampilan 3D yang berbeda
+- Layar pemilihan Drum Kit (tombol DRUM KIT)
+- Kit terakhir yang dipilih tersimpan

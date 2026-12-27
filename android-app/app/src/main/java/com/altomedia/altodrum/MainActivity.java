@@ -54,6 +54,9 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
         else registerReceiver(receiver, filter);
     }
 
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() { if (!view.closePicker()) super.onBackPressed(); }
+
     @Override protected void onStart() { super.onStart(); connect(true); }
     @Override protected void onStop() { disconnect("Terhenti"); super.onStop(); }
     @Override protected void onDestroy() { updateHandler.removeCallbacks(updateLoop); unregisterReceiver(receiver); super.onDestroy(); }
