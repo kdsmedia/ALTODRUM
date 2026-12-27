@@ -158,14 +158,16 @@ final class DrumView extends View {
         center(c, "SAMPLE RATE: -- • LATENCY: -- • BUFFER: --", 672, 207, 11, GREY);
         c.restore();
 
-        at(c, 397); cymbal(c, 399, 237, 68, 33, 345, 7); label(c, "HI-HAT 2", 397, 298, 66);
-        c.restore();
         at(c, 942);
         cymbal(c, 942, 237, 68, 33, 345, 8); label(c, "CRASH", 941, 294, 54);
         c.restore();
+        // hi-hat: satu tiang, dua piringan; atas = input HI-HAT 1, bawah = input HI-HAT 2
         at(c, 297);
-        line(c, 296, 283, 296, 350, 3, 0xFFB9C0C8);
-        cymbal(c, 297, 350, 65, 32, 440, 6); label(c, "HI-HAT 1", 297, 415, 68);
+        line(c, 297, 440, 270, 462, 5, 0xFF5C636B); line(c, 297, 440, 324, 462, 5, 0xFF5C636B);
+        cymbal(c, 297, 346, 68, 32, 452, 7);
+        cymbal(c, 297, 324, 68, 32, 346, 6);
+        line(c, 297, 270, 297, 319, 3, 0xFFB9C0C8);
+        label(c, "HI-HAT", 297, 415, 62);
         c.restore();
         at(c, 672);
         oval(c, 672, 455, 108, 85, lit(0) ? CYAN : 0xFF8B929A); oval(c, 672, 455, 101, 79, 0xFF121417);
