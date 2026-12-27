@@ -1,18 +1,19 @@
 {
   "app_name": "AltoDrum",
-  "version_name": "0.1.69",
-  "version_code": 69,
+  "version_name": "0.1.70",
+  "version_code": 70,
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_file": "AltoDrum.apk",
   "apk_url": "https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/apk/AltoDrum.apk",
-  "sha256": "f7c5fd0d933d2a369427d405d5edf89a1bee7b3aa2c8a0133b5895d0ecedbe85",
+  "sha256": "574d74b82cd2b84dc601977471d99fe92606dab22a49d235d4350a3ac4920a10",
   "release_date": "2026-12-27",
   "title": "Pembaruan AltoDrum",
   "description": "Pembaruan aplikasi AltoDrum.",
   "changelog": [
     "Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas",
     "MIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve",
-    "Tutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)"
+    "Tutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)",
+    "Tampilan popup pengaturan baru: kartu menu, ikon, panduan ESP32, dialog teks konsisten"
   ]
 }
