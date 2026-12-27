@@ -1,6 +1,6 @@
 {
-  "versionCode": 28,
-  "versionName": "0.1.28",
+  "versionCode": 30,
+  "versionName": "0.1.30",
   "date": "2026-12-27",
-  "changelog": "Mendukung 12 sensor (Crash 2 dan Splash), perlu firmware ESP32 versi 2"
+  "changelog": "Pad jauh lebih besar dan rapat\nAplikasi terbuka di tampilan drum penuh; tombol MENU membuka panel"
 }
