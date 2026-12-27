@@ -60,6 +60,11 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { if (!view.closePicker()) super.onBackPressed(); }
 
+    @Override public void onRequestPermissionsResult(int code, String[] perms, int[] result) {
+        super.onRequestPermissionsResult(code, perms, result);
+        if (view != null) view.onPermissionsResult(code, result);
+    }
+
     @Override protected void onStart() { super.onStart(); connect(true); }
     @Override protected void onStop() { disconnect("Terhenti"); super.onStop(); }
     @Override protected void onDestroy() { updateHandler.removeCallbacks(updateLoop); unregisterReceiver(receiver); super.onDestroy(); }

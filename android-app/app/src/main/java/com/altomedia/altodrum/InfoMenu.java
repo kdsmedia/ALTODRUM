@@ -15,9 +15,9 @@ final class InfoMenu {
         Frame.apply(new AlertDialog.Builder(a).setTitle("AltoDrum").setItems(ITEMS, (d, i) -> {
             if (i == 0) text(a, i, "AltoDrum adalah modul suara drum elektronik dan pengontrol untuk perangkat drum rakitan "
                     + "berbasis ESP32.\n\nFitur: 10 drum kit, mixer per pad, trigger setup, dan MIDI Studio "
-                    + "(MIDI Out/In USB, note per pad, learn, panic, monitor).\n\nPengembang: ALTOMEDIA INDONESIA.");
-            else if (i == 1) text(a, i, "AltoDrum tidak meminta akses lokasi, kontak, mikrofon, atau penyimpanan, "
-                    + "dan tidak mengumpulkan atau mengirim data pribadi.\n\nInternet hanya dipakai untuk memeriksa pembaruan di GitHub; GitHub dapat mencatat alamat IP Anda sesuai kebijakannya.\n\nAkses USB dipakai untuk membaca data pukulan dari ESP32 dan, bila Anda mengaktifkan MIDI Studio, untuk mengirim/menerima MIDI ke perangkat MIDI USB. Data MIDI tidak disimpan atau dikirim ke server.\n\n"
+                    + "(MIDI Out/In USB & Bluetooth, note per pad, learn, program change, clock, velocity curve, panic, monitor).\n\nPengembang: ALTOMEDIA INDONESIA.");
+            else if (i == 1) text(a, i, "AltoDrum tidak meminta akses kontak, mikrofon, atau penyimpanan, "
+                    + "dan tidak mengumpulkan atau mengirim data pribadi.\n\nInternet hanya dipakai untuk memeriksa pembaruan di GitHub; GitHub dapat mencatat alamat IP Anda sesuai kebijakannya.\n\nAkses USB dipakai untuk membaca data pukulan dari ESP32 dan, bila Anda mengaktifkan MIDI Studio, untuk mengirim/menerima MIDI ke perangkat MIDI USB. Data MIDI tidak disimpan atau dikirim ke server.\n\nBluetooth hanya dipakai saat Anda menekan BT untuk memindai/menyambung perangkat MIDI Bluetooth. Pada Android 11 ke bawah, pemindaian BLE memerlukan izin lokasi; aplikasi tidak memakai lokasi untuk keperluan lain.\n\n"
                     + "Menghubungi admin atau memberi rating akan membuka aplikasi email atau Play Store, yang memiliki kebijakan privasi sendiri.");
             else if (i == 2) text(a, i, "Aplikasi disediakan apa adanya. Rangkaian elektronik rakitan adalah tanggung jawab pengguna. "
                     + "Sambungan piezo atau catu daya yang salah dapat merusak ESP32, ponsel, atau amplifier. "

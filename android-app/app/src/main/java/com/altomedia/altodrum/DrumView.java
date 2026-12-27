@@ -58,6 +58,7 @@ final class DrumView extends View {
         audio.knob = knob;
         audio.assets = c.getAssets();
         midi = new MidiStudio(c);
+        midi.setKit(kit);
         midiListener = new MidiStudio.Listener() {
             @Override public void onMidiIn(int pad, int velocity) {
                 post(() -> { if (power) strike(pad, velocity, 0, false); });
@@ -95,6 +96,7 @@ final class DrumView extends View {
         if (k != kit) { full.clear(); audio.kit(k); }                 // hanya kit aktif yang disimpan ukuran penuh
         kit = k;
         getContext().getSharedPreferences("alto", 0).edit().putInt("kit", k).apply();
+        midi.setKit(k);
         invalidate();
     }
 
@@ -173,8 +175,9 @@ final class DrumView extends View {
     private int sheet;                         // 0 tidak ada, 1 mixer, 2 efek, 3 trigger, 4 MIDI
     private boolean metro;
     private final Runnable click = new Runnable() {
-        public void run() { if (metro) { audio.play(Audio.CLICK, 100); postDelayed(this, 500); } }
+        public void run() { if (metro) { audio.play(Audio.CLICK, 100); postDelayed(this, beatMs()); } }
     };
+    private long beatMs() { return Math.max(120, Math.round(60000.0 / Math.max(MidiStudio.BPM_MIN, Math.min(MidiStudio.BPM_MAX, midi.bpm)))); }
     private static final String[] TITLES = {"MIXER  (volume per pad)", "EFEK", "TRIGGER SETUP", "MIDI STUDIO"};
     private static final String[] FX = {"MASTER", "DRUM VOL", "REVERB", "DELAY"};
     private static final String[] TRIG_TAB = {"SENS", "THRESH", "CURVE"};
@@ -246,27 +249,34 @@ final class DrumView extends View {
     // ---- MIDI Studio ----
     private void mBtn(Canvas c, String s, RectF r, boolean active) { button(c, s, r.left, r.top, r.right, r.bottom, active, 0, 0); }
 
-    private RectF mOut() { return new RectF(200, 156, 296, 190); }
-    private RectF mIn() { return new RectF(304, 156, 400, 190); }
-    private RectF mLearn() { return new RectF(408, 156, 512, 190); }
-    private RectF mPanic() { return new RectF(520, 156, 616, 190); }
-    private RectF mDevice() { return new RectF(624, 156, 960 + ex, 190); }
-    private RectF mScan() { return new RectF(968 + ex, 156, 1060 + ex, 190); }
-    private RectF mChMinus() { return new RectF(236, 200, 276, 232); }
-    private RectF mChPlus() { return new RectF(342, 200, 382, 232); }
+    private RectF mOut() { return new RectF(200, 150, 292, 182); }
+    private RectF mIn() { return new RectF(300, 150, 392, 182); }
+    private RectF mLearn() { return new RectF(400, 150, 492, 182); }
+    private RectF mPanic() { return new RectF(500, 150, 592, 182); }
+    private RectF mPc() { return new RectF(600, 150, 692, 182); }
+    private RectF mClock() { return new RectF(700, 150, 792, 182); }
+    private RectF mBt() { return new RectF(800, 150, 892, 182); }
+    private RectF mDevice() { return new RectF(200, 190, 610, 222); }
+    private RectF mScan() { return new RectF(618, 190, 698, 222); }
+    private RectF mChMinus() { return new RectF(732, 190, 766, 222); }
+    private RectF mChPlus() { return new RectF(808, 190, 842, 222); }
+    private RectF mBpmMinus() { return new RectF(890, 190, 924, 222); }
+    private RectF mBpmPlus() { return new RectF(970, 190, 1004, 222); }
+    private RectF mVelMinus() { return new RectF(1042, 190, 1076, 222); }
+    private RectF mVelPlus() { return new RectF(1120, 190, 1154, 222); }
 
     private RectF mCell(int i) {
         float l = 200, r = 1150 + ex, gap = 10, w = (r - l - 2 * gap) / 3;
-        float t = 248, b = 600, g = 8, h = (b - t - 3 * g) / 4;
+        float t = 232, b = 560, g = 8, h = (b - t - 3 * g) / 4;
         int col = i % 3, row = i / 3;
         float x = l + col * (w + gap), y = t + row * (h + g);
         return new RectF(x, y, x + w, y + h);
     }
 
-    private RectF mNoteMinus() { return new RectF(256, 610, 296, 646); }
-    private RectF mNotePlus() { return new RectF(362, 610, 402, 646); }
-    private RectF mTest() { return new RectF(420, 610, 510, 646); }
-    private RectF mReset() { return new RectF(518, 610, 610, 646); }
+    private RectF mNoteMinus() { return new RectF(236, 572, 272, 608); }
+    private RectF mNotePlus() { return new RectF(336, 572, 372, 608); }
+    private RectF mTest() { return new RectF(390, 572, 480, 608); }
+    private RectF mReset() { return new RectF(488, 572, 580, 608); }
 
     private void fit(Canvas c, String s, float x, float y, float max, float size, int color) {
         p.setTextSize(size); p.setFakeBoldText(true);
@@ -276,17 +286,30 @@ final class DrumView extends View {
     }
 
     private void midiSheet(Canvas c) {
-        mBtn(c, "MIDI OUT", mOut(), midi.outOn);
-        mBtn(c, "MIDI IN", mIn(), midi.inOn);
+        mBtn(c, "OUT", mOut(), midi.outOn);
+        mBtn(c, "IN", mIn(), midi.inOn);
         mBtn(c, "LEARN", mLearn(), midi.learnPad >= 0);
         mBtn(c, "PANIC", mPanic(), false);
+        mBtn(c, "PC", mPc(), midi.pcOn);
+        mBtn(c, "CLOCK", mClock(), midi.clockOn);
+        mBtn(c, "BT", mBt(), midi.btActive());
         mBtn(c, midi.deviceLabel(), mDevice(), false);
         mBtn(c, "SCAN", mScan(), false);
-        text(c, "CH", 206, 221, 12, WHITE, Paint.Align.LEFT);
+
+        text(c, "CH", 708, 215, 12, WHITE, Paint.Align.LEFT);
         mBtn(c, "-", mChMinus(), false);
-        center(c, String.valueOf(midi.channel), 309, 222, 16, CYAN);
+        center(c, String.valueOf(midi.channel), 787, 216, 16, CYAN);
         mBtn(c, "+", mChPlus(), false);
-        fit(c, midi.statusText(), 396, 221, 1150 + ex - 396, 9.5f, GREY);
+
+        text(c, "BPM", 856, 215, 12, WHITE, Paint.Align.LEFT);
+        mBtn(c, "-", mBpmMinus(), false);
+        center(c, String.valueOf(midi.bpm), 948, 216, 14, CYAN);
+        mBtn(c, "+", mBpmPlus(), false);
+
+        text(c, "VEL", 1016, 215, 12, WHITE, Paint.Align.LEFT);
+        mBtn(c, "-", mVelMinus(), false);
+        center(c, String.format(java.util.Locale.US, "%.1f", midi.velCurve), 1098, 216, 14, CYAN);
+        mBtn(c, "+", mVelPlus(), false);
 
         for (int i = 0; i < 12; i++) {
             RectF r = mCell(i);
@@ -296,22 +319,19 @@ final class DrumView extends View {
                 c.drawRoundRect(r.left, r.top, r.right, r.bottom, 8, 8, p);
                 p.setStyle(Paint.Style.FILL);
             }
-            text(c, NAMES[i], r.left + 12, r.top + 24, 12.5f, WHITE, Paint.Align.LEFT);
+            text(c, NAMES[i], r.left + 12, r.top + 22, 12.5f, WHITE, Paint.Align.LEFT);
             text(c, "NOTE " + midi.notes[i] + "  " + MidiStudio.noteName(midi.notes[i]),
-                    r.left + 12, r.top + 48, 10.5f, i == midiPad ? CYAN : GREY, Paint.Align.LEFT);
-            if (midi.learnPad == i) text(c, "LEARN...", r.right - 12, r.top + 24, 10, ORANGE, Paint.Align.RIGHT);
+                    r.left + 12, r.top + 44, 10.5f, i == midiPad ? CYAN : GREY, Paint.Align.LEFT);
+            if (midi.learnPad == i) text(c, "LEARN...", r.right - 12, r.top + 22, 10, ORANGE, Paint.Align.RIGHT);
         }
 
-        text(c, "NOTE", 206, 634, 11, WHITE, Paint.Align.LEFT);
+        text(c, "NOTE", 200, 596, 11, WHITE, Paint.Align.LEFT);
         mBtn(c, "-", mNoteMinus(), false);
-        center(c, String.valueOf(midi.notes[midiPad]), 329, 635, 15, CYAN);
+        center(c, String.valueOf(midi.notes[midiPad]), 289, 597, 15, CYAN);
         mBtn(c, "+", mNotePlus(), false);
         mBtn(c, "TEST", mTest(), false);
         mBtn(c, "RESET", mReset(), false);
-        boolean on = midi.outOn || midi.inOn;
-        fit(c, on ? "OUT " + (midi.outOn ? "ON" : "OFF") + "  •  IN " + (midi.inOn ? "ON" : "OFF")
-                        : "Aktifkan OUT/IN untuk mulai",
-                630, 634, 1150 + ex - 630, 10, on ? GREEN : ORANGE);
+        fit(c, midi.statusText(), 200, 630, 1150 + ex - 200, 10, midi.outOn || midi.inOn ? GREEN : ORANGE);
     }
 
     private void midiTap(float x, float y) {
@@ -324,15 +344,26 @@ final class DrumView extends View {
             return;
         }
         if (mPanic().contains(x, y)) { midi.panic(); return; }
+        if (mPc().contains(x, y)) { midi.setPc(!midi.pcOn); return; }
+        if (mClock().contains(x, y)) { midi.setClock(!midi.clockOn); return; }
+        if (mBt().contains(x, y)) { midi.startBtScan(); return; }
         if (mDevice().contains(x, y)) { midi.cycle(1); return; }
         if (mScan().contains(x, y)) { midi.refresh(); midi.openIfNeeded(); return; }
         if (mChMinus().contains(x, y)) { midi.setChannel(midi.channel - 1); return; }
         if (mChPlus().contains(x, y)) { midi.setChannel(midi.channel + 1); return; }
+        if (mBpmMinus().contains(x, y)) { midi.setBpm(midi.bpm - 1); bpmChanged(); return; }
+        if (mBpmPlus().contains(x, y)) { midi.setBpm(midi.bpm + 1); bpmChanged(); return; }
+        if (mVelMinus().contains(x, y)) { midi.setVelCurve(midi.velCurve - .1f); return; }
+        if (mVelPlus().contains(x, y)) { midi.setVelCurve(midi.velCurve + .1f); return; }
         for (int i = 0; i < 12; i++) if (mCell(i).contains(x, y)) { midiPad = i; invalidate(); return; }
         if (mNoteMinus().contains(x, y)) { midi.setNote(midiPad, midi.notes[midiPad] - 1); return; }
         if (mNotePlus().contains(x, y)) { midi.setNote(midiPad, midi.notes[midiPad] + 1); return; }
         if (mTest().contains(x, y)) { if (power) strike(midiPad, 100, 0); return; }
         if (mReset().contains(x, y)) { midi.resetNotes(); return; }
+    }
+
+    private void bpmChanged() {
+        if (metro) { removeCallbacks(click); postDelayed(click, beatMs()); }
     }
 
     private void save() {
@@ -363,6 +394,8 @@ final class DrumView extends View {
         audio.stop();
         super.onDetachedFromWindow();
     }
+
+    void onPermissionsResult(int code, int[] result) { midi.onPermissionsResult(code, result); }
 
     private boolean fullMode;                      // mode main layar penuh
 
@@ -611,7 +644,7 @@ final class DrumView extends View {
         if (!power) return;
 
         text(c, String.format(java.util.Locale.US, "KIT %02d / %02d", kit + 1, KITS.length), l + 22, 113, 9.5f, AMBER, Paint.Align.LEFT);
-        text(c, "120 BPM • 4/4 • METRONOME " + (metro ? "ON" : "OFF"), r - 22, 113, 9.5f, PINK, Paint.Align.RIGHT);
+        text(c, midi.bpm + " BPM • 4/4 • METRONOME " + (metro ? "ON" : "OFF"), r - 22, 113, 9.5f, PINK, Paint.Align.RIGHT);
         center(c, KITS[kit], m, 140, 20, CYAN);
         center(c, "SAMPLE RATE: " + audio.rate + " Hz  •  BUFFER: " + audio.frames, m, 159, 8.5f, VIOLET);
 

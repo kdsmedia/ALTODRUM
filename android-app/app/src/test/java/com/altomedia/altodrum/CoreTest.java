@@ -154,6 +154,15 @@ public class CoreTest {
         assertArrayEquals(new byte[]{(byte) 0x90, 0, 1}, MidiStudio.noteOn(0, 128, 0));      // clamp
     }
 
+    @Test public void midiCurveAndProgramChange() {
+        assertEquals(64, MidiStudio.curveVelocity(64, 1f));
+        assertTrue(MidiStudio.curveVelocity(64, 2f) < 64);
+        assertTrue(MidiStudio.curveVelocity(64, .5f) > 64);
+        assertEquals(1, MidiStudio.curveVelocity(1, 2f));
+        assertEquals(127, MidiStudio.curveVelocity(127, 2f));
+        assertArrayEquals(new byte[]{(byte) 0xC9, 3}, MidiStudio.programChangeMsg(9, 3));
+    }
+
     @Test public void decodeWavPcm16Mono() {
         short[] v = {0, 1000, -1000, 16384, -16384};
         byte[] data = new byte[v.length * 2];
