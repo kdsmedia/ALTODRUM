@@ -1,4 +1,5 @@
 package com.altomedia.altodrum;
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
@@ -133,6 +134,24 @@ public class CoreTest {
 
     @Test public void tom3DiffersFromTom2() {
         assertTrue(Audio.picks(3, 4, 10)[0] != Audio.picks(3, 3, 10)[0]);
+    }
+
+    @Test public void midiDefaultsAndNoteNames() {
+        assertEquals(12, MidiStudio.DEFAULT_NOTES.length);
+        assertEquals(36, MidiStudio.DEFAULT_NOTES[0]);      // kick
+        assertEquals(38, MidiStudio.DEFAULT_NOTES[1]);      // snare
+        assertEquals(42, MidiStudio.DEFAULT_NOTES[6]);      // closed hi-hat
+        assertEquals("C2", MidiStudio.noteName(36));
+        assertEquals("C#2", MidiStudio.noteName(37));
+        assertEquals("G9", MidiStudio.noteName(127));
+        assertEquals("G9", MidiStudio.noteName(130));       // di-clamp
+    }
+
+    @Test public void midiMessageBytes() {
+        assertArrayEquals(new byte[]{(byte) 0x99, 36, 100}, MidiStudio.noteOn(9, 36, 100));   // kanal 10
+        assertArrayEquals(new byte[]{(byte) 0x89, 36, 0}, MidiStudio.noteOff(9, 36));
+        assertArrayEquals(new byte[]{(byte) 0x99, 36, 127}, MidiStudio.noteOn(9, 36, 200));  // clamp
+        assertArrayEquals(new byte[]{(byte) 0x90, 0, 1}, MidiStudio.noteOn(0, 128, 0));      // clamp
     }
 
     @Test public void decodeWavPcm16Mono() {

@@ -57,6 +57,20 @@ final class DrumView extends View {
         for (int i = 0; i < 4; i++) knob[i] = pr.getFloat("knob" + i, knob[i]);
         audio.knob = knob;
         audio.assets = c.getAssets();
+        midi = new MidiStudio(c);
+        midiListener = new MidiStudio.Listener() {
+            @Override public void onMidiIn(int pad, int velocity) {
+                post(() -> { if (power) strike(pad, velocity, 0, false); });
+            }
+            @Override public void onMidiLearn(int pad, int note) {
+                post(() -> {
+                    midiPad = pad;
+                    Toast.makeText(getContext(), NAMES[pad] + " = " + MidiStudio.noteName(note), Toast.LENGTH_SHORT).show();
+                    invalidate();
+                });
+            }
+            @Override public void onMidiChanged() { postInvalidate(); }
+        };
         audio.kit(kit);
         fullMode = power;                  // layar awal: drum penuh
         try { version = "v" + c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; }
@@ -102,8 +116,11 @@ final class DrumView extends View {
         strike(pad, velocity, peak);
     }
 
-    private void strike(int pad, int velocity, int peak) {
+    private void strike(int pad, int velocity, int peak) { strike(pad, velocity, peak, true); }
+
+    private void strike(int pad, int velocity, int peak, boolean sendMidi) {
         audio.play(pad, velocity);
+        if (sendMidi) midi.note(pad, velocity);
         vel[pad] = velocity; hit[pad] = System.currentTimeMillis(); lastPad = pad;
         System.arraycopy(history, 1, history, 0, history.length - 1);
         history[history.length - 1] = velocity;
@@ -149,13 +166,16 @@ final class DrumView extends View {
     private static final float PANEL = .85f;   // skala panel atas
     private final Audio audio = new Audio();
     private final Trigger trigger = new Trigger();
+    private final MidiStudio midi;
+    private final MidiStudio.Listener midiListener;
+    private int midiPad;
     private int trigParam;                      // 0 sensitivitas, 1 threshold, 2 kurva
-    private int sheet;                         // 0 tidak ada, 1 mixer, 2 efek, 3 trigger
+    private int sheet;                         // 0 tidak ada, 1 mixer, 2 efek, 3 trigger, 4 MIDI
     private boolean metro;
     private final Runnable click = new Runnable() {
         public void run() { if (metro) { audio.play(Audio.CLICK, 100); postDelayed(this, 500); } }
     };
-    private static final String[] TITLES = {"MIXER  (volume per pad)", "EFEK", "TRIGGER SETUP"};
+    private static final String[] TITLES = {"MIXER  (volume per pad)", "EFEK", "TRIGGER SETUP", "MIDI STUDIO"};
     private static final String[] FX = {"MASTER", "DRUM VOL", "REVERB", "DELAY"};
     private static final String[] TRIG_TAB = {"SENS", "THRESH", "CURVE"};
 
@@ -207,6 +227,7 @@ final class DrumView extends View {
             RectF r = trigReset();
             button(c, "RESET", r.left, r.top, r.right, r.bottom, false, 0, 0);
         }
+        if (sheet == 4) { midiSheet(c); return; }
         for (int i = 0; i < rows(); i++) {
             RectF r = slot(i);
             text(c, sheet == 2 ? FX[i] : NAMES[i], r.left - 12, r.centerY() + 5, 14, WHITE, Paint.Align.RIGHT);
@@ -221,6 +242,99 @@ final class DrumView extends View {
             setValue(i, Math.max(0, Math.min(1, (x - r.left) / r.width())));
         }
     }
+
+    // ---- MIDI Studio ----
+    private void mBtn(Canvas c, String s, RectF r, boolean active) { button(c, s, r.left, r.top, r.right, r.bottom, active, 0, 0); }
+
+    private RectF mOut() { return new RectF(200, 156, 296, 190); }
+    private RectF mIn() { return new RectF(304, 156, 400, 190); }
+    private RectF mLearn() { return new RectF(408, 156, 512, 190); }
+    private RectF mPanic() { return new RectF(520, 156, 616, 190); }
+    private RectF mDevice() { return new RectF(624, 156, 960 + ex, 190); }
+    private RectF mScan() { return new RectF(968 + ex, 156, 1060 + ex, 190); }
+    private RectF mChMinus() { return new RectF(236, 200, 276, 232); }
+    private RectF mChPlus() { return new RectF(342, 200, 382, 232); }
+
+    private RectF mCell(int i) {
+        float l = 200, r = 1150 + ex, gap = 10, w = (r - l - 2 * gap) / 3;
+        float t = 248, b = 600, g = 8, h = (b - t - 3 * g) / 4;
+        int col = i % 3, row = i / 3;
+        float x = l + col * (w + gap), y = t + row * (h + g);
+        return new RectF(x, y, x + w, y + h);
+    }
+
+    private RectF mNoteMinus() { return new RectF(256, 610, 296, 646); }
+    private RectF mNotePlus() { return new RectF(362, 610, 402, 646); }
+    private RectF mTest() { return new RectF(420, 610, 510, 646); }
+    private RectF mReset() { return new RectF(518, 610, 610, 646); }
+
+    private void fit(Canvas c, String s, float x, float y, float max, float size, int color) {
+        p.setTextSize(size); p.setFakeBoldText(true);
+        while (size > 7 && p.measureText(s) > max) { size -= .5f; p.setTextSize(size); }
+        while (s.length() > 4 && p.measureText(s) > max) s = s.substring(0, s.length() - 1);
+        text(c, s, x, y, size, color, Paint.Align.LEFT);
+    }
+
+    private void midiSheet(Canvas c) {
+        mBtn(c, "MIDI OUT", mOut(), midi.outOn);
+        mBtn(c, "MIDI IN", mIn(), midi.inOn);
+        mBtn(c, "LEARN", mLearn(), midi.learnPad >= 0);
+        mBtn(c, "PANIC", mPanic(), false);
+        mBtn(c, midi.deviceLabel(), mDevice(), false);
+        mBtn(c, "SCAN", mScan(), false);
+        text(c, "CH", 206, 221, 12, WHITE, Paint.Align.LEFT);
+        mBtn(c, "-", mChMinus(), false);
+        center(c, String.valueOf(midi.channel), 309, 222, 16, CYAN);
+        mBtn(c, "+", mChPlus(), false);
+        fit(c, midi.statusText(), 396, 221, 1150 + ex - 396, 9.5f, GREY);
+
+        for (int i = 0; i < 12; i++) {
+            RectF r = mCell(i);
+            box(c, r.left, r.top, r.right, r.bottom, 8, i == midiPad ? 0xFF123B48 : 0xFF22262D, 0xFF101216);
+            if (i == midiPad) {
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f); p.setColor(CYAN);
+                c.drawRoundRect(r.left, r.top, r.right, r.bottom, 8, 8, p);
+                p.setStyle(Paint.Style.FILL);
+            }
+            text(c, NAMES[i], r.left + 12, r.top + 24, 12.5f, WHITE, Paint.Align.LEFT);
+            text(c, "NOTE " + midi.notes[i] + "  " + MidiStudio.noteName(midi.notes[i]),
+                    r.left + 12, r.top + 48, 10.5f, i == midiPad ? CYAN : GREY, Paint.Align.LEFT);
+            if (midi.learnPad == i) text(c, "LEARN...", r.right - 12, r.top + 24, 10, ORANGE, Paint.Align.RIGHT);
+        }
+
+        text(c, "NOTE", 206, 634, 11, WHITE, Paint.Align.LEFT);
+        mBtn(c, "-", mNoteMinus(), false);
+        center(c, String.valueOf(midi.notes[midiPad]), 329, 635, 15, CYAN);
+        mBtn(c, "+", mNotePlus(), false);
+        mBtn(c, "TEST", mTest(), false);
+        mBtn(c, "RESET", mReset(), false);
+        boolean on = midi.outOn || midi.inOn;
+        fit(c, on ? "OUT " + (midi.outOn ? "ON" : "OFF") + "  •  IN " + (midi.inOn ? "ON" : "OFF")
+                        : "Aktifkan OUT/IN untuk mulai",
+                630, 634, 1150 + ex - 630, 10, on ? GREEN : ORANGE);
+    }
+
+    private void midiTap(float x, float y) {
+        if (mOut().contains(x, y)) { midi.setOut(!midi.outOn); return; }
+        if (mIn().contains(x, y)) { midi.setIn(!midi.inOn); return; }
+        if (mLearn().contains(x, y)) {
+            if (!midi.inOn) Toast.makeText(getContext(), "Aktifkan MIDI IN dulu", Toast.LENGTH_SHORT).show();
+            else if (midi.learnPad == midiPad) midi.cancelLearn();
+            else midi.learn(midiPad);
+            return;
+        }
+        if (mPanic().contains(x, y)) { midi.panic(); return; }
+        if (mDevice().contains(x, y)) { midi.cycle(1); return; }
+        if (mScan().contains(x, y)) { midi.refresh(); midi.openIfNeeded(); return; }
+        if (mChMinus().contains(x, y)) { midi.setChannel(midi.channel - 1); return; }
+        if (mChPlus().contains(x, y)) { midi.setChannel(midi.channel + 1); return; }
+        for (int i = 0; i < 12; i++) if (mCell(i).contains(x, y)) { midiPad = i; invalidate(); return; }
+        if (mNoteMinus().contains(x, y)) { midi.setNote(midiPad, midi.notes[midiPad] - 1); return; }
+        if (mNotePlus().contains(x, y)) { midi.setNote(midiPad, midi.notes[midiPad] + 1); return; }
+        if (mTest().contains(x, y)) { if (power) strike(midiPad, 100, 0); return; }
+        if (mReset().contains(x, y)) { midi.resetNotes(); return; }
+    }
+
     private void save() {
         android.content.SharedPreferences.Editor e = getContext().getSharedPreferences("alto", 0).edit();
         for (int i = 0; i < 12; i++) {
@@ -240,7 +354,14 @@ final class DrumView extends View {
     /** Audio engine hanya berjalan selama layar terlihat. */
     @Override protected void onWindowVisibilityChanged(int v) {
         super.onWindowVisibilityChanged(v);
-        if (v == VISIBLE) audio.start(); else { metro = false; removeCallbacks(click); save(); audio.stop(); }
+        if (v == VISIBLE) { audio.start(); midi.start(midiListener); }
+        else { metro = false; removeCallbacks(click); save(); audio.stop(); midi.stop(); }
+    }
+
+    @Override protected void onDetachedFromWindow() {
+        midi.release();
+        audio.stop();
+        super.onDetachedFromWindow();
     }
 
     private boolean fullMode;                      // mode main layar penuh
@@ -596,13 +717,14 @@ final class DrumView extends View {
         invalidate();
         if (sheet > 0) {
             if (act == MotionEvent.ACTION_UP && closeBox().contains(x, y)) { sheet = 0; save(); }
+            else if (sheet == 4 && act == MotionEvent.ACTION_UP) midiTap(x, y);
             else if (sheet == 3 && act == MotionEvent.ACTION_UP) {
                 boolean used = false;
                 for (int i = 0; i < 3; i++) if (trigTab(i).contains(x, y)) { trigParam = i; used = true; }
                 if (trigReset().contains(x, y)) { trigger.reset(); save(); used = true; }
                 if (!used) slide(x, y);
             }
-            else slide(x, y);
+            else if (sheet != 4) slide(x, y);
             return true;
         }
         if (picker) {
@@ -673,7 +795,7 @@ final class DrumView extends View {
             else if (i == 0) fullMode = true;
             else if (i == 2) sheet = 1;
             else if (i == 3) sheet = 3;
-            else Toast.makeText(getContext(), "MIDI Studio belum tersedia", Toast.LENGTH_SHORT).show();
+            else if (i == 4) { sheet = 4; midi.refresh(); midi.openIfNeeded(); }
         }
         invalidate();
     }

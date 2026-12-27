@@ -14,9 +14,10 @@ final class InfoMenu {
     static void show(Activity a) {
         Frame.apply(new AlertDialog.Builder(a).setTitle("AltoDrum").setItems(ITEMS, (d, i) -> {
             if (i == 0) text(a, i, "AltoDrum adalah modul suara drum elektronik dan pengontrol untuk perangkat drum rakitan "
-                    + "berbasis ESP32.\n\nPengembang: ALTOMEDIA INDONESIA\n\nVersi awal: pembacaan pad dan velocity. Suara belum tersedia.");
+                    + "berbasis ESP32.\n\nFitur: 10 drum kit, mixer per pad, trigger setup, dan MIDI Studio "
+                    + "(MIDI Out/In USB, note per pad, learn, panic, monitor).\n\nPengembang: ALTOMEDIA INDONESIA.");
             else if (i == 1) text(a, i, "AltoDrum tidak meminta akses lokasi, kontak, mikrofon, atau penyimpanan, "
-                    + "dan tidak mengumpulkan atau mengirim data pribadi.\n\nInternet hanya dipakai untuk memeriksa pembaruan di GitHub; GitHub dapat mencatat alamat IP Anda sesuai kebijakannya.\n\nAkses USB hanya dipakai untuk membaca data pukulan dari ESP32.\n\n"
+                    + "dan tidak mengumpulkan atau mengirim data pribadi.\n\nInternet hanya dipakai untuk memeriksa pembaruan di GitHub; GitHub dapat mencatat alamat IP Anda sesuai kebijakannya.\n\nAkses USB dipakai untuk membaca data pukulan dari ESP32 dan, bila Anda mengaktifkan MIDI Studio, untuk mengirim/menerima MIDI ke perangkat MIDI USB. Data MIDI tidak disimpan atau dikirim ke server.\n\n"
                     + "Menghubungi admin atau memberi rating akan membuka aplikasi email atau Play Store, yang memiliki kebijakan privasi sendiri.");
             else if (i == 2) text(a, i, "Aplikasi disediakan apa adanya. Rangkaian elektronik rakitan adalah tanggung jawab pengguna. "
                     + "Sambungan piezo atau catu daya yang salah dapat merusak ESP32, ponsel, atau amplifier. "
