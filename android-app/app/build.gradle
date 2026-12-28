@@ -1,8 +1,8 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'com.altomedia.altodrum'
-    compileSdk 35
-    defaultConfig { applicationId 'com.altomedia.altodrum'; minSdk 26; targetSdk 35; versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int); versionName('0.1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')) }
+    compileSdk 36
+    defaultConfig { applicationId 'com.altomedia.altodrum'; minSdk 26; targetSdk 36; versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int); versionName('0.1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')) }
     signingConfigs {
         release {
             if (System.getenv('KEYSTORE_PATH')) {

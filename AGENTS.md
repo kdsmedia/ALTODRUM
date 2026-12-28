@@ -21,14 +21,14 @@ tracks status; `documentation/hardware-wiring.md` maps ESP32 pins.
 
 ## Build & verify
 - Android: `gradle -p android-app testDebugUnitTest assembleRelease bundleRelease`
-  (CI uses Java 17, Gradle 8.9; version name/code come from `GITHUB_RUN_NUMBER`).
+  (CI uses Java 17, Gradle 8.13; version name/code come from `GITHUB_RUN_NUMBER`).
 - Firmware: `pio run -d esp32-firmware`; merged binary via `esptool merge_bin`.
 - C++ tests: `g++ -std=c++17 tests/test_protocol.cpp -o /tmp/t && /tmp/t`
   (same for `test_trigger.cpp`).
 - Sync check: `python3 tools/check_esp32_sync.py` (also runs in CI).
 - Firmware hardware tests are still pending; see `documentation/progres.md`.
 - Without an Android SDK, the app can be compile-checked with
-  `javac` against `org.robolectric:android-all` (API 35 equivalent) plus the
+  `javac` against `org.robolectric:android-all` (API 36 equivalent) plus the
   `androidx.core` and `usb-serial-for-android` AARs, and a generated `R` stub.
 
 ## Conventions / invariants
