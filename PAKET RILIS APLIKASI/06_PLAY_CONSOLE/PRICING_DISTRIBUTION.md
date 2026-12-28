@@ -12,5 +12,5 @@
 ## Catatan
 
 - Jika ingin membatasi ke Indonesia terlebih dahulu, pilih negara Indonesia; perbarui saat siap global.
-- AAB 0.1.85 siap untuk internal testing.
+- AAB 0.1.87 siap untuk internal testing.
 - Jangan mengaktifkan production sebelum uji perangkat dan privacy URL aktif.

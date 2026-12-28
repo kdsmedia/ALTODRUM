@@ -2,7 +2,7 @@
 
 Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
-## 0.1.85
+## 0.1.87
 
 - Trigger USB/OTG diproses langsung di thread serial; buffer audio 192 frame, latency turun.
 - Kick lebih terdengar di speaker HP: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, level +30%.
@@ -21,4 +21,4 @@ Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
 ## Catatan
 
-Changelog ini adalah ringkasan kumulatif build 0.1.85. Untuk riwayat per build, lihat Git history/CI artifacts.
+Changelog ini adalah ringkasan kumulatif build 0.1.87. Untuk riwayat per build, lihat Git history/CI artifacts.

@@ -8,8 +8,8 @@ SITE = "https://kdsmedia.github.io/ALTODRUM/"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 EMAIL = "altomediaindonesia@gmail.com"
-DATE = "2026-12-27"
-VER = "0.1.85"
+DATE = "2026-12-28"
+VER = "0.1.87"
 
 TEMPLATE = Template("""<!doctype html>
 <html lang="id">

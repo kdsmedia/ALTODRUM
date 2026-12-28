@@ -1,7 +1,7 @@
 # Data Collection Disclosure
 
-**Aplikasi:** AltoDrum 0.1.85 (`com.altomedia.altodrum`)  
-**Tanggal:** 27 Desember 2026
+**Aplikasi:** AltoDrum 0.1.87 (`com.altomedia.altodrum`)  
+**Tanggal:** 28 Desember 2026
 
 ## Ringkasan
 

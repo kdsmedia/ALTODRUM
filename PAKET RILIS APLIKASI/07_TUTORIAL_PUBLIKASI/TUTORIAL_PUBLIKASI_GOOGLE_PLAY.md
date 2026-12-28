@@ -1,11 +1,11 @@
-# Panduan Publikasi Google Play Store — AltoDrum 0.1.85
+# Panduan Publikasi Google Play Store — AltoDrum 0.1.87
 
 Panduan ini disusun untuk **ALTOMEDIA INDONESIA** dan aplikasi **AltoDrum** (`com.altomedia.altodrum`). Isinya mencakup 22 langkah publikasi, dari akun developer sampai update aplikasi.
 
 ## Sebelum mulai
 
-- AAB: `02_BUILD/AltoDrum-0.1.85.aab`
-- APK uji: `02_BUILD/AltoDrum-0.1.85.apk`
+- AAB: `02_BUILD/AltoDrum-0.1.87.aab`
+- APK uji: `02_BUILD/AltoDrum-0.1.87.apk`
 - Ikon: `03_PLAY_STORE/icon-512.png`
 - Feature graphic: `03_PLAY_STORE/feature-graphic-1024x500.png`
 - Screenshot: `03_PLAY_STORE/screenshots/`
@@ -119,12 +119,12 @@ Jangan mengisi data safety berdasarkan asumsi. Cocokkan dengan manifest, SDK, da
 
 Package name AltoDrum adalah com.altomedia.altodrum. Package name ditentukan oleh applicationId di AAB, bukan diketik bebas di Play Console. Setelah AAB pertama diunggah, package name tidak dapat diubah.
 
-Pastikan AAB yang diunggah adalah AltoDrum-0.1.85.aab dan applicationId-nya com.altomedia.altodrum. Jika salah package, buat aplikasi baru; jangan mencoba mengganti package di AAB yang sudah terbit.
+Pastikan AAB yang diunggah adalah AltoDrum-0.1.87.aab dan applicationId-nya com.altomedia.altodrum. Jika salah package, buat aplikasi baru; jangan mencoba mengganti package di AAB yang sudah terbit.
 
 Jangan mengganti applicationId saat update. Jika ingin produk baru dengan package berbeda, buat aplikasi Play terpisah.
 
 - Package: com.altomedia.altodrum.
-- Version name: 0.1.85.
+- Version name: 0.1.87.
 - Version code: 84.
 - Jangan mengubah package setelah rilis.
 
@@ -256,14 +256,14 @@ Jangan membuat kredensial palsu. Jika Play Console meminta catatan, tuliskan keb
 
 ## 13. Unggah file AAB
 
-Buka Testing → Internal testing → Create new release. Unggah 02_BUILD/AltoDrum-0.1.85.aab. Play Console akan membaca package/version dari AAB.
+Buka Testing → Internal testing → Create new release. Unggah 02_BUILD/AltoDrum-0.1.87.aab. Play Console akan membaca package/version dari AAB.
 
 Isi release notes dalam bahasa Indonesia. Tinjau peringatan Play Console (misalnya permission, SDK, signing). Perbaiki jika ada error sebelum menyimpan.
 
 Jangan mengunggah APK ke Play Console untuk produksi; Play memakai AAB. APK hanya untuk pengujian manual.
 
-- AAB: AltoDrum-0.1.85.aab.
-- Version: 0.1.85 (84).
+- AAB: AltoDrum-0.1.87.aab.
+- Version: 0.1.87 (84).
 - Release notes: perubahan utama.
 - Periksa error/warning.
 
@@ -427,7 +427,7 @@ Gunakan staged rollout dan pantau crash. Jika bermasalah, hentikan rollout dan u
 
 ## Lampiran A — Checklist rilis
 
-- [ ] AAB 0.1.85 siap
+- [ ] AAB 0.1.87 siap
 - [ ] APK diuji di HP
 - [ ] USB OTG/ESP32 diuji
 - [ ] Audio jack/ampli diuji

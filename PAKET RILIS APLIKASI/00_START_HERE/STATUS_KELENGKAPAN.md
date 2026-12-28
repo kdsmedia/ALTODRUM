@@ -1,14 +1,14 @@
 # Status kelengkapan paket
 
-Status per 27 Desember 2026. Tanda “Selesai dengan catatan” berarti file sudah dibuat dan diperiksa, tetapi ada tindakan di luar lingkungan ini yang tidak dapat diselesaikan tanpa akun/perangkat.
+Status per 28 Desember 2026. Tanda “Selesai dengan catatan” berarti file sudah dibuat dan diperiksa, tetapi ada tindakan di luar lingkungan ini yang tidak dapat diselesaikan tanpa akun/perangkat.
 
 | Persyaratan | Status | Bukti / catatan |
 |---|---|---|
 | Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (234 file) + ZIP; termasuk Android, firmware, protokol, tes, tools, aset audio |
-| File APK | Selesai | `02_BUILD/AltoDrum-0.1.85.apk`; versi 0.1.85/84; APK v2 signed |
-| File AAB | Selesai | `02_BUILD/AltoDrum-0.1.85.aab`; jarsigner verified |
+| File APK | Selesai | `02_BUILD/AltoDrum-0.1.87.apk`; versi 0.1.87/87; APK v2 signed |
+| File AAB | Selesai | `02_BUILD/AltoDrum-0.1.87.aab`; jarsigner verified |
 | Signing config | Selesai dengan catatan | `02_BUILD/SIGNING.md`; tidak ada keystore/password di paket |
-| Package/version | Selesai | `com.altomedia.altodrum`, 0.1.85, code 84 |
+| Package/version | Selesai | `com.altomedia.altodrum`, 0.1.87, code 87 |
 | Dokumentasi build | Selesai | `01_SOURCE_CODE/ALTODRUM/BUILD_INSTRUCTIONS.md`, `02_BUILD/BUILD_INFO.md` |
 | Ikon 512 | Selesai | `03_PLAY_STORE/icon-512.png` (512×512) |
 | Feature graphic 1024×500 | Selesai | `03_PLAY_STORE/feature-graphic-1024x500.png` |

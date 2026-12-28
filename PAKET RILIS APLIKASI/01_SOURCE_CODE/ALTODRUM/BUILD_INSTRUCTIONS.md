@@ -1,10 +1,10 @@
-# Build instructions — AltoDrum 0.1.85
+# Build instructions — AltoDrum 0.1.87
 
 ## Prasyarat
 
 - JDK 17
-- Android SDK dengan platform 35 dan build-tools
-- Gradle 8.9 (CI memakai `gradle/actions/setup-gradle`)
+- Android SDK dengan platform 36 dan build-tools
+- Gradle 8.13 (CI memakai `gradle/actions/setup-gradle`)
 - Python 3.12 (untuk tools/check)
 - PlatformIO 6.1.16 (untuk firmware)
 - g++ dengan C++17
@@ -28,7 +28,7 @@ versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
 versionName('0.1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0'))
 ```
 
-Build lokal tanpa env akan menjadi versi `0.1.0`/code 1. Untuk build rilis, set `GITHUB_RUN_NUMBER` ke nomor build yang diinginkan, misalnya `84`.
+Build lokal tanpa env akan menjadi versi `0.1.0`/code 1. Untuk build rilis, set `GITHUB_RUN_NUMBER` ke nomor build yang diinginkan, misalnya `87`.
 
 Signing release membaca env:
 

@@ -10,9 +10,9 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.85"
-CODE = "85"
-DATE = "27 Desember 2026"
+VER = "0.1.87"
+CODE = "87"
+DATE = "28 Desember 2026"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
 PRIVACY = SITE + "privacy-policy.html"
@@ -30,7 +30,7 @@ w("09_UPDATE_MAINTENANCE/VERSION_HISTORY.md", f"""
 
 | Versi | Build | Tanggal | Ringkasan |
 |---|---|---|---|
-| 0.1.85 | 84 | 27 Des 2026 | Trigger USB langsung di thread serial; buffer audio 192 frame; kick lebih terdengar; tutorial wiring dikoreksi |
+| 0.1.87 | 84 | 27 Des 2026 | Trigger USB langsung di thread serial; buffer audio 192 frame; kick lebih terdengar; tutorial wiring dikoreksi |
 | 0.1.83 | 83 | 27 Des 2026 | Kick band-pass 90–300 Hz, body/punch/click, level +30% |
 | 0.1.82 | 82 | 27 Des 2026 | Volume output 4× + soft limiter |
 | 0.1.81 | 81 | 27 Des 2026 | Kick lebih bass, tidak snare-like |
@@ -40,11 +40,11 @@ w("09_UPDATE_MAINTENANCE/VERSION_HISTORY.md", f"""
 | 0.1.77 | 77 | 27 Des 2026 | Pengaturan/power/knob |
 | 0.1.76 | 76 | 27 Des 2026 | MIDI Studio, panel, tutorial |
 
-> Riwayat lengkap ada di `ALTOMEDIA/changelog.txt` dan riwayat Git. Tabel ini hanya merangkum build yang relevan dengan paket 0.1.85.
+> Riwayat lengkap ada di `ALTOMEDIA/changelog.txt` dan riwayat Git. Tabel ini hanya merangkum build yang relevan dengan paket 0.1.87.
 
 ## Status rilis
 
-- 0.1.85: build CI sukses; APK/AAB tersedia.
+- 0.1.87: build CI sukses; APK/AAB tersedia.
 - Uji perangkat fisik: belum.
 - Play Store: belum diunggah.
 """)
@@ -54,7 +54,7 @@ w("09_UPDATE_MAINTENANCE/CHANGELOG.md", f"""
 
 Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
-## 0.1.85
+## 0.1.87
 
 - Trigger USB/OTG diproses langsung di thread serial; buffer audio 192 frame, latency turun.
 - Kick lebih terdengar di speaker HP: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, level +30%.
@@ -73,11 +73,11 @@ Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
 ## Catatan
 
-Changelog ini adalah ringkasan kumulatif build 0.1.85. Untuk riwayat per build, lihat Git history/CI artifacts.
+Changelog ini adalah ringkasan kumulatif build 0.1.87. Untuk riwayat per build, lihat Git history/CI artifacts.
 """)
 
-w("09_UPDATE_MAINTENANCE/RELEASE_NOTES_0.1.85.md", f"""
-# Release notes — {APP} 0.1.85
+w("09_UPDATE_MAINTENANCE/RELEASE_NOTES_0.1.87.md", f"""
+# Release notes — {APP} 0.1.87
 
 ## Yang baru
 
@@ -111,8 +111,8 @@ w("09_UPDATE_MAINTENANCE/RELEASE_NOTES_0.1.85.md", f"""
 
 ## Checksum
 
-- APK SHA-256: `e6ef934e62ea930152f2a34c7d4482873f3722390a71345dfe119a8ec0f1eaf9`
-- AAB SHA-256: `a4e320204b1a6429c2a5322c86163e23d0694de98f0bcb77029552869b4db6a5`
+- APK SHA-256: `52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b`
+- AAB SHA-256: `d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe`
 """)
 
 w("09_UPDATE_MAINTENANCE/UPDATE_PROCEDURE.md", f"""
@@ -146,7 +146,7 @@ GITHUB_RUN_NUMBER=85 gradle -p android-app assembleRelease bundleRelease
 
 ```bash
 git add .
-git commit -m "Rilis 0.1.85: ..."
+git commit -m "Rilis 0.1.87: ..."
 git push origin main
 ```
 
@@ -216,7 +216,7 @@ aapt dump badging app-release.apk | grep versionCode
 w("09_UPDATE_MAINTENANCE/BUILD_AAB.md", f"""
 # Prosedur build AAB baru
 
-1. Pastikan JDK 17, Android SDK 35, Gradle 8.9.
+1. Pastikan JDK 17, Android SDK 36, Gradle 8.13.
 2. Set env signing (jangan tulis password di file):
    ```bash
    export KEYSTORE_PATH=/path/release.jks
@@ -251,7 +251,7 @@ w("09_UPDATE_MAINTENANCE/BUG_CRASH.md", f"""
 
 ## 1. Reproduksi
 
-- Catat versi aplikasi (0.1.85/84), HP, Android, firmware.
+- Catat versi aplikasi (0.1.87/87), HP, Android, firmware.
 - Catat langkah, input, dan hasil.
 - Cek apakah terjadi tanpa ESP32.
 
@@ -315,7 +315,7 @@ w("09_UPDATE_MAINTENANCE/NOTIFICATION_UPDATE.md", """
 ```json
 {
   "version_code": 84,
-  "version_name": "0.1.85",
+  "version_name": "0.1.87",
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_url": "https://raw.githubusercontent.com/.../AltoDrum.apk",
@@ -393,7 +393,7 @@ except Exception:
     print("copied source backup")
 
 # assets zip
-assets_zip = bak / "ALTODRUM-assets-0.1.85.zip"
+assets_zip = bak / "ALTODRUM-assets-0.1.87.zip"
 with zipfile.ZipFile(assets_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     for base in [PKG / "03_PLAY_STORE", PKG / "07_TUTORIAL_PUBLIKASI" / "images", PKG / "08_WEBSITE" / "assets"]:
         for p in sorted(base.rglob("*")):
@@ -402,7 +402,7 @@ with zipfile.ZipFile(assets_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as 
 print("assets zip", assets_zip.stat().st_size)
 
 # config zip
-config_zip = bak / "ALTODRUM-config-0.1.85.zip"
+config_zip = bak / "ALTODRUM-config-0.1.87.zip"
 configs = [
     ROOT / "android-app/app/build.gradle",
     ROOT / "android-app/build.gradle",
@@ -467,11 +467,11 @@ w("10_BACKUP/ARCHIVE_VERSIONS.md", f"""
 
 ## Tersedia di paket
 
-- 0.1.85 APK/AAB/firmware.
+- 0.1.87 APK/AAB/firmware.
 
 ## Riwayat
 
-Build 0.1.76–0.1.85 tercatat di Git history dan CI artifacts. Build lama tidak disalin ke paket ini untuk menghindari duplikasi besar.
+Build 0.1.76–0.1.87 tercatat di Git history dan CI artifacts. Build lama tidak disalin ke paket ini untuk menghindari duplikasi besar.
 
 ## Rekomendasi arsip
 
@@ -486,9 +486,9 @@ w("10_BACKUP/BACKUP_MANIFEST.md", f"""
 
 | Item | Berkas | Keterangan |
 |---|---|---|
-| Source code | `ALTODRUM-source-0.1.85.zip` | 234 file; termasuk Android, firmware, AUDIO, docs |
-| Aset | `ALTODRUM-assets-0.1.85.zip` | Play Store, tutorial images, website images |
-| Konfigurasi | `ALTODRUM-config-0.1.85.zip` | Gradle, manifest, workflow, metadata |
+| Source code | `ALTODRUM-source-0.1.87.zip` | 234 file; termasuk Android, firmware, AUDIO, docs |
+| Aset | `ALTODRUM-assets-0.1.87.zip` | Play Store, tutorial images, website images |
+| Konfigurasi | `ALTODRUM-config-0.1.87.zip` | Gradle, manifest, workflow, metadata |
 | Database | `NO_DATABASE.md` | Tidak ada database |
 | Signing | `SIGNING_KEY.md` | Tidak ada keystore di paket |
 | Checksum | `CHECKSUMS.sha256` | SHA-256 semua arsip |
@@ -500,7 +500,7 @@ w("10_BACKUP/BACKUP_MANIFEST.md", f"""
 
 ## Catatan
 
-- Source backup adalah hardlink/salinan dari `01_SOURCE_CODE/ALTODRUM-source-0.1.85.zip`.
+- Source backup adalah hardlink/salinan dari `01_SOURCE_CODE/ALTODRUM-source-0.1.87.zip`.
 - Jangan menghapus salah satu tanpa memeriksa yang lain.
 - Backup ini tidak menggantikan backup Git/offsite.
 """)
@@ -511,15 +511,15 @@ w("10_BACKUP/RESTORE.md", f"""
 ## 1. Ekstrak source
 
 ```bash
-unzip ALTODRUM-source-0.1.85.zip
+unzip ALTODRUM-source-0.1.87.zip
 cd ALTODRUM
 ```
 
 ## 2. Siapkan tools
 
 - JDK 17
-- Android SDK 35
-- Gradle 8.9
+- Android SDK 36
+- Gradle 8.13
 - PlatformIO 6.1.16
 - Python 3.12
 - g++ C++17
@@ -542,7 +542,7 @@ g++ -std=c++17 tests/test_trigger.cpp -o /tmp/tt && /tmp/tt
 
 ## 5. Verifikasi
 
-- APK version 0.1.85/84.
+- APK version 0.1.87/87.
 - Package `com.altomedia.altodrum`.
 - SHA-256 APK `d811e2...`.
 - AAB `d30eb4...`.
@@ -553,7 +553,7 @@ Tidak ada database. Tidak ada restore SQL.
 
 ## 7. Aset
 
-Ekstrak `ALTODRUM-assets-0.1.85.zip` ke folder paket jika hilang.
+Ekstrak `ALTODRUM-assets-0.1.87.zip` ke folder paket jika hilang.
 """)
 
 # checksums

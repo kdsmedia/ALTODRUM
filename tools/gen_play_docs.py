@@ -6,14 +6,14 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.85"
-CODE = "85"
-DATE = "27 Desember 2026"
+VER = "0.1.87"
+CODE = "87"
+DATE = "28 Desember 2026"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
 PRIVACY = SITE + "privacy-policy.html"
-APK_SHA = "e6ef934e62ea930152f2a34c7d4482873f3722390a71345dfe119a8ec0f1eaf9"
-AAB_SHA = "a4e320204b1a6429c2a5322c86163e23d0694de98f0bcb77029552869b4db6a5"
+APK_SHA = "52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b"
+AAB_SHA = "d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe"
 
 
 def w(rel, text):
@@ -146,7 +146,7 @@ w("03_PLAY_STORE/listing/CONTACT.md", f"""
 
 Dukungan diberikan secara wajar melalui email. Sertakan:
 
-- versi aplikasi (0.1.85),
+- versi aplikasi (0.1.87),
 - tipe HP dan versi Android,
 - board ESP32/firmware,
 - langkah reproduksi,
@@ -442,7 +442,7 @@ w("06_PLAY_CONSOLE/PRICING_DISTRIBUTION.md", f"""
 ## Catatan
 
 - Jika ingin membatasi ke Indonesia terlebih dahulu, pilih negara Indonesia; perbarui saat siap global.
-- AAB 0.1.85 siap untuk internal testing.
+- AAB 0.1.87 siap untuk internal testing.
 - Jangan mengaktifkan production sebelum uji perangkat dan privacy URL aktif.
 """)
 
@@ -482,7 +482,7 @@ w("06_PLAY_CONSOLE/REVIEW_CHECKLIST.md", f"""
 
 ## Sebelum unggah
 
-- [ ] AAB 0.1.85 siap.
+- [ ] AAB 0.1.87 siap.
 - [ ] Nama/deskripsi final.
 - [ ] Ikon 512 dan feature graphic 1024×500.
 - [ ] Screenshot perangkat nyata (bukan mockup).

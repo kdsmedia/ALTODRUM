@@ -48,7 +48,7 @@ Jangan menjalankan ini jika sudah memiliki upload key produksi. Jangan menimpa k
 ## Verifikasi sertifikat
 
 ```bash
-/tmp/jdk/bin/keytool -printcert -jarfile AltoDrum-0.1.85.aab
+/tmp/jdk/bin/keytool -printcert -jarfile AltoDrum-0.1.87.aab
 ```
 
 Sertifikat upload key paket ini:

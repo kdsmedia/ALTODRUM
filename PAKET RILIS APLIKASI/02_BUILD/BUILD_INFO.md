@@ -1,23 +1,23 @@
-# Build information — AltoDrum 0.1.85
+# Build information — AltoDrum 0.1.87
 
 | Item | Nilai |
 |---|---|
 | Nama aplikasi | AltoDrum |
 | Developer | ALTOMEDIA INDONESIA |
 | Package / application ID | `com.altomedia.altodrum` |
-| Version name | `0.1.85` |
-| Version code | `85` |
+| Version name | `0.1.87` |
+| Version code | `87` |
 | Minimum SDK | 26 (Android 8.0) |
-| Target SDK | 35 |
-| Compile SDK | 35 |
-| APK | `AltoDrum-0.1.85.apk` — 17.554.213 byte |
-| AAB | `AltoDrum-0.1.85.aab` — 13.650.410 byte |
-| Firmware | `AltoDrum-esp32-firmware-0.1.85.bin` — 363.536 byte |
-| APK SHA-256 | `e6ef934e62ea930152f2a34c7d4482873f3722390a71345dfe119a8ec0f1eaf9` |
-| AAB SHA-256 | `a4e320204b1a6429c2a5322c86163e23d0694de98f0bcb77029552869b4db6a5` |
-| Firmware SHA-256 | `57fb3bec95cb864ec73f10d556b700270139cb6c7e702d7011d41bc3c85b58ff` |
-| Build | GitHub Actions run 85 |
-| Tanggal build | 27 Desember 2026 |
+| Target SDK | 36 |
+| Compile SDK | 36 |
+| APK | `AltoDrum-0.1.87.apk` — 17.551.225 byte |
+| AAB | `AltoDrum-0.1.87.aab` — 13.647.744 byte |
+| Firmware | `AltoDrum-esp32-firmware-0.1.87.bin` — 363.536 byte |
+| APK SHA-256 | `52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b` |
+| AAB SHA-256 | `d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe` |
+| Firmware SHA-256 | `2673ce20014e2e22d11a5c1acc386e25ad29547b19aeaa8b56094a575bd191cf` |
+| Build | GitHub Actions run 87 |
+| Tanggal build | 28 Desember 2026 |
 | CI | success |
 
 ## Signature
@@ -33,7 +33,7 @@
 
 ## Catatan konsistensi
 
-Build 0.1.85 dibuat dari source aplikasi yang sama dengan yang disalin ke paket ini. Setelah build 85, hanya dokumentasi/tutorial yang diperbarui; kode aplikasi tidak berubah. Karena itu APK/AAB 0.1.85 tetap mewakili kode aplikasi di source.
+Build 0.1.87 dibuat dari source aplikasi yang sama dengan yang disalin ke paket ini. Setelah build 87, hanya dokumentasi/tutorial yang diperbarui; kode aplikasi tidak berubah. Karena itu APK/AAB 0.1.87 tetap mewakili kode aplikasi di source.
 
 ## Verifikasi cepat
 
@@ -41,7 +41,7 @@ Build 0.1.85 dibuat dari source aplikasi yang sama dengan yang disalin ke paket 
 sha256sum -c CHECKSUMS.sha256
 python3 - <<'PY'
 from androguard.core.apk import APK
-a=APK('AltoDrum-0.1.85.apk')
+a=APK('AltoDrum-0.1.87.apk')
 print(a.get_package(), a.get_androidversion_name(), a.get_androidversion_code())
 PY
 ```

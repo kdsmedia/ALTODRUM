@@ -5,7 +5,7 @@
 | Item | Nilai |
 |---|---|
 | Minimum | Android 8.0 (API 26) |
-| Target | Android 15 (API 35) |
+| Target | Android 16 (API 36) |
 | Orientasi | Landscape |
 | ABI | Tidak ada native lib khusus; Java/Kotlin runtime |
 | USB host | Wajib untuk trigger ESP32 |

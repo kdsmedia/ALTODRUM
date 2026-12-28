@@ -1,4 +1,4 @@
-# Release notes — AltoDrum 0.1.85
+# Release notes — AltoDrum 0.1.87
 
 ## Yang baru
 
@@ -32,5 +32,5 @@
 
 ## Checksum
 
-- APK SHA-256: `e6ef934e62ea930152f2a34c7d4482873f3722390a71345dfe119a8ec0f1eaf9`
-- AAB SHA-256: `a4e320204b1a6429c2a5322c86163e23d0694de98f0bcb77029552869b4db6a5`
+- APK SHA-256: `52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b`
+- AAB SHA-256: `d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe`

@@ -28,7 +28,7 @@ GITHUB_RUN_NUMBER=85 gradle -p android-app assembleRelease bundleRelease
 
 ```bash
 git add .
-git commit -m "Rilis 0.1.85: ..."
+git commit -m "Rilis 0.1.87: ..."
 git push origin main
 ```
 

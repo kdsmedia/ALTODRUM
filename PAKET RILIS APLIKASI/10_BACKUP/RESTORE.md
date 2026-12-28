@@ -3,15 +3,15 @@
 ## 1. Ekstrak source
 
 ```bash
-unzip ALTODRUM-source-0.1.85.zip
+unzip ALTODRUM-source-0.1.87.zip
 cd ALTODRUM
 ```
 
 ## 2. Siapkan tools
 
 - JDK 17
-- Android SDK 35
-- Gradle 8.9
+- Android SDK 36
+- Gradle 8.13
 - PlatformIO 6.1.16
 - Python 3.12
 - g++ C++17
@@ -34,7 +34,7 @@ g++ -std=c++17 tests/test_trigger.cpp -o /tmp/tt && /tmp/tt
 
 ## 5. Verifikasi
 
-- APK version 0.1.85/84.
+- APK version 0.1.87/87.
 - Package `com.altomedia.altodrum`.
 - SHA-256 APK `d811e2...`.
 - AAB `d30eb4...`.
@@ -45,4 +45,4 @@ Tidak ada database. Tidak ada restore SQL.
 
 ## 7. Aset
 
-Ekstrak `ALTODRUM-assets-0.1.85.zip` ke folder paket jika hilang.
+Ekstrak `ALTODRUM-assets-0.1.87.zip` ke folder paket jika hilang.

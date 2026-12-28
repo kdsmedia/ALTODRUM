@@ -6,19 +6,19 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.85"
-CODE = "85"
+VER = "0.1.87"
+CODE = "87"
 MIN = "26"
-TARGET = "35"
-COMPILE = "35"
-APK_SHA = "e6ef934e62ea930152f2a34c7d4482873f3722390a71345dfe119a8ec0f1eaf9"
-AAB_SHA = "a4e320204b1a6429c2a5322c86163e23d0694de98f0bcb77029552869b4db6a5"
-FW_SHA = "57fb3bec95cb864ec73f10d556b700270139cb6c7e702d7011d41bc3c85b58ff"
+TARGET = "36"
+COMPILE = "36"
+APK_SHA = "52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b"
+AAB_SHA = "d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe"
+FW_SHA = "2673ce20014e2e22d11a5c1acc386e25ad29547b19aeaa8b56094a575bd191cf"
 CERT_SHA256 = "0A:81:BD:C3:E0:D9:94:C6:1E:E8:5F:E9:7A:EC:05:CF:81:20:50:FA:81:BB:31:AD:C7:77:CA:93:53:9C:E7:2D"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
 PRIVACY = SITE + "privacy-policy.html"
-DATE = "27 Desember 2026"
+DATE = "28 Desember 2026"
 
 
 def w(rel, text):
@@ -58,7 +58,7 @@ w("05_TECHNICAL/PACKAGE_AND_VERSION.md", f"""
 
 ## Build
 
-APK/AAB 0.1.85 dibuat oleh CI run 85. Version code berasal dari `GITHUB_RUN_NUMBER`; version name `0.1.<run>`.
+APK/AAB 0.1.87 dibuat oleh CI run 87. Version code berasal dari `GITHUB_RUN_NUMBER`; version name `0.1.<run>`.
 """)
 
 w("05_TECHNICAL/ARCHITECTURE.md", f"""
@@ -509,7 +509,7 @@ w("05_TECHNICAL/COMPATIBILITY.md", f"""
 | Item | Nilai |
 |---|---|
 | Minimum | Android 8.0 (API 26) |
-| Target | Android 15 (API 35) |
+| Target | Android 16 (API 36) |
 | Orientasi | Landscape |
 | ABI | Tidak ada native lib khusus; Java/Kotlin runtime |
 | USB host | Wajib untuk trigger ESP32 |
@@ -610,12 +610,12 @@ Tanggal: {DATE}. Build: {VER} ({CODE}).
 
 | Uji | Metode | Hasil |
 |---|---|---|
-| Kompilasi Android | `javac` API 35 + AAR | Lulus (`MAIN_EXIT=0`) |
+| Kompilasi Android | `javac` API 36 + AAR | Lulus (`MAIN_EXIT=0`) |
 | Unit test | JUnit `CoreTest` | **17 tes lulus** |
 | Protokol firmware | `tests/test_protocol.cpp` | `protocol OK` |
 | Trigger firmware | `tests/test_trigger.cpp` | `trigger OK` |
 | Sinkronisasi | `tools/check_esp32_sync.py` | `SYNC OK` |
-| APK package/version | androguard | `{PKGNAME}`, 0.1.85, 84 |
+| APK package/version | androguard | `{PKGNAME}`, 0.1.87, 84 |
 | APK signature | androguard v2 | Signed v2; cert `{CERT_SHA256}` |
 | AAB signature | jarsigner | `jar verified` |
 | Checksum | SHA-256 | Cocok dengan metadata |

@@ -1,16 +1,16 @@
-# Quick start — AltoDrum 0.1.85
+# Quick start — AltoDrum 0.1.87
 
 ## A. Pasang APK untuk pengujian
 
 1. Aktifkan **Instal aplikasi tidak dikenal** untuk aplikasi pemasang/berkas di HP.
-2. Salin `02_BUILD/AltoDrum-0.1.85.apk` ke HP.
+2. Salin `02_BUILD/AltoDrum-0.1.87.apk` ke HP.
 3. Buka APK, pilih **Instal**.
 4. Jika memakai ADB:
    ```bash
-   adb install -r 02_BUILD/AltoDrum-0.1.85.apk
+   adb install -r 02_BUILD/AltoDrum-0.1.87.apk
    adb shell dumpsys package com.altomedia.altodrum | grep version
    ```
-5. Versi yang benar: **0.1.85** / version code **85**.
+5. Versi yang benar: **0.1.87** / version code **87**.
 
 ## B. Hubungkan ESP32
 

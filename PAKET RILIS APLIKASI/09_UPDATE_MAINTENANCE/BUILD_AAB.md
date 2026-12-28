@@ -1,6 +1,6 @@
 # Prosedur build AAB baru
 
-1. Pastikan JDK 17, Android SDK 35, Gradle 8.9.
+1. Pastikan JDK 17, Android SDK 36, Gradle 8.13.
 2. Set env signing (jangan tulis password di file):
    ```bash
    export KEYSTORE_PATH=/path/release.jks

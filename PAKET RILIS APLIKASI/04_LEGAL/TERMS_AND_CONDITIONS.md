@@ -1,6 +1,6 @@
 # Syarat dan Ketentuan — AltoDrum
 
-**Berlaku:** 27 Desember 2026  
+**Berlaku:** 28 Desember 2026  
 **Penyedia:** ALTOMEDIA INDONESIA  
 **Aplikasi:** AltoDrum (`com.altomedia.altodrum`)
 

@@ -1,8 +1,8 @@
 # Kebijakan Privasi — AltoDrum
 
-**Berlaku efektif:** 27 Desember 2026  
+**Berlaku efektif:** 28 Desember 2026  
 **Pengendali data:** ALTOMEDIA INDONESIA  
-**Aplikasi:** AltoDrum (`com.altomedia.altodrum`), versi 0.1.85  
+**Aplikasi:** AltoDrum (`com.altomedia.altodrum`), versi 0.1.87  
 **Kontak privasi:** altomediaindonesia@gmail.com  
 **URL publik:** https://kdsmedia.github.io/ALTODRUM/privacy-policy.html
 

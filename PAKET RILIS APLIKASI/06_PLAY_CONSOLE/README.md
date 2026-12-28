@@ -1,6 +1,6 @@
 # Panduan pengisian Google Play Console
 
-Dokumen ini berisi jawaban yang sesuai kondisi aplikasi **AltoDrum 0.1.85**. Tampilan Play Console dapat berubah; gunakan nama field/menu sebagai panduan.
+Dokumen ini berisi jawaban yang sesuai kondisi aplikasi **AltoDrum 0.1.87**. Tampilan Play Console dapat berubah; gunakan nama field/menu sebagai panduan.
 
 ## Urutan
 
