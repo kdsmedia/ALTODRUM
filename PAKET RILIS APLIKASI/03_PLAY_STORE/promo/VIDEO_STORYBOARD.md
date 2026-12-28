@@ -1,6 +1,14 @@
 # Storyboard video promosi (opsional)
 
-Video belum disertakan karena lingkungan paket tidak memiliki perangkat fisik untuk merekam demo. Storyboard ini dapat dipakai saat merekam dengan HP + ESP32.
+Video demo Play Console tersedia di `video/PERMISSION_DEMO_100s.mp4` (100 detik, 1920x1080, teks Bahasa Indonesia, tanpa audio). Video ini adalah motion-graphics dari screenshot aplikasi, bukan rekaman perangkat fisik. Storyboard di bawah tetap dipakai untuk rekaman promosi dengan HP + ESP32.
+
+## Video izin Play Console
+
+- File: `video/PERMISSION_DEMO_100s.mp4`
+- Thumbnail: `video/PERMISSION_DEMO_100s_thumbnail.png`
+- Fokus: alur `REQUEST_INSTALL_PACKAGES` — Periksa Pembaruan → Unduh APK → izin pemasangan → konfirmasi Android.
+- Unggah ke YouTube sebagai **Unlisted**, lalu tempel link di kolom "Petunjuk video" Play Console.
+- Panduan dan transkrip: `video/README.txt`.
 
 ## Versi 15 detik (YouTube Shorts/Reels)
 

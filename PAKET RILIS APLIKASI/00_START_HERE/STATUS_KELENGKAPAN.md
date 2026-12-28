@@ -21,6 +21,7 @@ Status per 28 Desember 2026. Tanda “Selesai dengan catatan” berarti file sud
 | Play Console | Selesai dengan catatan | `06_PLAY_CONSOLE/` berisi jawaban; akun Play Console tidak diakses |
 | Tutorial publikasi | Selesai dengan catatan | PDF/DOCX/HTML 22 langkah + ilustrasi; bukan screenshot akun |
 | Artikel website/blog | Selesai | 10 artikel HTML di `08_WEBSITE/articles/`; 10 TXT + gabungan di `08_WEBSITE/artikel_txt/` |
+| Video izin Play Console | Selesai dengan catatan | `03_PLAY_STORE/promo/video/PERMISSION_DEMO_100s.mp4`; motion-graphics dari screenshot, bukan rekaman perangkat |
 | Halaman legal HTML | Selesai | Privacy, Terms, Disclaimer, About, Contact, FAQ, Copyright, Data Deletion, Security, Cookie |
 | SEO | Selesai | `08_WEBSITE/SEO_PLAN.md`, sitemap, robots, metadata, schema, OG |
 | Update/maintenance | Selesai | `09_UPDATE_MAINTENANCE/` |
