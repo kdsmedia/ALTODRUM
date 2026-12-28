@@ -4,7 +4,8 @@ Isi:
 
 - `index.html` — landing.
 - `blog.html` — indeks 10 artikel.
-- `articles/` — 10 artikel long-form.
+- `articles/` — 10 artikel HTML untuk website.
+- `artikel_txt/` — 10 artikel TXT siap copas ke blog + `SEMUA_ARTIKEL.txt` (gabungan).
 - Halaman legal: privacy, terms, disclaimer, copyright, data deletion, security, cookie.
 - `about.html`, `contact.html`, `faq.html`.
 - `css/style.css`, `js/site.js`.

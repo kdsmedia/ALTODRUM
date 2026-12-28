@@ -1,0 +1,783 @@
+ARTIKEL BLOG ALTODRUM
+======================
+Versi 0.1.87 — 28 Desember 2026
+10 artikel siap copas.
+
+Judul: AltoDrum: Modul Drum Elektronik Android dengan Trigger ESP32
+Deskripsi: Mengenal AltoDrum, aplikasi drum elektronik Android yang menerima trigger piezo dari ESP32 lewat USB OTG dan memutar audio lewat jack headphone.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: AltoDrum, drum elektronik Android, trigger ESP32, piezo, USB OTG, modul drum, ALTOMEDIA
+
+RINGKASAN
+=========
+AltoDrum adalah aplikasi drum elektronik Android yang bekerja bersama perangkat drum rakitan berbasis ESP32. Piezo pada pad mengirim sinyal ke ESP32, ESP32 mengirim trigger lewat USB OTG, dan aplikasi memutar sampel drum dari HP. Audio keluar dari jack headphone ke ampli atau speaker aktif, bukan lewat USB.
+
+Apa itu AltoDrum?
+-----------------
+
+AltoDrum menggabungkan dua bagian: aplikasi Android untuk memutar suara dan firmware ESP32 untuk membaca piezo. Aplikasi menyediakan 10 kit drum, 12 pad, mixer per pad, efek, pengaturan trigger, MIDI Studio, dan pembaruan aplikasi. Firmware membaca 12 input ADC, mendeteksi puncak pukulan, lalu mengirim paket biner 12 byte melalui serial USB.
+
+Pendekatan ini membuat biaya perangkat lebih rendah: HP menjadi sumber suara dan layar, sementara ESP32 hanya menjadi antarmuka sensor. Pengguna dapat memakai ampli, speaker aktif, atau headphone yang sudah dimiliki. Karena audio tidak melewati USB, kualitas dan latency audio ditentukan oleh HP dan jalur headphone, bukan oleh kecepatan serial ESP32.
+
+Mengapa modul drum elektronik?
+------------------------------
+
+Drum akustik membutuhkan ruang, biaya, dan toleransi suara yang tidak selalu tersedia. Modul drum elektronik memungkinkan latihan dengan volume terkontrol, pilihan suara yang beragam, dan pemetaan pad yang fleksibel. Namun banyak modul komersial mahal dan tertutup. AltoDrum mencoba memberi alternatif yang dapat dirakit, dipelajari, dan dikembangkan sendiri.
+
+Aplikasi ini tidak menggantikan drum akustik profesional. Hasil suara dan respons bergantung pada kualitas piezo, mounting pad, rangkaian proteksi, kestabilan daya USB, dan latency HP. Karena itu dokumentasi menekankan pengujian satu kanal terlebih dahulu dan pengukuran tegangan sebelum semua pad dipasang.
+
+Fitur inti
+----------
+
+- 10 kit drum: Acoustic Rock, Hard Rock, Heavy Metal, Jazz, Pop, Funk, Electronic, Latin, Dangdut, dan Studio Custom.
+- 12 pad: Kick, Snare, Tom 1–3, Floor Tom, Close/Open Hi-Hat, Crash, Ride, Crash 2, dan Splash.
+- Mixer per pad dan efek master, drum, reverb, delay.
+- Trigger Setup untuk threshold, ceiling, sensitivity, curve, dan batas velocity.
+- MIDI Studio untuk MIDI Out/In USB dan Bluetooth, learn, program change, clock, velocity curve, panic, dan monitor.
+- Update APK dari GitHub dengan verifikasi SHA-256.
+
+Fitur-fitur tersebut dijelaskan lebih rinci di artikel fitur dan keunggulan serta panduan setiap fitur.
+
+Cara kerja singkat
+------------------
+
+1. Piezo dipukul dan menghasilkan transient tegangan.
+2. Rangkaian proteksi membatasi tegangan dan membuang muatan sisa.
+3. ADC ESP32 membaca sinyal 12-bit.
+4. Firmware mendeteksi puncak dengan threshold, jendela 3 ms, dan mask 30 ms.
+5. Paket HIT 12 byte dikirim lewat USB serial 921600 baud.
+6. Android mem-parsing paket, menghitung velocity, dan memanggil audio di thread serial.
+7. AudioTrack memutar sampel ke jack headphone.
+8. Ampli/speaker aktif mengeluarkan suara.
+
+Alur teknis lengkap ada di tutorial instalasi dan dokumentasi teknis di paket rilis.
+
+Siapa yang cocok memakai AltoDrum?
+----------------------------------
+
+AltoDrum cocok untuk pengguna yang ingin belajar drum elektronik, bereksperimen dengan piezo dan ESP32, atau membuat modul latihan dengan biaya terkendali. Aplikasi juga cocok untuk pengguna MIDI yang ingin menghubungkan pad ke DAW atau perangkat MIDI lain.
+
+Aplikasi ini bukan untuk anak di bawah 13 tahun tanpa pendampingan, karena melibatkan perakitan elektronik, tegangan piezo, dan volume audio. Pengguna yang tidak nyaman dengan soldering, pengukuran multimeter, atau grounding sebaiknya meminta bantuan teknisi.
+
+Persyaratan
+-----------
+
+- Android 8.0 (API 26) atau lebih baru.
+- HP dengan USB OTG dan kabel data.
+- ESP32 WROOM-32 DevKit V1 dengan firmware AltoDrum v2.
+- 12 piezo (atau 10 piezo fisik; dua input dapat dibiarkan dengan resistor 1M ke GND).
+- Rangkaian proteksi: 10k seri, 1M bleeder, BAT54S/TVS.
+- Jack headphone dan ampli/speaker aktif.
+- Opsional: OTG hub berdaya, periferal MIDI USB/Bluetooth.
+
+Privasi dan keamanan
+--------------------
+
+Aplikasi tidak membuat akun, tidak menampilkan iklan, dan tidak memakai analytics. Pengaturan disimpan lokal. Internet hanya dipakai untuk memeriksa dan mengunduh pembaruan dari GitHub. Detailnya ada di Kebijakan Privasi dan Security Information.
+
+Pada perangkat keras, jangan menyambungkan piezo langsung ke GPIO, jangan memberi 5V ke GPIO, dan selalu ukur tegangan sebelum memberi daya. Tutorial perakitan menekankan satu kanal percobaan dan volume audio rendah.
+
+Kesimpulan
+----------
+
+AltoDrum adalah proyek drum elektronik yang terbuka untuk dipelajari: aplikasi Android, firmware ESP32, protokol USB serial, dan dokumentasi perakitan tersedia dalam satu paket. Untuk hasil terbaik, uji perangkat fisik, gunakan proteksi piezo yang benar, dan sesuaikan trigger dengan karakter pad Anda.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/01-pengenalan-alto-drum.html
+
+
+========================================================================
+
+Judul: Latar Belakang dan Tujuan Pembuatan AltoDrum
+Deskripsi: Alasan di balik AltoDrum: drum elektronik yang dapat dirakit, memakai ESP32 untuk trigger piezo, dan memanfaatkan HP sebagai sumber suara.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: latar belakang AltoDrum, drum elektronik rakitan, ESP32 piezo, modul drum murah, ALTOMEDIA
+
+RINGKASAN
+=========
+AltoDrum lahir dari kebutuhan praktis: membuat drum elektronik yang dapat dirakit, dipelajari, dan disesuaikan tanpa harus membeli modul komersial tertutup. ESP32 dipilih karena murah, memiliki ADC dan USB serial, serta banyak tersedia. Android dipilih karena sudah ada di tangan pengguna dan mampu memutar sampel dengan latency rendah.
+
+Drum akustik dan batas ruang
+----------------------------
+
+Drum akustik memberikan respons dan dinamika yang sulit ditiru, tetapi membutuhkan ruang, peredaman suara, dan biaya yang tidak kecil. Di rumah, apartemen, atau studio kecil, volume drum sering menjadi masalah. Drum elektronik menawarkan jalan tengah: pad tetap dipukul secara fisik, tetapi suara dihasilkan dari sampel dan dapat diatur volumenya.
+
+Modul drum komersial menawarkan kemudahan, tetapi harganya bisa jauh di atas anggaran pengguna rumahan. Banyak modul juga tertutup, sehingga pengguna tidak dapat mempelajari cara kerja trigger, memetakan ulang pad, atau mengintegrasikan MIDI sesuai kebutuhan.
+
+Mengapa ESP32?
+--------------
+
+ESP32 WROOM-32 memiliki 12-bit ADC, banyak GPIO, USB serial melalui chip CP2102/CH340 pada DevKit V1, dan harga yang terjangkau. Untuk 12 piezo, kebutuhan utamanya adalah membaca tegangan analog dengan cepat dan mengirim hasilnya. ESP32 tidak perlu memutar audio; tugas itu diserahkan ke Android.
+
+Keterbatasan penting: enam input memakai ADC2, yang tidak dapat dipakai saat WiFi/Bluetooth aktif. Karena itu firmware AltoDrum tidak menyalakan WiFi/BT. Ini adalah trade-off yang disengaja: komunikasi ke Android memakai USB serial, bukan WiFi.
+
+Mengapa audio di HP?
+--------------------
+
+HP Android sudah memiliki DAC, amplifier headphone, dan sistem audio yang mendukung low-latency AudioTrack. Dengan memakai HP sebagai sumber suara, pengguna tidak perlu menambahkan DAC/amplifier khusus ke ESP32. Audio keluar dari jack headphone ke ampli/speaker aktif, sehingga kualitas audio dapat disesuaikan dengan perangkat yang tersedia.
+
+Konsekuensinya, audio tidak lewat USB. USB hanya membawa trigger serial dan daya. Ini penting dipahami saat merakit: kabel USB bukan jalur audio, dan volume audio diatur oleh HP/ampli, bukan oleh ESP32.
+
+Tujuan desain
+-------------
+
+- Trigger 12 pad dengan threshold, peak window, dan mask yang dapat dijelaskan.
+- Latency rendah: audio diputar langsung dari thread serial, bukan menunggu UI.
+- Pengaturan lokal tanpa akun/cloud.
+- 10 kit dan mixer yang cukup untuk latihan dan eksperimen.
+- MIDI Studio untuk integrasi dengan perangkat lain.
+- Dokumentasi perakitan yang menekankan keselamatan.
+- Pembaruan APK yang dapat diverifikasi checksum-nya.
+
+Batasan yang diakui
+-------------------
+
+AltoDrum bukan produk drum akustik profesional dan tidak menjamin latency yang sama di semua HP. Piezo murah, mounting yang longgar, kabel panjang, dan grounding yang buruk dapat menimbulkan noise atau crosstalk. Firmware memakai threshold awal 120 dan perlu dikalibrasi. MIDI Bluetooth bergantung pada stack Android dan periferal.
+
+Karena itu paket rilis menekankan pengujian perangkat fisik, closed testing, dan dokumentasi batasan. Klaim hasil terbaik tidak boleh menggantikan pengukuran nyata.
+
+Arah pengembangan
+-----------------
+
+Ke depan, pengembangan dapat diarahkan pada kalibrasi otomatis, ekspor/impor pengaturan, profil kit, dukungan perangkat MIDI yang lebih luas, dan peningkatan dokumentasi hardware. Semua perubahan harus menjaga kompatibilitas protokol atau menaikkan versi protokol dengan jelas.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/02-latar-belakang-tujuan.html
+
+
+========================================================================
+
+Judul: Fitur dan Keunggulan AltoDrum
+Deskripsi: 10 kit drum, 12 pad, mixer, efek, trigger setup, MIDI Studio, update SHA-256, dan privasi lokal dalam satu aplikasi drum Android.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: fitur AltoDrum, 10 drum kit, mixer drum, trigger setup, MIDI Studio, drum Android
+
+RINGKASAN
+=========
+AltoDrum tidak hanya memutar satu suara drum. Aplikasi ini menyediakan kit, mixer, efek, pengaturan trigger, MIDI, dan pembaruan. Berikut fitur yang benar-benar ada di build 0.1.87 dan penjelasan kegunaannya.
+
+10 drum kit
+-----------
+
+Kit yang tersedia: Acoustic Rock, Hard Rock, Heavy Metal, Jazz, Pop, Funk, Electronic, Latin, Dangdut, dan Studio Custom. Setiap kit memiliki sampel dan warna visual sendiri. Pengguna dapat berpindah kit tanpa mengubah pengaturan trigger atau mixer secara keseluruhan.
+
+Kit bukan sekadar nama; karakter sampel berbeda. Acoustic Rock cocok untuk latihan umum, Heavy Metal untuk kick/snare yang lebih tegas, Jazz untuk dinamika yang lebih ringan, dan Electronic untuk suara sintetis. Studio Custom memberi ruang eksperimen.
+
+12 pad dan pemetaan
+-------------------
+
+Pad yang dipetakan: Kick, Snare, Tom 1, Tom 2, Tom 3, Floor Tom, Close Hi-Hat, Open Hi-Hat, Crash, Ride, Crash 2, dan Splash. Firmware memakai 12 input ADC; aplikasi memetakan ID sensor ke pad dan sampel.
+
+Jika hanya memiliki 10 piezo fisik, input Crash 2 dan Splash dapat dibiarkan dengan resistor 1M ke GND. Aplikasi tetap menampilkan 12 pad; dua pad tidak akan berbunyi sampai piezo dipasang.
+
+Mixer dan efek
+--------------
+
+Mixer mengatur volume setiap pad. Ini penting karena piezo dan mounting yang berbeda menghasilkan level tidak seragam. Efek menyediakan master, drum, reverb, dan delay. Pengaturan disimpan otomatis di perangkat.
+
+Volume output juga dinaikkan dengan makeup gain dan soft limiter. Kick diberi midrange agar terdengar di speaker HP, bukan hanya sub-bass yang tidak reproducible. Tetap gunakan ampli/headphone untuk hasil terbaik.
+
+Trigger Setup
+-------------
+
+Trigger Setup memetakan peak ADC menjadi velocity 1–127. Parameter aplikasi: threshold, ceiling, sensitivity, curve, min velocity, dan max velocity. Threshold firmware (120) tetap terpisah; aplikasi tidak mengubah deteksi firmware.
+
+Kalibrasi dilakukan per pad: ukur noise floor, pukul pelan/sedang/keras, lalu atur threshold dan ceiling. Curve membantu menyesuaikan dinamika. Detail ada di panduan fitur.
+
+MIDI Studio
+-----------
+
+MIDI Studio mendukung MIDI Out/In USB dan Bluetooth, note per pad, learn, program change, clock 40–300 BPM, velocity curve, panic, dan monitor. Ini memungkinkan AltoDrum mengontrol DAW, sound module, atau perangkat MIDI lain.
+
+MIDI bukan fitur wajib untuk bermain drum. Jika tidak digunakan, pengguna tidak perlu mengaktifkan Bluetooth atau memberikan izin MIDI.
+
+Update dan privasi
+------------------
+
+Pembaruan APK memakai `version.json` di GitHub, HTTPS, dan verifikasi SHA-256. Aplikasi tidak memakai akun, iklan, analytics, atau server data. Pengaturan disimpan lokal. Ini mengurangi permukaan privasi dan biaya operasional.
+
+Keterbatasan: update APK memerlukan izin sumber tidak dikenal dan dapat ditinjau Google Play. Jika kebijakan berubah, alur update dapat diarahkan ke Play Store.
+
+Ringkasan keunggulan
+--------------------
+
+- Fitur lengkap untuk latihan dan eksperimen.
+- Hardware dapat dirakit dan dipelajari.
+- Audio memakai HP yang sudah dimiliki.
+- Tidak ada langganan/iklan.
+- Dokumentasi dan source tersedia.
+- Pengaturan lokal dan update terverifikasi.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/03-fitur-keunggulan.html
+
+
+========================================================================
+
+Judul: Cara Menggunakan AltoDrum dari Instalasi sampai Bermain
+Deskripsi: Panduan menggunakan AltoDrum: instal APK, hubungkan ESP32 USB OTG, atur audio jack headphone, mainkan pad, mixer, trigger, dan MIDI.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: cara menggunakan AltoDrum, instal AltoDrum, USB OTG ESP32, drum Android, mixer drum
+
+RINGKASAN
+=========
+Panduan ini mengikuti alur pemakaian nyata: siapkan HP dan ESP32, pasang APK, sambungkan USB OTG, atur audio, mainkan pad, lalu sesuaikan mixer dan trigger. Langkah hardware yang lebih rinci ada di artikel instalasi.
+
+Persiapan
+---------
+
+Siapkan HP Android 8.0+, kabel USB OTG data, ESP32 dengan firmware v2, rangkaian piezo yang sudah diuji, dan ampli/speaker aktif. Pastikan volume HP rendah sebelum mencolokkan audio. Jika HP membatasi arus OTG, siapkan hub berdaya.
+
+Jangan menyalakan ampli pada volume tinggi saat pengujian pertama. Piezo dapat menghasilkan transient; kesalahan wiring dapat merusak GPIO. Uji satu kanal lebih dulu.
+
+Instal aplikasi
+---------------
+
+Pasang APK dari paket rilis atau Play Store (jika sudah tersedia). Aktifkan izin instal dari sumber tidak dikenal hanya untuk aplikasi pemasang/berkas. Setelah terpasang, buka AltoDrum. Video splash 5 detik akan tampil, lalu layar drum.
+
+Jika memakai ADB: adb install -r AltoDrum-0.1.87.apk. Versi yang benar adalah 0.1.87/87.
+
+Hubungkan ESP32
+---------------
+
+Hubungkan HP ke ESP32 memakai OTG adapter dan kabel data. Aplikasi akan meminta izin USB; pilih Izinkan. Status yang benar: Terhubung (USB OTG) • firmware v2. ESP32 mendapat daya dari USB OTG; tidak perlu baterai.
+
+Jika status tidak muncul, periksa kabel data, OTG, driver USB serial, dan daya. Coba hub berdaya jika ESP32 reset.
+
+Atur audio
+----------
+
+Sambungkan jack headphone HP ke input ampli/speaker aktif. Audio tidak lewat USB. Naikkan volume HP dan ampli perlahan. Jika memakai speaker HP, kick sudah diberi midrange, tetapi bass dalam tetap terbatas secara fisik.
+
+Mainkan pad
+-----------
+
+Pukul Kick, Snare, Tom, Hi-Hat, Crash, dan Ride. Perhatikan velocity dan grafik. Pukulan pelan harus menghasilkan velocity rendah, pukulan keras mendekati 127. Jika semua 127, turunkan sensitivity atau naikkan ceiling. Jika terlalu kecil, naikkan sensitivity atau turunkan ceiling.
+
+Mixer dan efek
+--------------
+
+Buka MIXER untuk mengatur volume per pad. Buka EFEK untuk master/drum/reverb/delay. Perubahan langsung terdengar. Jangan menaikkan semua fader ke 100% jika output sudah mendekati limiter; sesuaikan bertahap.
+
+Trigger Setup
+-------------
+
+Buka TRIGGER SETUP, pilih pad, dan atur threshold/ceiling/sensitivity/curve. Diamkan pad untuk melihat noise floor. Pukul pelan, sedang, keras; catat peak. Set threshold di atas noise, ceiling mendekati peak terkeras. Uji crosstalk: pukul satu pad, pastikan pad lain tidak ikut.
+
+MIDI Studio
+-----------
+
+Jika memakai MIDI, buka MIDI STUDIO, aktifkan MIDI Out/In, pilih port USB/Bluetooth, atur channel, note, clock, dan velocity curve. Gunakan learn untuk memetakan note. Jika tidak memakai MIDI, biarkan nonaktif.
+
+Pengaturan dan update
+---------------------
+
+Menu PENGATURAN berisi Tentang, Versi, Periksa Pembaruan, Hubungi Admin, Beri Rating, dan Disclaimer. Periksa Pembaruan membandingkan `version.json`; unduhan diverifikasi SHA-256. Jangan pasang APK dari sumber tidak resmi.
+
+Tips
+----
+
+- Mulai volume rendah.
+- Uji satu pad sebelum 12 pad.
+- Gunakan kabel pendek/twisted untuk piezo.
+- Hindari ground loop.
+- Catat pengaturan yang cocok per pad.
+- Uji ulang setelah mengganti piezo/mounting.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/04-cara-menggunakan.html
+
+
+========================================================================
+
+Judul: Tutorial Instalasi APK dan Firmware ESP32 AltoDrum
+Deskripsi: Langkah instalasi APK AltoDrum, upload firmware ESP32, wiring piezo yang aman, kalibrasi, dan uji pertama.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: instalasi AltoDrum, firmware ESP32, wiring piezo, upload firmware, USB OTG
+
+RINGKASAN
+=========
+Instalasi terdiri dari dua bagian: APK di HP dan firmware di ESP32. Jangan melewati pengujian hardware. Tutorial ini merangkum langkah minimum yang aman; detail wiring ada di TUTORIAL_ESP32_PIEZO.txt.
+
+1. Pasang APK
+-------------
+
+Salin APK ke HP atau gunakan ADB. Aktifkan izin instal dari sumber tidak dikenal untuk aplikasi pemasang. Buka APK, pilih Instal, lalu buka AltoDrum. Pastikan versi 0.1.87/87. Jika muncul peringatan Play Protect, periksa sumber file; gunakan APK dari paket resmi.
+
+2. Upload firmware
+------------------
+
+Firmware v2 ada di ALTOMEDIA/firmware/AltoDrum-esp32.bin. Cara termudah: flash binary gabungan di alamat 0x0 memakai esptool. Alternatif: build dari source dengan PlatformIO. Tutup serial monitor sebelum membuka aplikasi; dua program tidak boleh membaca port yang sama.
+
+esptool.py --chip esp32 --port COM5 --baud 921600 write_flash 0x0 AltoDrum-esp32.bin
+
+3. Wiring piezo
+---------------
+
+Gunakan 10k seri, 1M bleeder, dan BAT54S/TVS. Piezo tidak boleh langsung ke GPIO. Solder satu kabel ke lapisan keramik dan satu ke piringan kuningan; jangan kedua kabel ke sisi yang sama. BAT54S standar: pin 1 GND, pin 2 3V3, pin 3 sinyal/GPIO. Periksa datasheet.
+
+Semua piezo negatif dan 1M ke GND. Katoda clamp positif ke 3V3; anoda clamp negatif ke GND. Jangan memberi 5V ke GPIO. Uji short 3V3-GND sebelum daya.
+
+4. Pin
+------
+
+Kick 32, Snare 33, Tom 1 34, Tom 2 35, Tom 3 36, Floor Tom 39, Hi-Hat 1 25, Hi-Hat 2 26, Crash 27, Ride 14, Crash 2 13, Splash 4. GPIO 34/35/36/39 input-only; 25/26/27/14/13/4 ADC2; WiFi/BT harus mati.
+
+5. Kalibrasi
+------------
+
+Buka TRIGGER SETUP. Diamkan pad untuk noise floor. Pukul pelan/sedang/keras. Set threshold di atas noise, ceiling mendekati peak terkeras, sensitivity/curve sesuai dinamika. Uji crosstalk dan double-hit.
+
+6. Uji pertama
+--------------
+
+Mulai volume rendah. Hubungkan USB OTG, izinkan akses, sambungkan jack headphone ke ampli. Pukul satu pad. Cek status firmware v2 dan velocity. Jika tidak ada data, lihat troubleshooting.
+
+7. Keamanan
+-----------
+
+Jangan menyentuh rangkaian saat daya terhubung. Jangan memberi 5V ke GPIO. Gunakan TVS/Zener 3.3V untuk margin. Jika ragu, minta bantuan teknisi dan ukur dengan osiloskop.
+
+Checklist
+---------
+
+- APK 0.1.87 terpasang.
+- Firmware v2 terpasang.
+- 3V3-GND tidak short.
+- Semua 1M/10k/dioda benar.
+- Tegangan GPIO ≤3.3V.
+- Status firmware v2.
+- 12 pad merespons.
+- Tidak ada double-hit/crosstalk berlebihan.
+
+Kesalahan wiring yang sering terjadi
+------------------------------------
+
+Kesalahan paling umum adalah menyolder kedua kabel piezo ke sisi kuningan yang sama, memberi 5V ke GPIO, atau membalik dioda clamp. Gejalanya bisa berupa tidak ada sinyal, sinyal selalu 4095, atau ESP32 reset. Periksa dengan multimeter mode dioda dan pastikan tidak ada short antara 3V3, GPIO, dan GND.
+
+Kesalahan lain adalah memasang 1M pada sisi yang salah atau melupakan resistor seri 10k. Tanpa 10k, transient piezo dapat membebani GPIO. Tanpa 1M, input dapat mengambang dan memicu pukulan palsu. Uji satu kanal sebelum memasang 12 kanal.
+
+Urutan uji yang disarankan
+--------------------------
+
+Uji rangkaian tanpa piezo terpasang: pastikan GPIO membaca nilai rendah stabil. Pasang piezo, pukul pelan, dan lihat peak. Jika peak terlalu tinggi, tambahkan pembagi/TVS. Jika terlalu rendah, periksa mounting dan nilai komponen. Setelah satu kanal stabil, pasang kanal lain satu per satu.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/05-tutorial-instalasi.html
+
+
+========================================================================
+
+Judul: Panduan Setiap Fitur AltoDrum
+Deskripsi: Penjelasan setiap fitur AltoDrum: Drum Play, Drum Kit, Mixer, Efek, Trigger Setup, MIDI Studio, Pengaturan, power, splash, dan update.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: panduan fitur AltoDrum, drum play, drum kit, mixer, trigger setup, MIDI Studio
+
+RINGKASAN
+=========
+Setiap layar AltoDrum memiliki fungsi spesifik. Panduan ini menjelaskan apa yang dapat diubah, apa yang tersimpan, dan batasannya.
+
+Drum Play
+---------
+
+Layar utama menampilkan pad dan LCD. Pukul pad atau tekan area pad untuk memicu suara. LCD menampilkan kit, peak, velocity, dan status. Tombol PREV/PENUH/NEXT berada di bawah LCD; gagang kiri atas kembali ke menu.
+
+Drum Kit
+--------
+
+Pilih dari 10 kit. Kit mengubah sampel dan warna visual. Pengaturan mixer/trigger tetap; kit disimpan di `SharedPreferences` sebagai `kit`. Gunakan kit yang sesuai genre atau eksperimen.
+
+Mixer
+-----
+
+12 fader volume per pad. Nilai ditampilkan real-time. Mixer tidak mengubah threshold; hanya level audio. Jika kick terlalu kecil, naikkan fader kick dan/atau master, bukan hanya menaikkan semua.
+
+Efek
+----
+
+Master, drum, reverb, delay. Efek dapat membuat suara lebih besar, tetapi juga menambah noise. Mulai dari nilai default; ubah satu parameter pada satu waktu.
+
+Trigger Setup
+-------------
+
+Parameter: threshold, ceiling, sensitivity, curve, min/max velocity. Threshold aplikasi berbeda dari threshold firmware. Firmware mendeteksi HIT; aplikasi memetakan peak ke velocity. Reset mengembalikan default.
+
+MIDI Studio
+-----------
+
+MIDI Out/In USB/Bluetooth, note per pad, learn, program change, clock, velocity curve, panic, monitor. Aktifkan hanya jika diperlukan. Bluetooth memerlukan izin; USB MIDI memerlukan periferal.
+
+Pengaturan
+----------
+
+Tentang, Versi, Periksa Pembaruan, Hubungi Admin, Beri Rating, Disclaimer. Panduan hardware/privacy tidak ditampilkan di popup; tersedia di dokumentasi/website.
+
+Power, splash, update
+---------------------
+
+Power menyalakan/mematikan audio dan MIDI. Splash video 5 detik diputar saat aplikasi dibuka. Update memeriksa `version.json`, mengunduh APK, verifikasi SHA-256, lalu membuka pemasang.
+
+Penyimpanan
+-----------
+
+Pengaturan disimpan lokal di `SharedPreferences("alto")`. Clear data/uninstall menghapus pengaturan. Tidak ada cloud sync.
+
+Alur latihan yang disarankan
+----------------------------
+
+Mulai dengan satu kit dan satu pad. Atur volume kick/snare, lalu tambahkan hi-hat dan tom. Gunakan metronom MIDI jika perlu. Setelah nyaman, pindah kit dan sesuaikan mixer. Jangan mengubah semua parameter sekaligus; perubahan satu per satu lebih mudah dilacak.
+
+Untuk latihan dinamika, atur curve agar pukulan pelan tetap menghasilkan suara, tetapi pukulan keras tidak selalu 127. Rekam catatan peak untuk setiap pad. Jika pindah ruangan atau mengganti ampli, periksa kembali volume dan noise.
+
+Kesalahan umum
+--------------
+
+Jangan menaikkan semua fader ke 100% untuk mengejar volume; limiter akan menekan puncak dan suara bisa terdengar padat. Naikkan gain bertahap dan kurangi efek yang menambah noise. Jangan mengatur threshold aplikasi terlalu tinggi hingga pukulan ringan hilang.
+
+Jika MIDI tidak dipakai, matikan MIDI Out/In dan Bluetooth untuk mengurangi beban/izin. Jika memakai Bluetooth, ingat bahwa latency MIDI dapat lebih tinggi daripada audio lokal.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/06-panduan-fitur.html
+
+
+========================================================================
+
+Judul: FAQ AltoDrum: Pertanyaan yang Sering Diajukan
+Deskripsi: Jawaban pertanyaan umum AltoDrum: baterai, USB OTG, audio, latency, firmware, kit, MIDI, update, dan keamanan.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: FAQ AltoDrum, apakah perlu baterai, USB OTG, latency, firmware ESP32
+
+RINGKASAN
+=========
+Berikut pertanyaan yang paling sering muncul saat memasang dan memakai AltoDrum.
+
+Apakah ESP32 memerlukan baterai?
+--------------------------------
+
+Tidak. ESP32 DevKit V1 mendapat daya dari USB OTG HP. Baterai hanya diperlukan jika ingin standalone tanpa HP; untuk AltoDrum tidak perlu. Jika HP membatasi arus, gunakan OTG hub berdaya.
+
+Apakah audio lewat USB?
+-----------------------
+
+Tidak. USB hanya untuk trigger serial dan daya. Audio keluar dari jack headphone HP ke ampli/speaker aktif.
+
+Apakah harus punya 12 piezo?
+----------------------------
+
+Firmware mendukung 12 input. Jika hanya punya 10 piezo fisik, input Crash 2/Splash dapat dibiarkan dengan 1M ke GND. Aplikasi tetap menampilkan 12 pad.
+
+Kenapa kick kecil?
+------------------
+
+Speaker HP tidak mampu sub-bass. Build 0.1.87 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli.
+
+Kenapa ada delay?
+-----------------
+
+Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.87 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP.
+
+Kenapa ESP32 tidak terdeteksi?
+------------------------------
+
+Kabel charger-only, OTG tidak aktif, driver USB serial, atau daya kurang. Coba kabel data, OTG hub berdaya, dan port lain.
+
+Apakah perlu WiFi/Bluetooth?
+----------------------------
+
+Tidak untuk trigger. Firmware tidak menyalakan WiFi/BT karena ADC2 dipakai. Bluetooth hanya untuk MIDI Studio jika diaktifkan.
+
+Apakah ada iklan/akun?
+----------------------
+
+Tidak ada iklan, akun, analytics, atau server data. Pengaturan lokal.
+
+Apakah data saya dikirim?
+-------------------------
+
+Tidak ke ALTOMEDIA. Update memakai GitHub; GitHub dapat mencatat IP. Lihat Privacy Policy.
+
+Bagaimana update?
+-----------------
+
+PENGATURAN → Periksa Pembaruan. APK diunduh dari GitHub dan diverifikasi SHA-256. Izinkan sumber tidak dikenal untuk pemasang.
+
+Apakah MIDI didukung?
+---------------------
+
+Ya, MIDI Out/In USB & Bluetooth, learn, program change, clock, velocity curve. Perilaku hardware perlu diuji pada periferal Anda.
+
+Apakah aman untuk anak?
+-----------------------
+
+Aplikasi tidak dirancang untuk anak di bawah 13 tanpa pendampingan. Perakitan elektronik dan volume audio memerlukan pengawasan orang dewasa.
+
+Pertanyaan hardware tambahan
+----------------------------
+
+Apakah bisa memakai 10 piezo? Bisa. Firmware tetap memindai 12 input; dua input kosong diberi 1M ke GND. Pad yang tidak terpasang tidak akan berbunyi.
+
+Apakah piezo perlu polaritas? Untuk sensor, polaritas tidak kritis. Yang penting satu kabel ke keramik dan satu ke kuningan; jangan kedua kabel ke sisi yang sama.
+
+Apakah perlu resistor 1M di semua input? Ya, terutama GPIO 34/35/36/39 yang tidak punya pull-down internal. Input kosong juga perlu 1M agar tidak mengambang.
+
+Pertanyaan update dan dukungan
+------------------------------
+
+Apakah update otomatis? Tidak. Aplikasi memeriksa versi dan menampilkan dialog; pengguna harus menyetujui unduhan dan instalasi.
+
+Apakah data hilang saat update? Update APK normalnya mempertahankan data aplikasi. Tetap lakukan backup pengaturan penting secara manual. Clear data/uninstall akan menghapus pengaturan.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/07-faq.html
+
+
+========================================================================
+
+Judul: Pembaruan dan Riwayat Versi AltoDrum
+Deskripsi: Riwayat versi AltoDrum, perubahan 0.1.87, cara update APK, verifikasi SHA-256, dan kompatibilitas.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: update AltoDrum, riwayat versi, changelog, 0.1.87, SHA-256
+
+RINGKASAN
+=========
+AltoDrum 0.1.87 adalah build terbaru dalam paket ini. Pembaruan berfokus pada latency trigger, karakter kick, volume output, splash video, dan MIDI Studio.
+
+Perubahan 0.1.87
+----------------
+
+- HIT USB diproses langsung di thread serial; audio tidak menunggu UI.
+- Buffer audio 192 frame; latency lebih rendah.
+- Kick band-pass 90–300 Hz, body 100–180 Hz, punch, click, level +30%.
+- Output drum 4× + soft limiter.
+- Splash video memenuhi layar.
+- MIDI Studio USB/Bluetooth, program change, clock, velocity curve.
+- Tutorial wiring piezo/BAT54S dikoreksi.
+
+Riwayat ringkas
+---------------
+
+VersiFokus0.1.87Latency, kick, volume, splash, MIDI0.1.83Kick band-pass/body0.1.82Volume output0.1.81Kick lebih bass0.1.80Full-screen splash
+
+Cara update
+-----------
+
+Buka PENGATURAN → Periksa Pembaruan. Aplikasi membandingkan `version_code`, menampilkan changelog, mengunduh APK, memverifikasi SHA-256, lalu membuka pemasang. Pengguna harus mengizinkan sumber tidak dikenal.
+
+Jangan memasang APK dari sumber tidak resmi. Jika update gagal, periksa internet, izin, dan URL GitHub.
+
+Version code
+------------
+
+CI memakai nomor build untuk versionCode/versionName. Jangan menurunkan versionCode. AAB/APK harus memakai nomor yang sama. Play Store menolak versionCode yang sudah dipakai.
+
+Kompatibilitas
+--------------
+
+Minimum Android 8.0 (API 26), target 36. USB host wajib. Audio via jack headphone. Perangkat MIDI opsional. Uji perangkat fisik sebelum rilis.
+
+Checksum
+--------
+
+APK 0.1.87: 52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b. AAB: d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe.
+
+Dampak perubahan ke pengguna
+----------------------------
+
+Perubahan latency paling terasa saat bermain cepat: audio tidak lagi menunggu antrean UI. Perubahan kick membuat suara lebih jelas di speaker HP, tetapi pengguna yang menginginkan sub-bass dalam tetap disarankan memakai headphone/ampli. Volume output yang lebih tinggi juga berarti pengguna perlu menurunkan volume awal agar tidak terkejut.
+
+Pengguna yang menyimpan pengaturan trigger/mixer tidak perlu mengatur ulang setelah update normal. Namun, jika melakukan clear data/uninstall, pengaturan akan hilang. Catat nilai penting sebelum melakukan reset.
+
+Kompatibilitas firmware
+-----------------------
+
+Protokol tetap v1 dan firmware v2. Aplikasi 0.1.87 tetap memakai 12 sensor, baud 921600, dan pin yang sama. Jika firmware diubah, jalankan tools/check_esp32_sync.py dan uji ulang semua pad. Jangan mencampur firmware lama dengan aplikasi yang mengharapkan field baru tanpa dokumentasi.
+
+Cara memeriksa versi terpasang
+------------------------------
+
+Buka PENGATURAN → Versi Aplikasi. Versi yang benar untuk paket ini adalah 0.1.87 (build 87). Di Play Store, buka halaman aplikasi → Tentang aplikasi/versi. Di APK, gunakan adb shell dumpsys package com.altomedia.altodrum.
+
+Jika versi berbeda, jangan memaksa memasang APK dari sumber tidak resmi. Periksa checksum APK dan pastikan package name sama.
+
+Rencana pembaruan
+-----------------
+
+Pembaruan berikutnya harus menaikkan versionCode, menguji di perangkat fisik, memperbarui changelog, dan mengunggah AAB baru. Perubahan protokol/pin harus disertai pembaruan firmware, aplikasi, dan tools/check_esp32_sync.py.
+
+Jika ada perubahan permission/data practice, privacy policy dan Data safety harus diperbarui sebelum rilis.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/08-pembaruan-riwayat-versi.html
+
+
+========================================================================
+
+Judul: Troubleshooting AltoDrum: Solusi Masalah Umum
+Deskripsi: Solusi masalah AltoDrum: ESP32 tidak terdeteksi, tidak ada suara, delay, kick kecil, double-hit, ADC2, update, dan MIDI.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: troubleshooting AltoDrum, ESP32 tidak terdeteksi, audio tidak keluar, delay, double hit
+
+RINGKASAN
+=========
+Sebagian besar masalah berasal dari kabel/daya, wiring piezo, atau pengaturan trigger. Ikuti urutan dari yang paling sederhana.
+
+ESP32 tidak ditemukan
+---------------------
+
+Gunakan kabel data, bukan charger-only. Aktifkan OTG. Cek driver CP210x/CH340. Coba hub berdaya dan port lain. Jika tetap gagal, cek board di komputer.
+
+Terhubung tetapi tidak ada pukulan
+----------------------------------
+
+Pastikan firmware v2, baud 921600, pin sesuai tabel, piezo menghasilkan sinyal, dan 1M/10k/dioda benar. Ukur piezo dengan multimeter AC/oscilloscope. Threshold firmware mungkin terlalu tinggi.
+
+Tidak ada suara
+---------------
+
+Audio harus dari jack headphone ke ampli, bukan USB. Cek volume media, fader KICK/MASTER, power, dan kabel audio. Coba headphone langsung.
+
+Delay
+-----
+
+Build 0.1.87 memutar audio di thread serial dan buffer 192 frame. Delay aktual tergantung HP. Tutup aplikasi berat, gunakan mode audio normal, dan uji dengan headphone. Jika masih, catat latency dan perangkat.
+
+Kick kecil
+----------
+
+Speaker HP tidak mampu sub-bass. Naikkan fader KICK/MASTER; gunakan headphone/ampli. Kick 0.1.87 sudah diberi midrange dan level +30%.
+
+Double-hit
+----------
+
+Naikkan `mask_us` firmware 40000–60000, tambah busa/damping, dan pastikan piezo tidak memantul.
+
+Pukulan palsu
+-------------
+
+Pasang 1M di input kosong, pendekkan kabel, gunakan shielded/twisted, perbaiki grounding, naikkan threshold, jauhkan dari dimmer/motor/charger murah.
+
+ADC2 tidak membaca
+------------------
+
+WiFi/BT harus mati. Firmware tidak menyalakan WiFi/BT. Jangan menambahkan `WiFi.begin()`/`btStart()`. Pindahkan sensor ke ADC1 jika perlu.
+
+Update gagal
+------------
+
+Cek internet, izin sumber tidak dikenal, URL GitHub, dan SHA-256. Jangan pasang APK dari sumber tidak resmi. Jika tetap gagal, unduh APK resmi secara manual.
+
+MIDI tidak bekerja
+------------------
+
+Cek izin Bluetooth, periferal MIDI, channel, note, dan port. Coba USB MIDI. Perilaku MIDI hardware perlu diuji pada perangkat Anda.
+
+ESP32 reset saat dipukul
+------------------------
+
+Lonjakan piezo mengganggu suplai/GPIO. Periksa clamp/grounding, gunakan TVS, dan OTG hub berdaya. Pastikan tidak ada short 3V3-GND.
+
+Urutan diagnosis yang efisien
+-----------------------------
+
+Mulai dari daya dan kabel: apakah ESP32 menyala, apakah kabel data, apakah OTG aktif. Lalu cek status firmware di aplikasi. Setelah itu cek satu kanal piezo dengan peak yang terlihat. Baru setelah itu cek audio (headphone/ampli) dan pengaturan mixer.
+
+Jangan mengubah firmware dan aplikasi sekaligus. Catat satu variabel per percobaan agar penyebabnya jelas.
+
+Kapan menghubungi dukungan
+--------------------------
+
+Hubungi {EMAIL} jika sudah mencoba kabel/OTG/hub berdaya, firmware v2, dan satu kanal piezo masih tidak terbaca. Sertakan versi aplikasi, HP/Android, board, foto wiring, dan logcat. Jangan kirim password/keystore.
+
+Pencegahan
+----------
+
+Gunakan kabel pendek/twisted, grounding satu titik, proteksi TVS, dan mounting piezo yang kencang. Uji setelah mengganti komponen. Hindari charger murah/dimmer di dekat kabel sinyal.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/09-troubleshooting.html
+
+
+========================================================================
+
+Judul: Pengumuman Resmi Rilis AltoDrum 0.1.87
+Deskripsi: Pengumuman resmi AltoDrum 0.1.87: trigger USB lebih responsif, kick lebih terdengar, volume output, splash, MIDI Studio, dan tutorial wiring.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: rilis AltoDrum, 0.1.87, pengumuman, drum elektronik Android, ESP32
+
+RINGKASAN
+=========
+ALTOMEDIA INDONESIA mengumumkan AltoDrum 0.1.87, pembaruan yang berfokus pada respons trigger, karakter kick, volume output, dan pengalaman bermain.
+
+Ringkasan rilis
+---------------
+
+AltoDrum 0.1.87 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.
+
+Fitur yang disorot
+------------------
+
+- 10 kit, 12 pad, mixer, efek, trigger setup.
+- MIDI Studio USB/Bluetooth.
+- Splash video 5 detik full-screen.
+- Update APK dengan SHA-256.
+- Tidak ada iklan/akun/analytics.
+
+Cara mendapatkan
+----------------
+
+APK tersedia di paket rilis/Play Store setelah publikasi. AAB disiapkan untuk Play Console. Baca tutorial instalasi dan wiring sebelum memasang hardware.
+
+Dukungan
+--------
+
+Email: altomediaindonesia@gmail.com. Sertakan versi, HP, Android, board/firmware, dan langkah reproduksi. Jangan kirim password/keystore.
+
+Batasan
+-------
+
+Build ini belum diuji pada semua HP/ESP32. Uji perangkat fisik dan closed testing tetap diperlukan. Audio tidak lewat USB; gunakan jack headphone. Perakitan hardware adalah tanggung jawab pengguna.
+
+Ajakan
+------
+
+Unduh, uji satu pad, ukur tegangan, lalu mainkan. Masukan dari pengguna akan membantu rilis berikutnya.
+
+Detail teknis rilis
+-------------------
+
+Pada jalur trigger, callback USB memanggil audio langsung di thread serial; hanya update visual yang di-post ke UI. Buffer audio 192 frame mengurangi waktu tunggu blok. AudioTrack tetap memakai mode low-latency dan output mono ke rute media aktif, termasuk jack headphone.
+
+Kick memakai band-pass 90–300 Hz, body 120–165 Hz, punch 200–255 Hz, click pendek, dan sub 48–90 Hz. Level kick dinaikkan 30% sebelum limiter. Output memakai makeup gain 4× dan tanh untuk menjaga puncak di bawah full scale.
+
+Verifikasi unduhan
+------------------
+
+APK 0.1.87 memiliki SHA-256 52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b. AAB memiliki SHA-256 d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe. Periksa checksum sebelum memasang/mengunggah.
+
+Dampak bagi pengguna
+--------------------
+
+Pengguna akan merasakan trigger yang lebih responsif karena audio tidak menunggu UI. Kick lebih terdengar di speaker HP karena ada energi midrange, meskipun bass dalam tetap terbatas. Volume output lebih kuat, tetapi limiter menjaga puncak tetap di bawah full scale.
+
+Pengguna yang memakai MIDI Studio mendapat opsi USB/Bluetooth, program change, clock, dan velocity curve. Pengguna yang hanya memakai trigger tidak perlu mengaktifkan MIDI/Bluetooth.
+
+Langkah berikutnya
+------------------
+
+Uji build 0.1.87 di perangkat fisik, ambil screenshot asli, aktifkan privacy URL, dan jalankan closed testing. Setelah stabil, unggah ke production dan pantau Android vitals. Masukan pengguna akan menjadi dasar roadmap berikutnya.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/10-pengumuman-resmi.html
+
+
+========================================================================

@@ -1,0 +1,82 @@
+Judul: AltoDrum: Modul Drum Elektronik Android dengan Trigger ESP32
+Deskripsi: Mengenal AltoDrum, aplikasi drum elektronik Android yang menerima trigger piezo dari ESP32 lewat USB OTG dan memutar audio lewat jack headphone.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: AltoDrum, drum elektronik Android, trigger ESP32, piezo, USB OTG, modul drum, ALTOMEDIA
+
+RINGKASAN
+=========
+AltoDrum adalah aplikasi drum elektronik Android yang bekerja bersama perangkat drum rakitan berbasis ESP32. Piezo pada pad mengirim sinyal ke ESP32, ESP32 mengirim trigger lewat USB OTG, dan aplikasi memutar sampel drum dari HP. Audio keluar dari jack headphone ke ampli atau speaker aktif, bukan lewat USB.
+
+Apa itu AltoDrum?
+-----------------
+
+AltoDrum menggabungkan dua bagian: aplikasi Android untuk memutar suara dan firmware ESP32 untuk membaca piezo. Aplikasi menyediakan 10 kit drum, 12 pad, mixer per pad, efek, pengaturan trigger, MIDI Studio, dan pembaruan aplikasi. Firmware membaca 12 input ADC, mendeteksi puncak pukulan, lalu mengirim paket biner 12 byte melalui serial USB.
+
+Pendekatan ini membuat biaya perangkat lebih rendah: HP menjadi sumber suara dan layar, sementara ESP32 hanya menjadi antarmuka sensor. Pengguna dapat memakai ampli, speaker aktif, atau headphone yang sudah dimiliki. Karena audio tidak melewati USB, kualitas dan latency audio ditentukan oleh HP dan jalur headphone, bukan oleh kecepatan serial ESP32.
+
+Mengapa modul drum elektronik?
+------------------------------
+
+Drum akustik membutuhkan ruang, biaya, dan toleransi suara yang tidak selalu tersedia. Modul drum elektronik memungkinkan latihan dengan volume terkontrol, pilihan suara yang beragam, dan pemetaan pad yang fleksibel. Namun banyak modul komersial mahal dan tertutup. AltoDrum mencoba memberi alternatif yang dapat dirakit, dipelajari, dan dikembangkan sendiri.
+
+Aplikasi ini tidak menggantikan drum akustik profesional. Hasil suara dan respons bergantung pada kualitas piezo, mounting pad, rangkaian proteksi, kestabilan daya USB, dan latency HP. Karena itu dokumentasi menekankan pengujian satu kanal terlebih dahulu dan pengukuran tegangan sebelum semua pad dipasang.
+
+Fitur inti
+----------
+
+- 10 kit drum: Acoustic Rock, Hard Rock, Heavy Metal, Jazz, Pop, Funk, Electronic, Latin, Dangdut, dan Studio Custom.
+- 12 pad: Kick, Snare, Tom 1–3, Floor Tom, Close/Open Hi-Hat, Crash, Ride, Crash 2, dan Splash.
+- Mixer per pad dan efek master, drum, reverb, delay.
+- Trigger Setup untuk threshold, ceiling, sensitivity, curve, dan batas velocity.
+- MIDI Studio untuk MIDI Out/In USB dan Bluetooth, learn, program change, clock, velocity curve, panic, dan monitor.
+- Update APK dari GitHub dengan verifikasi SHA-256.
+
+Fitur-fitur tersebut dijelaskan lebih rinci di artikel fitur dan keunggulan serta panduan setiap fitur.
+
+Cara kerja singkat
+------------------
+
+1. Piezo dipukul dan menghasilkan transient tegangan.
+2. Rangkaian proteksi membatasi tegangan dan membuang muatan sisa.
+3. ADC ESP32 membaca sinyal 12-bit.
+4. Firmware mendeteksi puncak dengan threshold, jendela 3 ms, dan mask 30 ms.
+5. Paket HIT 12 byte dikirim lewat USB serial 921600 baud.
+6. Android mem-parsing paket, menghitung velocity, dan memanggil audio di thread serial.
+7. AudioTrack memutar sampel ke jack headphone.
+8. Ampli/speaker aktif mengeluarkan suara.
+
+Alur teknis lengkap ada di tutorial instalasi dan dokumentasi teknis di paket rilis.
+
+Siapa yang cocok memakai AltoDrum?
+----------------------------------
+
+AltoDrum cocok untuk pengguna yang ingin belajar drum elektronik, bereksperimen dengan piezo dan ESP32, atau membuat modul latihan dengan biaya terkendali. Aplikasi juga cocok untuk pengguna MIDI yang ingin menghubungkan pad ke DAW atau perangkat MIDI lain.
+
+Aplikasi ini bukan untuk anak di bawah 13 tahun tanpa pendampingan, karena melibatkan perakitan elektronik, tegangan piezo, dan volume audio. Pengguna yang tidak nyaman dengan soldering, pengukuran multimeter, atau grounding sebaiknya meminta bantuan teknisi.
+
+Persyaratan
+-----------
+
+- Android 8.0 (API 26) atau lebih baru.
+- HP dengan USB OTG dan kabel data.
+- ESP32 WROOM-32 DevKit V1 dengan firmware AltoDrum v2.
+- 12 piezo (atau 10 piezo fisik; dua input dapat dibiarkan dengan resistor 1M ke GND).
+- Rangkaian proteksi: 10k seri, 1M bleeder, BAT54S/TVS.
+- Jack headphone dan ampli/speaker aktif.
+- Opsional: OTG hub berdaya, periferal MIDI USB/Bluetooth.
+
+Privasi dan keamanan
+--------------------
+
+Aplikasi tidak membuat akun, tidak menampilkan iklan, dan tidak memakai analytics. Pengaturan disimpan lokal. Internet hanya dipakai untuk memeriksa dan mengunduh pembaruan dari GitHub. Detailnya ada di Kebijakan Privasi dan Security Information.
+
+Pada perangkat keras, jangan menyambungkan piezo langsung ke GPIO, jangan memberi 5V ke GPIO, dan selalu ukur tegangan sebelum memberi daya. Tutorial perakitan menekankan satu kanal percobaan dan volume audio rendah.
+
+Kesimpulan
+----------
+
+AltoDrum adalah proyek drum elektronik yang terbuka untuk dipelajari: aplikasi Android, firmware ESP32, protokol USB serial, dan dokumentasi perakitan tersedia dalam satu paket. Untuk hasil terbaik, uji perangkat fisik, gunakan proteksi piezo yang benar, dan sesuaikan trigger dengan karakter pad Anda.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/01-pengenalan-alto-drum.html

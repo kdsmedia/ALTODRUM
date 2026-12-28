@@ -1,0 +1,70 @@
+Judul: Pengumuman Resmi Rilis AltoDrum 0.1.87
+Deskripsi: Pengumuman resmi AltoDrum 0.1.87: trigger USB lebih responsif, kick lebih terdengar, volume output, splash, MIDI Studio, dan tutorial wiring.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: rilis AltoDrum, 0.1.87, pengumuman, drum elektronik Android, ESP32
+
+RINGKASAN
+=========
+ALTOMEDIA INDONESIA mengumumkan AltoDrum 0.1.87, pembaruan yang berfokus pada respons trigger, karakter kick, volume output, dan pengalaman bermain.
+
+Ringkasan rilis
+---------------
+
+AltoDrum 0.1.87 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.
+
+Fitur yang disorot
+------------------
+
+- 10 kit, 12 pad, mixer, efek, trigger setup.
+- MIDI Studio USB/Bluetooth.
+- Splash video 5 detik full-screen.
+- Update APK dengan SHA-256.
+- Tidak ada iklan/akun/analytics.
+
+Cara mendapatkan
+----------------
+
+APK tersedia di paket rilis/Play Store setelah publikasi. AAB disiapkan untuk Play Console. Baca tutorial instalasi dan wiring sebelum memasang hardware.
+
+Dukungan
+--------
+
+Email: altomediaindonesia@gmail.com. Sertakan versi, HP, Android, board/firmware, dan langkah reproduksi. Jangan kirim password/keystore.
+
+Batasan
+-------
+
+Build ini belum diuji pada semua HP/ESP32. Uji perangkat fisik dan closed testing tetap diperlukan. Audio tidak lewat USB; gunakan jack headphone. Perakitan hardware adalah tanggung jawab pengguna.
+
+Ajakan
+------
+
+Unduh, uji satu pad, ukur tegangan, lalu mainkan. Masukan dari pengguna akan membantu rilis berikutnya.
+
+Detail teknis rilis
+-------------------
+
+Pada jalur trigger, callback USB memanggil audio langsung di thread serial; hanya update visual yang di-post ke UI. Buffer audio 192 frame mengurangi waktu tunggu blok. AudioTrack tetap memakai mode low-latency dan output mono ke rute media aktif, termasuk jack headphone.
+
+Kick memakai band-pass 90–300 Hz, body 120–165 Hz, punch 200–255 Hz, click pendek, dan sub 48–90 Hz. Level kick dinaikkan 30% sebelum limiter. Output memakai makeup gain 4× dan tanh untuk menjaga puncak di bawah full scale.
+
+Verifikasi unduhan
+------------------
+
+APK 0.1.87 memiliki SHA-256 52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b. AAB memiliki SHA-256 d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe. Periksa checksum sebelum memasang/mengunggah.
+
+Dampak bagi pengguna
+--------------------
+
+Pengguna akan merasakan trigger yang lebih responsif karena audio tidak menunggu UI. Kick lebih terdengar di speaker HP karena ada energi midrange, meskipun bass dalam tetap terbatas. Volume output lebih kuat, tetapi limiter menjaga puncak tetap di bawah full scale.
+
+Pengguna yang memakai MIDI Studio mendapat opsi USB/Bluetooth, program change, clock, dan velocity curve. Pengguna yang hanya memakai trigger tidak perlu mengaktifkan MIDI/Bluetooth.
+
+Langkah berikutnya
+------------------
+
+Uji build 0.1.87 di perangkat fisik, ambil screenshot asli, aktifkan privacy URL, dan jalankan closed testing. Setelah stabil, unggah ke production dan pantau Android vitals. Masukan pengguna akan menjadi dasar roadmap berikutnya.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/10-pengumuman-resmi.html

@@ -1,0 +1,84 @@
+Judul: Troubleshooting AltoDrum: Solusi Masalah Umum
+Deskripsi: Solusi masalah AltoDrum: ESP32 tidak terdeteksi, tidak ada suara, delay, kick kecil, double-hit, ADC2, update, dan MIDI.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: troubleshooting AltoDrum, ESP32 tidak terdeteksi, audio tidak keluar, delay, double hit
+
+RINGKASAN
+=========
+Sebagian besar masalah berasal dari kabel/daya, wiring piezo, atau pengaturan trigger. Ikuti urutan dari yang paling sederhana.
+
+ESP32 tidak ditemukan
+---------------------
+
+Gunakan kabel data, bukan charger-only. Aktifkan OTG. Cek driver CP210x/CH340. Coba hub berdaya dan port lain. Jika tetap gagal, cek board di komputer.
+
+Terhubung tetapi tidak ada pukulan
+----------------------------------
+
+Pastikan firmware v2, baud 921600, pin sesuai tabel, piezo menghasilkan sinyal, dan 1M/10k/dioda benar. Ukur piezo dengan multimeter AC/oscilloscope. Threshold firmware mungkin terlalu tinggi.
+
+Tidak ada suara
+---------------
+
+Audio harus dari jack headphone ke ampli, bukan USB. Cek volume media, fader KICK/MASTER, power, dan kabel audio. Coba headphone langsung.
+
+Delay
+-----
+
+Build 0.1.87 memutar audio di thread serial dan buffer 192 frame. Delay aktual tergantung HP. Tutup aplikasi berat, gunakan mode audio normal, dan uji dengan headphone. Jika masih, catat latency dan perangkat.
+
+Kick kecil
+----------
+
+Speaker HP tidak mampu sub-bass. Naikkan fader KICK/MASTER; gunakan headphone/ampli. Kick 0.1.87 sudah diberi midrange dan level +30%.
+
+Double-hit
+----------
+
+Naikkan `mask_us` firmware 40000–60000, tambah busa/damping, dan pastikan piezo tidak memantul.
+
+Pukulan palsu
+-------------
+
+Pasang 1M di input kosong, pendekkan kabel, gunakan shielded/twisted, perbaiki grounding, naikkan threshold, jauhkan dari dimmer/motor/charger murah.
+
+ADC2 tidak membaca
+------------------
+
+WiFi/BT harus mati. Firmware tidak menyalakan WiFi/BT. Jangan menambahkan `WiFi.begin()`/`btStart()`. Pindahkan sensor ke ADC1 jika perlu.
+
+Update gagal
+------------
+
+Cek internet, izin sumber tidak dikenal, URL GitHub, dan SHA-256. Jangan pasang APK dari sumber tidak resmi. Jika tetap gagal, unduh APK resmi secara manual.
+
+MIDI tidak bekerja
+------------------
+
+Cek izin Bluetooth, periferal MIDI, channel, note, dan port. Coba USB MIDI. Perilaku MIDI hardware perlu diuji pada perangkat Anda.
+
+ESP32 reset saat dipukul
+------------------------
+
+Lonjakan piezo mengganggu suplai/GPIO. Periksa clamp/grounding, gunakan TVS, dan OTG hub berdaya. Pastikan tidak ada short 3V3-GND.
+
+Urutan diagnosis yang efisien
+-----------------------------
+
+Mulai dari daya dan kabel: apakah ESP32 menyala, apakah kabel data, apakah OTG aktif. Lalu cek status firmware di aplikasi. Setelah itu cek satu kanal piezo dengan peak yang terlihat. Baru setelah itu cek audio (headphone/ampli) dan pengaturan mixer.
+
+Jangan mengubah firmware dan aplikasi sekaligus. Catat satu variabel per percobaan agar penyebabnya jelas.
+
+Kapan menghubungi dukungan
+--------------------------
+
+Hubungi {EMAIL} jika sudah mencoba kabel/OTG/hub berdaya, firmware v2, dan satu kanal piezo masih tidak terbaca. Sertakan versi aplikasi, HP/Android, board, foto wiring, dan logcat. Jangan kirim password/keystore.
+
+Pencegahan
+----------
+
+Gunakan kabel pendek/twisted, grounding satu titik, proteksi TVS, dan mounting piezo yang kencang. Uji setelah mengganti komponen. Hindari charger murah/dimmer di dekat kabel sinyal.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/09-troubleshooting.html

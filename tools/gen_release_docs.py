@@ -92,7 +92,7 @@ PAKET RILIS APLIKASI/
 ├── 05_TECHNICAL/           Arsitektur, API, database, server, security, compatibility
 ├── 06_PLAY_CONSOLE/        Jawaban dan checklist Play Console
 ├── 07_TUTORIAL_PUBLIKASI/  Tutorial PDF/DOCX/HTML + ilustrasi
-├── 08_WEBSITE/             10 artikel, halaman legal, CSS, sitemap, robots, SEO
+├── 08_WEBSITE/             10 artikel HTML + 10 TXT, halaman legal, CSS, sitemap, robots, SEO
 ├── 09_UPDATE_MAINTENANCE/  Version history, changelog, prosedur update
 └── 10_BACKUP/              Backup source, aset, konfigurasi, restore, checksum
 ```
@@ -187,7 +187,7 @@ Status per {DATE}. Tanda “Selesai dengan catatan” berarti file sudah dibuat 
 | Testing/QC | Selesai dengan catatan | Unit 17 pass, firmware tests pass, SYNC OK, APK/AAB manifest verified; **uji HP/ESP32 fisik belum** |
 | Play Console | Selesai dengan catatan | `06_PLAY_CONSOLE/` berisi jawaban; akun Play Console tidak diakses |
 | Tutorial publikasi | Selesai dengan catatan | PDF/DOCX/HTML 22 langkah + ilustrasi; bukan screenshot akun |
-| Artikel website/blog | Selesai | 10 artikel long-form di `08_WEBSITE/articles/` |
+| Artikel website/blog | Selesai | 10 artikel HTML di `08_WEBSITE/articles/`; 10 TXT + gabungan di `08_WEBSITE/artikel_txt/` |
 | Halaman legal HTML | Selesai | Privacy, Terms, Disclaimer, About, Contact, FAQ, Copyright, Data Deletion, Security, Cookie |
 | SEO | Selesai | `08_WEBSITE/SEO_PLAN.md`, sitemap, robots, metadata, schema, OG |
 | Update/maintenance | Selesai | `09_UPDATE_MAINTENANCE/` |
@@ -233,7 +233,7 @@ Dijalankan pada {DATE}.
 | Feature graphic 1024×500 | Lulus |
 | Screenshot | Ada 6 gambar 1920×1080; **mockup**, bukan capture |
 | Dokumen legal | Ada dan terisi |
-| Artikel website | Ada 10 artikel |
+| Artikel website | Ada 10 artikel HTML + 10 TXT siap copas |
 | Halaman HTML | Ada; link internal diperiksa |
 | PDF tutorial | Ada; dibuat dari HTML |
 | DOCX tutorial | Ada; dapat dibuka |

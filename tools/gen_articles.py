@@ -1,4 +1,6 @@
 from pathlib import Path
+from html.parser import HTMLParser
+import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from site_common import WEB, SITE, DEV, EMAIL, DATE, VER, write_css, render, article_schema
@@ -500,6 +502,120 @@ for _a in ARTICLES:
         _a["sections"].extend(EXTRA[_a["slug"]])
 
 
+class _ArticleText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.lists = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("p", "h2", "h3", "h4", "div", "section", "br"):
+            self.parts.append("\n")
+        elif tag in ("ul", "ol"):
+            self.parts.append("\n")
+            self.lists.append([tag, 0])
+        elif tag == "li":
+            if self.lists and self.lists[-1][0] == "ul":
+                prefix = "- "
+            else:
+                if self.lists:
+                    self.lists[-1][1] += 1
+                prefix = f"{self.lists[-1][1]}. " if self.lists else "- "
+            self.parts.append("\n" + prefix)
+        elif tag == "a":
+            self.links.append(dict(attrs).get("href", ""))
+
+    def handle_endtag(self, tag):
+        if tag in ("p", "h2", "h3", "h4", "div", "li"):
+            self.parts.append("\n")
+        elif tag in ("ul", "ol"):
+            if self.lists:
+                self.lists.pop()
+            self.parts.append("\n")
+        elif tag == "a" and self.links:
+            href = self.links.pop()
+            if href.startswith("http") and not href.startswith(SITE):
+                self.parts.append(f" ({href})")
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def html_to_text(fragment):
+    parser = _ArticleText()
+    parser.feed(fragment)
+    text = "".join(parser.parts).replace("\xa0", " ")
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r" *\n *", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    text = re.sub(r"\n\n(?=(?:- |\d+\. ))", "\n", text)
+    return text.strip()
+
+
+BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
+         "Agustus", "September", "Oktober", "November", "Desember"]
+
+
+def tanggal_indonesia(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {BULAN[int(m) - 1]} {y}"
+
+
+def article_text(a):
+    tanggal = tanggal_indonesia(DATE)
+    lines = [
+        f"Judul: {a['title']}",
+        f"Deskripsi: {a['desc']}",
+        f"Tanggal: {tanggal}",
+        f"Penulis: {DEV}",
+        f"Versi: AltoDrum {VER}",
+        f"Kata kunci: {a['keywords']}",
+        "",
+        "RINGKASAN",
+        "=" * 9,
+        a["lead"],
+        "",
+    ]
+    for heading, paras in a["sections"]:
+        lines.extend([heading, "-" * len(heading), ""])
+        for para in paras:
+            lines.extend([html_to_text(para), ""])
+    lines.extend([
+        f"Sumber: {SITE}articles/{a['slug']}.html",
+        "",
+    ])
+    return "\n".join(lines).strip() + "\n"
+
+
+def write_article_txt():
+    out = WEB / "artikel_txt"
+    out.mkdir(parents=True, exist_ok=True)
+    combined = [
+        "ARTIKEL BLOG ALTODRUM",
+        "=" * 22,
+        f"Versi {VER} — {tanggal_indonesia(DATE)}",
+        f"{len(ARTICLES)} artikel siap copas.",
+        "",
+    ]
+    for a in ARTICLES:
+        text = article_text(a)
+        (out / f"{a['slug']}.txt").write_text(text, encoding="utf-8")
+        combined.extend([text, "\n" + "=" * 72 + "\n"])
+    (out / "SEMUA_ARTIKEL.txt").write_text("\n".join(combined).strip() + "\n", encoding="utf-8")
+    (out / "README.txt").write_text(
+        "ARTIKEL BLOG ALTODRUM — VERSI TXT\n"
+        "================================\n\n"
+        f"{len(ARTICLES)} artikel siap copas ke blog.\n\n"
+        "File:\n"
+        + "\n".join(f"- {a['slug']}.txt — {a['title']}" for a in ARTICLES)
+        + "\n\nSEMUA_ARTIKEL.txt = gabungan semua artikel.\n"
+        "HTML di ../articles/ tetap dipakai untuk website; folder ini untuk isi blog.\n",
+        encoding="utf-8",
+    )
+    print(f"wrote {len(ARTICLES)} artikel TXT + gabungan")
+
+
 def article_html(a, base="../"):
     sections = []
     for h2, paras in a["sections"]:
@@ -534,6 +650,7 @@ def main():
         body = article_html(a)
         extra = article_schema(a["seo"], a["desc"], "articles/" + a["slug"] + ".html", a["image"])
         render("articles/" + a["slug"] + ".html", a["seo"] + " | AltoDrum", a["desc"], a["keywords"], body, base="../", ogtype="article", image="assets/images/" + a["image"], imagealt=a["imagealt"], extra=extra)
+    write_article_txt()
     print("articles done")
 
 

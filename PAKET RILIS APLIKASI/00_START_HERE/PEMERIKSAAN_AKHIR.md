@@ -18,7 +18,7 @@ Dijalankan pada 28 Desember 2026.
 | Feature graphic 1024×500 | Lulus |
 | Screenshot | Ada 6 gambar 1920×1080; **mockup**, bukan capture |
 | Dokumen legal | Ada dan terisi |
-| Artikel website | Ada 10 artikel |
+| Artikel website | Ada 10 artikel HTML + 10 TXT siap copas |
 | Halaman HTML | Ada; link internal diperiksa |
 | PDF tutorial | Ada; dibuat dari HTML |
 | DOCX tutorial | Ada; dapat dibuka |

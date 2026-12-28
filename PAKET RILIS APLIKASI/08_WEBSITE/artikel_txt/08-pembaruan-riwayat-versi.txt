@@ -1,0 +1,76 @@
+Judul: Pembaruan dan Riwayat Versi AltoDrum
+Deskripsi: Riwayat versi AltoDrum, perubahan 0.1.87, cara update APK, verifikasi SHA-256, dan kompatibilitas.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: update AltoDrum, riwayat versi, changelog, 0.1.87, SHA-256
+
+RINGKASAN
+=========
+AltoDrum 0.1.87 adalah build terbaru dalam paket ini. Pembaruan berfokus pada latency trigger, karakter kick, volume output, splash video, dan MIDI Studio.
+
+Perubahan 0.1.87
+----------------
+
+- HIT USB diproses langsung di thread serial; audio tidak menunggu UI.
+- Buffer audio 192 frame; latency lebih rendah.
+- Kick band-pass 90–300 Hz, body 100–180 Hz, punch, click, level +30%.
+- Output drum 4× + soft limiter.
+- Splash video memenuhi layar.
+- MIDI Studio USB/Bluetooth, program change, clock, velocity curve.
+- Tutorial wiring piezo/BAT54S dikoreksi.
+
+Riwayat ringkas
+---------------
+
+VersiFokus0.1.87Latency, kick, volume, splash, MIDI0.1.83Kick band-pass/body0.1.82Volume output0.1.81Kick lebih bass0.1.80Full-screen splash
+
+Cara update
+-----------
+
+Buka PENGATURAN → Periksa Pembaruan. Aplikasi membandingkan `version_code`, menampilkan changelog, mengunduh APK, memverifikasi SHA-256, lalu membuka pemasang. Pengguna harus mengizinkan sumber tidak dikenal.
+
+Jangan memasang APK dari sumber tidak resmi. Jika update gagal, periksa internet, izin, dan URL GitHub.
+
+Version code
+------------
+
+CI memakai nomor build untuk versionCode/versionName. Jangan menurunkan versionCode. AAB/APK harus memakai nomor yang sama. Play Store menolak versionCode yang sudah dipakai.
+
+Kompatibilitas
+--------------
+
+Minimum Android 8.0 (API 26), target 36. USB host wajib. Audio via jack headphone. Perangkat MIDI opsional. Uji perangkat fisik sebelum rilis.
+
+Checksum
+--------
+
+APK 0.1.87: 52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b. AAB: d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe.
+
+Dampak perubahan ke pengguna
+----------------------------
+
+Perubahan latency paling terasa saat bermain cepat: audio tidak lagi menunggu antrean UI. Perubahan kick membuat suara lebih jelas di speaker HP, tetapi pengguna yang menginginkan sub-bass dalam tetap disarankan memakai headphone/ampli. Volume output yang lebih tinggi juga berarti pengguna perlu menurunkan volume awal agar tidak terkejut.
+
+Pengguna yang menyimpan pengaturan trigger/mixer tidak perlu mengatur ulang setelah update normal. Namun, jika melakukan clear data/uninstall, pengaturan akan hilang. Catat nilai penting sebelum melakukan reset.
+
+Kompatibilitas firmware
+-----------------------
+
+Protokol tetap v1 dan firmware v2. Aplikasi 0.1.87 tetap memakai 12 sensor, baud 921600, dan pin yang sama. Jika firmware diubah, jalankan tools/check_esp32_sync.py dan uji ulang semua pad. Jangan mencampur firmware lama dengan aplikasi yang mengharapkan field baru tanpa dokumentasi.
+
+Cara memeriksa versi terpasang
+------------------------------
+
+Buka PENGATURAN → Versi Aplikasi. Versi yang benar untuk paket ini adalah 0.1.87 (build 87). Di Play Store, buka halaman aplikasi → Tentang aplikasi/versi. Di APK, gunakan adb shell dumpsys package com.altomedia.altodrum.
+
+Jika versi berbeda, jangan memaksa memasang APK dari sumber tidak resmi. Periksa checksum APK dan pastikan package name sama.
+
+Rencana pembaruan
+-----------------
+
+Pembaruan berikutnya harus menaikkan versionCode, menguji di perangkat fisik, memperbarui changelog, dan mengunggah AAB baru. Perubahan protokol/pin harus disertai pembaruan firmware, aplikasi, dan tools/check_esp32_sync.py.
+
+Jika ada perubahan permission/data practice, privacy policy dan Data safety harus diperbarui sebelum rilis.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/08-pembaruan-riwayat-versi.html

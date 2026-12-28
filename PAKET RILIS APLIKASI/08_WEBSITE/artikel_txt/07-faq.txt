@@ -1,0 +1,88 @@
+Judul: FAQ AltoDrum: Pertanyaan yang Sering Diajukan
+Deskripsi: Jawaban pertanyaan umum AltoDrum: baterai, USB OTG, audio, latency, firmware, kit, MIDI, update, dan keamanan.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: FAQ AltoDrum, apakah perlu baterai, USB OTG, latency, firmware ESP32
+
+RINGKASAN
+=========
+Berikut pertanyaan yang paling sering muncul saat memasang dan memakai AltoDrum.
+
+Apakah ESP32 memerlukan baterai?
+--------------------------------
+
+Tidak. ESP32 DevKit V1 mendapat daya dari USB OTG HP. Baterai hanya diperlukan jika ingin standalone tanpa HP; untuk AltoDrum tidak perlu. Jika HP membatasi arus, gunakan OTG hub berdaya.
+
+Apakah audio lewat USB?
+-----------------------
+
+Tidak. USB hanya untuk trigger serial dan daya. Audio keluar dari jack headphone HP ke ampli/speaker aktif.
+
+Apakah harus punya 12 piezo?
+----------------------------
+
+Firmware mendukung 12 input. Jika hanya punya 10 piezo fisik, input Crash 2/Splash dapat dibiarkan dengan 1M ke GND. Aplikasi tetap menampilkan 12 pad.
+
+Kenapa kick kecil?
+------------------
+
+Speaker HP tidak mampu sub-bass. Build 0.1.87 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli.
+
+Kenapa ada delay?
+-----------------
+
+Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.87 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP.
+
+Kenapa ESP32 tidak terdeteksi?
+------------------------------
+
+Kabel charger-only, OTG tidak aktif, driver USB serial, atau daya kurang. Coba kabel data, OTG hub berdaya, dan port lain.
+
+Apakah perlu WiFi/Bluetooth?
+----------------------------
+
+Tidak untuk trigger. Firmware tidak menyalakan WiFi/BT karena ADC2 dipakai. Bluetooth hanya untuk MIDI Studio jika diaktifkan.
+
+Apakah ada iklan/akun?
+----------------------
+
+Tidak ada iklan, akun, analytics, atau server data. Pengaturan lokal.
+
+Apakah data saya dikirim?
+-------------------------
+
+Tidak ke ALTOMEDIA. Update memakai GitHub; GitHub dapat mencatat IP. Lihat Privacy Policy.
+
+Bagaimana update?
+-----------------
+
+PENGATURAN → Periksa Pembaruan. APK diunduh dari GitHub dan diverifikasi SHA-256. Izinkan sumber tidak dikenal untuk pemasang.
+
+Apakah MIDI didukung?
+---------------------
+
+Ya, MIDI Out/In USB & Bluetooth, learn, program change, clock, velocity curve. Perilaku hardware perlu diuji pada periferal Anda.
+
+Apakah aman untuk anak?
+-----------------------
+
+Aplikasi tidak dirancang untuk anak di bawah 13 tanpa pendampingan. Perakitan elektronik dan volume audio memerlukan pengawasan orang dewasa.
+
+Pertanyaan hardware tambahan
+----------------------------
+
+Apakah bisa memakai 10 piezo? Bisa. Firmware tetap memindai 12 input; dua input kosong diberi 1M ke GND. Pad yang tidak terpasang tidak akan berbunyi.
+
+Apakah piezo perlu polaritas? Untuk sensor, polaritas tidak kritis. Yang penting satu kabel ke keramik dan satu ke kuningan; jangan kedua kabel ke sisi yang sama.
+
+Apakah perlu resistor 1M di semua input? Ya, terutama GPIO 34/35/36/39 yang tidak punya pull-down internal. Input kosong juga perlu 1M agar tidak mengambang.
+
+Pertanyaan update dan dukungan
+------------------------------
+
+Apakah update otomatis? Tidak. Aplikasi memeriksa versi dan menampilkan dialog; pengguna harus menyetujui unduhan dan instalasi.
+
+Apakah data hilang saat update? Update APK normalnya mempertahankan data aplikasi. Tetap lakukan backup pengaturan penting secara manual. Clear data/uninstall akan menghapus pengaturan.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/07-faq.html

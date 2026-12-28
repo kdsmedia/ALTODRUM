@@ -20,7 +20,7 @@ Status per 28 Desember 2026. Tanda “Selesai dengan catatan” berarti file sud
 | Testing/QC | Selesai dengan catatan | Unit 17 pass, firmware tests pass, SYNC OK, APK/AAB manifest verified; **uji HP/ESP32 fisik belum** |
 | Play Console | Selesai dengan catatan | `06_PLAY_CONSOLE/` berisi jawaban; akun Play Console tidak diakses |
 | Tutorial publikasi | Selesai dengan catatan | PDF/DOCX/HTML 22 langkah + ilustrasi; bukan screenshot akun |
-| Artikel website/blog | Selesai | 10 artikel long-form di `08_WEBSITE/articles/` |
+| Artikel website/blog | Selesai | 10 artikel HTML di `08_WEBSITE/articles/`; 10 TXT + gabungan di `08_WEBSITE/artikel_txt/` |
 | Halaman legal HTML | Selesai | Privacy, Terms, Disclaimer, About, Contact, FAQ, Copyright, Data Deletion, Security, Cookie |
 | SEO | Selesai | `08_WEBSITE/SEO_PLAN.md`, sitemap, robots, metadata, schema, OG |
 | Update/maintenance | Selesai | `09_UPDATE_MAINTENANCE/` |

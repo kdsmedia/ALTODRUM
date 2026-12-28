@@ -1,0 +1,75 @@
+Judul: Tutorial Instalasi APK dan Firmware ESP32 AltoDrum
+Deskripsi: Langkah instalasi APK AltoDrum, upload firmware ESP32, wiring piezo yang aman, kalibrasi, dan uji pertama.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: instalasi AltoDrum, firmware ESP32, wiring piezo, upload firmware, USB OTG
+
+RINGKASAN
+=========
+Instalasi terdiri dari dua bagian: APK di HP dan firmware di ESP32. Jangan melewati pengujian hardware. Tutorial ini merangkum langkah minimum yang aman; detail wiring ada di TUTORIAL_ESP32_PIEZO.txt.
+
+1. Pasang APK
+-------------
+
+Salin APK ke HP atau gunakan ADB. Aktifkan izin instal dari sumber tidak dikenal untuk aplikasi pemasang. Buka APK, pilih Instal, lalu buka AltoDrum. Pastikan versi 0.1.87/87. Jika muncul peringatan Play Protect, periksa sumber file; gunakan APK dari paket resmi.
+
+2. Upload firmware
+------------------
+
+Firmware v2 ada di ALTOMEDIA/firmware/AltoDrum-esp32.bin. Cara termudah: flash binary gabungan di alamat 0x0 memakai esptool. Alternatif: build dari source dengan PlatformIO. Tutup serial monitor sebelum membuka aplikasi; dua program tidak boleh membaca port yang sama.
+
+esptool.py --chip esp32 --port COM5 --baud 921600 write_flash 0x0 AltoDrum-esp32.bin
+
+3. Wiring piezo
+---------------
+
+Gunakan 10k seri, 1M bleeder, dan BAT54S/TVS. Piezo tidak boleh langsung ke GPIO. Solder satu kabel ke lapisan keramik dan satu ke piringan kuningan; jangan kedua kabel ke sisi yang sama. BAT54S standar: pin 1 GND, pin 2 3V3, pin 3 sinyal/GPIO. Periksa datasheet.
+
+Semua piezo negatif dan 1M ke GND. Katoda clamp positif ke 3V3; anoda clamp negatif ke GND. Jangan memberi 5V ke GPIO. Uji short 3V3-GND sebelum daya.
+
+4. Pin
+------
+
+Kick 32, Snare 33, Tom 1 34, Tom 2 35, Tom 3 36, Floor Tom 39, Hi-Hat 1 25, Hi-Hat 2 26, Crash 27, Ride 14, Crash 2 13, Splash 4. GPIO 34/35/36/39 input-only; 25/26/27/14/13/4 ADC2; WiFi/BT harus mati.
+
+5. Kalibrasi
+------------
+
+Buka TRIGGER SETUP. Diamkan pad untuk noise floor. Pukul pelan/sedang/keras. Set threshold di atas noise, ceiling mendekati peak terkeras, sensitivity/curve sesuai dinamika. Uji crosstalk dan double-hit.
+
+6. Uji pertama
+--------------
+
+Mulai volume rendah. Hubungkan USB OTG, izinkan akses, sambungkan jack headphone ke ampli. Pukul satu pad. Cek status firmware v2 dan velocity. Jika tidak ada data, lihat troubleshooting.
+
+7. Keamanan
+-----------
+
+Jangan menyentuh rangkaian saat daya terhubung. Jangan memberi 5V ke GPIO. Gunakan TVS/Zener 3.3V untuk margin. Jika ragu, minta bantuan teknisi dan ukur dengan osiloskop.
+
+Checklist
+---------
+
+- APK 0.1.87 terpasang.
+- Firmware v2 terpasang.
+- 3V3-GND tidak short.
+- Semua 1M/10k/dioda benar.
+- Tegangan GPIO ≤3.3V.
+- Status firmware v2.
+- 12 pad merespons.
+- Tidak ada double-hit/crosstalk berlebihan.
+
+Kesalahan wiring yang sering terjadi
+------------------------------------
+
+Kesalahan paling umum adalah menyolder kedua kabel piezo ke sisi kuningan yang sama, memberi 5V ke GPIO, atau membalik dioda clamp. Gejalanya bisa berupa tidak ada sinyal, sinyal selalu 4095, atau ESP32 reset. Periksa dengan multimeter mode dioda dan pastikan tidak ada short antara 3V3, GPIO, dan GND.
+
+Kesalahan lain adalah memasang 1M pada sisi yang salah atau melupakan resistor seri 10k. Tanpa 10k, transient piezo dapat membebani GPIO. Tanpa 1M, input dapat mengambang dan memicu pukulan palsu. Uji satu kanal sebelum memasang 12 kanal.
+
+Urutan uji yang disarankan
+--------------------------
+
+Uji rangkaian tanpa piezo terpasang: pastikan GPIO membaca nilai rendah stabil. Pasang piezo, pukul pelan, dan lihat peak. Jika peak terlalu tinggi, tambahkan pembagi/TVS. Jika terlalu rendah, periksa mounting dan nilai komponen. Setelah satu kanal stabil, pasang kanal lain satu per satu.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/05-tutorial-instalasi.html

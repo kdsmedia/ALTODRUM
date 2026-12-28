@@ -1,0 +1,73 @@
+Judul: Cara Menggunakan AltoDrum dari Instalasi sampai Bermain
+Deskripsi: Panduan menggunakan AltoDrum: instal APK, hubungkan ESP32 USB OTG, atur audio jack headphone, mainkan pad, mixer, trigger, dan MIDI.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: cara menggunakan AltoDrum, instal AltoDrum, USB OTG ESP32, drum Android, mixer drum
+
+RINGKASAN
+=========
+Panduan ini mengikuti alur pemakaian nyata: siapkan HP dan ESP32, pasang APK, sambungkan USB OTG, atur audio, mainkan pad, lalu sesuaikan mixer dan trigger. Langkah hardware yang lebih rinci ada di artikel instalasi.
+
+Persiapan
+---------
+
+Siapkan HP Android 8.0+, kabel USB OTG data, ESP32 dengan firmware v2, rangkaian piezo yang sudah diuji, dan ampli/speaker aktif. Pastikan volume HP rendah sebelum mencolokkan audio. Jika HP membatasi arus OTG, siapkan hub berdaya.
+
+Jangan menyalakan ampli pada volume tinggi saat pengujian pertama. Piezo dapat menghasilkan transient; kesalahan wiring dapat merusak GPIO. Uji satu kanal lebih dulu.
+
+Instal aplikasi
+---------------
+
+Pasang APK dari paket rilis atau Play Store (jika sudah tersedia). Aktifkan izin instal dari sumber tidak dikenal hanya untuk aplikasi pemasang/berkas. Setelah terpasang, buka AltoDrum. Video splash 5 detik akan tampil, lalu layar drum.
+
+Jika memakai ADB: adb install -r AltoDrum-0.1.87.apk. Versi yang benar adalah 0.1.87/87.
+
+Hubungkan ESP32
+---------------
+
+Hubungkan HP ke ESP32 memakai OTG adapter dan kabel data. Aplikasi akan meminta izin USB; pilih Izinkan. Status yang benar: Terhubung (USB OTG) • firmware v2. ESP32 mendapat daya dari USB OTG; tidak perlu baterai.
+
+Jika status tidak muncul, periksa kabel data, OTG, driver USB serial, dan daya. Coba hub berdaya jika ESP32 reset.
+
+Atur audio
+----------
+
+Sambungkan jack headphone HP ke input ampli/speaker aktif. Audio tidak lewat USB. Naikkan volume HP dan ampli perlahan. Jika memakai speaker HP, kick sudah diberi midrange, tetapi bass dalam tetap terbatas secara fisik.
+
+Mainkan pad
+-----------
+
+Pukul Kick, Snare, Tom, Hi-Hat, Crash, dan Ride. Perhatikan velocity dan grafik. Pukulan pelan harus menghasilkan velocity rendah, pukulan keras mendekati 127. Jika semua 127, turunkan sensitivity atau naikkan ceiling. Jika terlalu kecil, naikkan sensitivity atau turunkan ceiling.
+
+Mixer dan efek
+--------------
+
+Buka MIXER untuk mengatur volume per pad. Buka EFEK untuk master/drum/reverb/delay. Perubahan langsung terdengar. Jangan menaikkan semua fader ke 100% jika output sudah mendekati limiter; sesuaikan bertahap.
+
+Trigger Setup
+-------------
+
+Buka TRIGGER SETUP, pilih pad, dan atur threshold/ceiling/sensitivity/curve. Diamkan pad untuk melihat noise floor. Pukul pelan, sedang, keras; catat peak. Set threshold di atas noise, ceiling mendekati peak terkeras. Uji crosstalk: pukul satu pad, pastikan pad lain tidak ikut.
+
+MIDI Studio
+-----------
+
+Jika memakai MIDI, buka MIDI STUDIO, aktifkan MIDI Out/In, pilih port USB/Bluetooth, atur channel, note, clock, dan velocity curve. Gunakan learn untuk memetakan note. Jika tidak memakai MIDI, biarkan nonaktif.
+
+Pengaturan dan update
+---------------------
+
+Menu PENGATURAN berisi Tentang, Versi, Periksa Pembaruan, Hubungi Admin, Beri Rating, dan Disclaimer. Periksa Pembaruan membandingkan `version.json`; unduhan diverifikasi SHA-256. Jangan pasang APK dari sumber tidak resmi.
+
+Tips
+----
+
+- Mulai volume rendah.
+- Uji satu pad sebelum 12 pad.
+- Gunakan kabel pendek/twisted untuk piezo.
+- Hindari ground loop.
+- Catat pengaturan yang cocok per pad.
+- Uji ulang setelah mengganti piezo/mounting.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/04-cara-menggunakan.html

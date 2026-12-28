@@ -10,7 +10,7 @@ PAKET RILIS APLIKASI/
 ├── 05_TECHNICAL/           Arsitektur, API, database, server, security, compatibility
 ├── 06_PLAY_CONSOLE/        Jawaban dan checklist Play Console
 ├── 07_TUTORIAL_PUBLIKASI/  Tutorial PDF/DOCX/HTML + ilustrasi
-├── 08_WEBSITE/             10 artikel, halaman legal, CSS, sitemap, robots, SEO
+├── 08_WEBSITE/             10 artikel HTML + 10 TXT, halaman legal, CSS, sitemap, robots, SEO
 ├── 09_UPDATE_MAINTENANCE/  Version history, changelog, prosedur update
 └── 10_BACKUP/              Backup source, aset, konfigurasi, restore, checksum
 ```

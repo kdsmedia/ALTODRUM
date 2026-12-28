@@ -1,0 +1,64 @@
+Judul: Fitur dan Keunggulan AltoDrum
+Deskripsi: 10 kit drum, 12 pad, mixer, efek, trigger setup, MIDI Studio, update SHA-256, dan privasi lokal dalam satu aplikasi drum Android.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: fitur AltoDrum, 10 drum kit, mixer drum, trigger setup, MIDI Studio, drum Android
+
+RINGKASAN
+=========
+AltoDrum tidak hanya memutar satu suara drum. Aplikasi ini menyediakan kit, mixer, efek, pengaturan trigger, MIDI, dan pembaruan. Berikut fitur yang benar-benar ada di build 0.1.87 dan penjelasan kegunaannya.
+
+10 drum kit
+-----------
+
+Kit yang tersedia: Acoustic Rock, Hard Rock, Heavy Metal, Jazz, Pop, Funk, Electronic, Latin, Dangdut, dan Studio Custom. Setiap kit memiliki sampel dan warna visual sendiri. Pengguna dapat berpindah kit tanpa mengubah pengaturan trigger atau mixer secara keseluruhan.
+
+Kit bukan sekadar nama; karakter sampel berbeda. Acoustic Rock cocok untuk latihan umum, Heavy Metal untuk kick/snare yang lebih tegas, Jazz untuk dinamika yang lebih ringan, dan Electronic untuk suara sintetis. Studio Custom memberi ruang eksperimen.
+
+12 pad dan pemetaan
+-------------------
+
+Pad yang dipetakan: Kick, Snare, Tom 1, Tom 2, Tom 3, Floor Tom, Close Hi-Hat, Open Hi-Hat, Crash, Ride, Crash 2, dan Splash. Firmware memakai 12 input ADC; aplikasi memetakan ID sensor ke pad dan sampel.
+
+Jika hanya memiliki 10 piezo fisik, input Crash 2 dan Splash dapat dibiarkan dengan resistor 1M ke GND. Aplikasi tetap menampilkan 12 pad; dua pad tidak akan berbunyi sampai piezo dipasang.
+
+Mixer dan efek
+--------------
+
+Mixer mengatur volume setiap pad. Ini penting karena piezo dan mounting yang berbeda menghasilkan level tidak seragam. Efek menyediakan master, drum, reverb, dan delay. Pengaturan disimpan otomatis di perangkat.
+
+Volume output juga dinaikkan dengan makeup gain dan soft limiter. Kick diberi midrange agar terdengar di speaker HP, bukan hanya sub-bass yang tidak reproducible. Tetap gunakan ampli/headphone untuk hasil terbaik.
+
+Trigger Setup
+-------------
+
+Trigger Setup memetakan peak ADC menjadi velocity 1–127. Parameter aplikasi: threshold, ceiling, sensitivity, curve, min velocity, dan max velocity. Threshold firmware (120) tetap terpisah; aplikasi tidak mengubah deteksi firmware.
+
+Kalibrasi dilakukan per pad: ukur noise floor, pukul pelan/sedang/keras, lalu atur threshold dan ceiling. Curve membantu menyesuaikan dinamika. Detail ada di panduan fitur.
+
+MIDI Studio
+-----------
+
+MIDI Studio mendukung MIDI Out/In USB dan Bluetooth, note per pad, learn, program change, clock 40–300 BPM, velocity curve, panic, dan monitor. Ini memungkinkan AltoDrum mengontrol DAW, sound module, atau perangkat MIDI lain.
+
+MIDI bukan fitur wajib untuk bermain drum. Jika tidak digunakan, pengguna tidak perlu mengaktifkan Bluetooth atau memberikan izin MIDI.
+
+Update dan privasi
+------------------
+
+Pembaruan APK memakai `version.json` di GitHub, HTTPS, dan verifikasi SHA-256. Aplikasi tidak memakai akun, iklan, analytics, atau server data. Pengaturan disimpan lokal. Ini mengurangi permukaan privasi dan biaya operasional.
+
+Keterbatasan: update APK memerlukan izin sumber tidak dikenal dan dapat ditinjau Google Play. Jika kebijakan berubah, alur update dapat diarahkan ke Play Store.
+
+Ringkasan keunggulan
+--------------------
+
+- Fitur lengkap untuk latihan dan eksperimen.
+- Hardware dapat dirakit dan dipelajari.
+- Audio memakai HP yang sudah dimiliki.
+- Tidak ada langganan/iklan.
+- Dokumentasi dan source tersedia.
+- Pengaturan lokal dan update terverifikasi.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/03-fitur-keunggulan.html

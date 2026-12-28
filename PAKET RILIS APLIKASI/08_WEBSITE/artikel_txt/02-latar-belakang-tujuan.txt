@@ -1,0 +1,56 @@
+Judul: Latar Belakang dan Tujuan Pembuatan AltoDrum
+Deskripsi: Alasan di balik AltoDrum: drum elektronik yang dapat dirakit, memakai ESP32 untuk trigger piezo, dan memanfaatkan HP sebagai sumber suara.
+Tanggal: 28 Desember 2026
+Penulis: ALTOMEDIA INDONESIA
+Versi: AltoDrum 0.1.87
+Kata kunci: latar belakang AltoDrum, drum elektronik rakitan, ESP32 piezo, modul drum murah, ALTOMEDIA
+
+RINGKASAN
+=========
+AltoDrum lahir dari kebutuhan praktis: membuat drum elektronik yang dapat dirakit, dipelajari, dan disesuaikan tanpa harus membeli modul komersial tertutup. ESP32 dipilih karena murah, memiliki ADC dan USB serial, serta banyak tersedia. Android dipilih karena sudah ada di tangan pengguna dan mampu memutar sampel dengan latency rendah.
+
+Drum akustik dan batas ruang
+----------------------------
+
+Drum akustik memberikan respons dan dinamika yang sulit ditiru, tetapi membutuhkan ruang, peredaman suara, dan biaya yang tidak kecil. Di rumah, apartemen, atau studio kecil, volume drum sering menjadi masalah. Drum elektronik menawarkan jalan tengah: pad tetap dipukul secara fisik, tetapi suara dihasilkan dari sampel dan dapat diatur volumenya.
+
+Modul drum komersial menawarkan kemudahan, tetapi harganya bisa jauh di atas anggaran pengguna rumahan. Banyak modul juga tertutup, sehingga pengguna tidak dapat mempelajari cara kerja trigger, memetakan ulang pad, atau mengintegrasikan MIDI sesuai kebutuhan.
+
+Mengapa ESP32?
+--------------
+
+ESP32 WROOM-32 memiliki 12-bit ADC, banyak GPIO, USB serial melalui chip CP2102/CH340 pada DevKit V1, dan harga yang terjangkau. Untuk 12 piezo, kebutuhan utamanya adalah membaca tegangan analog dengan cepat dan mengirim hasilnya. ESP32 tidak perlu memutar audio; tugas itu diserahkan ke Android.
+
+Keterbatasan penting: enam input memakai ADC2, yang tidak dapat dipakai saat WiFi/Bluetooth aktif. Karena itu firmware AltoDrum tidak menyalakan WiFi/BT. Ini adalah trade-off yang disengaja: komunikasi ke Android memakai USB serial, bukan WiFi.
+
+Mengapa audio di HP?
+--------------------
+
+HP Android sudah memiliki DAC, amplifier headphone, dan sistem audio yang mendukung low-latency AudioTrack. Dengan memakai HP sebagai sumber suara, pengguna tidak perlu menambahkan DAC/amplifier khusus ke ESP32. Audio keluar dari jack headphone ke ampli/speaker aktif, sehingga kualitas audio dapat disesuaikan dengan perangkat yang tersedia.
+
+Konsekuensinya, audio tidak lewat USB. USB hanya membawa trigger serial dan daya. Ini penting dipahami saat merakit: kabel USB bukan jalur audio, dan volume audio diatur oleh HP/ampli, bukan oleh ESP32.
+
+Tujuan desain
+-------------
+
+- Trigger 12 pad dengan threshold, peak window, dan mask yang dapat dijelaskan.
+- Latency rendah: audio diputar langsung dari thread serial, bukan menunggu UI.
+- Pengaturan lokal tanpa akun/cloud.
+- 10 kit dan mixer yang cukup untuk latihan dan eksperimen.
+- MIDI Studio untuk integrasi dengan perangkat lain.
+- Dokumentasi perakitan yang menekankan keselamatan.
+- Pembaruan APK yang dapat diverifikasi checksum-nya.
+
+Batasan yang diakui
+-------------------
+
+AltoDrum bukan produk drum akustik profesional dan tidak menjamin latency yang sama di semua HP. Piezo murah, mounting yang longgar, kabel panjang, dan grounding yang buruk dapat menimbulkan noise atau crosstalk. Firmware memakai threshold awal 120 dan perlu dikalibrasi. MIDI Bluetooth bergantung pada stack Android dan periferal.
+
+Karena itu paket rilis menekankan pengujian perangkat fisik, closed testing, dan dokumentasi batasan. Klaim hasil terbaik tidak boleh menggantikan pengukuran nyata.
+
+Arah pengembangan
+-----------------
+
+Ke depan, pengembangan dapat diarahkan pada kalibrasi otomatis, ekspor/impor pengaturan, profil kit, dukungan perangkat MIDI yang lebih luas, dan peningkatan dokumentasi hardware. Semua perubahan harus menjaga kompatibilitas protokol atau menaikkan versi protokol dengan jelas.
+
+Sumber: https://kdsmedia.github.io/ALTODRUM/articles/02-latar-belakang-tujuan.html
