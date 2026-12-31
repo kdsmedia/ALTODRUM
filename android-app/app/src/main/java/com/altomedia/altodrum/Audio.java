@@ -264,7 +264,6 @@ final class Audio implements Runnable {
             running = false;
             return;
         }
-        out.play();
         float[] k = knob == null ? new float[]{.82f, .9f, .35f, .4f} : knob;
         short[] buf = new short[frames];
         List<float[]> voices = new ArrayList<>();
@@ -272,6 +271,8 @@ final class Audio implements Runnable {
         int[] len = {1557, 1617, 1491, 1422};
         for (int c = 0; c < 4; c++) combs[c] = new float[len[c]];
         int n = 0;
+        try {
+        out.play();
         while (running) {
             float[][][] b = bank;
             for (float[] v; (v = queue.poll()) != null; ) {
@@ -303,6 +304,10 @@ final class Audio implements Runnable {
             }
             if (out.write(buf, 0, frames) < 0) break;
         }
-        out.release();
+        } catch (Exception ignored) {
+        } finally {
+            running = false;
+            try { out.release(); } catch (Exception ignored) { }
+        }
     }
 }
