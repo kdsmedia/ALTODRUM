@@ -6,19 +6,19 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.87"
-CODE = "87"
+VER = "0.1.90"
+CODE = "90"
 MIN = "26"
 TARGET = "36"
 COMPILE = "36"
-APK_SHA = "52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b"
-AAB_SHA = "d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe"
-FW_SHA = "2673ce20014e2e22d11a5c1acc386e25ad29547b19aeaa8b56094a575bd191cf"
+APK_SHA = "43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78"
+AAB_SHA = "dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d"
+FW_SHA = "8de227ca1c89e641bcd0d1f21bcef38dac18aa2eae6d7d1431497d606275d571"
 CERT_SHA256 = "0A:81:BD:C3:E0:D9:94:C6:1E:E8:5F:E9:7A:EC:05:CF:81:20:50:FA:81:BB:31:AD:C7:77:CA:93:53:9C:E7:2D"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
 PRIVACY = SITE + "privacy-policy.html"
-DATE = "28 Desember 2026"
+DATE = "31 Desember 2026"
 
 
 def w(rel, text):
@@ -58,7 +58,7 @@ w("05_TECHNICAL/PACKAGE_AND_VERSION.md", f"""
 
 ## Build
 
-APK/AAB 0.1.87 dibuat oleh CI run 87. Version code berasal dari `GITHUB_RUN_NUMBER`; version name `0.1.<run>`.
+APK/AAB 0.1.90 dibuat oleh CI run 90. Version code berasal dari `GITHUB_RUN_NUMBER`; version name `0.1.<run>`.
 """)
 
 w("05_TECHNICAL/ARCHITECTURE.md", f"""
@@ -615,7 +615,7 @@ Tanggal: {DATE}. Build: {VER} ({CODE}).
 | Protokol firmware | `tests/test_protocol.cpp` | `protocol OK` |
 | Trigger firmware | `tests/test_trigger.cpp` | `trigger OK` |
 | Sinkronisasi | `tools/check_esp32_sync.py` | `SYNC OK` |
-| APK package/version | androguard | `{PKGNAME}`, 0.1.87, 84 |
+| APK package/version | androguard | `{PKGNAME}`, 0.1.90, 90 |
 | APK signature | androguard v2 | Signed v2; cert `{CERT_SHA256}` |
 | AAB signature | jarsigner | `jar verified` |
 | Checksum | SHA-256 | Cocok dengan metadata |

@@ -1,8 +1,8 @@
 Judul: Panduan Setiap Fitur AltoDrum
 Deskripsi: Penjelasan setiap fitur AltoDrum: Drum Play, Drum Kit, Mixer, Efek, Trigger Setup, MIDI Studio, Pengaturan, power, splash, dan update.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: panduan fitur AltoDrum, drum play, drum kit, mixer, trigger setup, MIDI Studio
 
 RINGKASAN

@@ -15,7 +15,7 @@ jobs:
         with: { gradle-version: '8.13' }
       - run: echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
         env: { KS: '${{ secrets.KEYSTORE_BASE64 }}' }
-      - run: gradle -p android-app testDebugUnitTest assembleRelease bundleRelease
+      - run: gradle -p android-app testDebugUnitTest lintDebug assembleRelease bundleRelease
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -46,11 +46,21 @@ jobs:
     needs: [android, firmware]
     runs-on: ubuntu-latest
     permissions: { contents: write }
+    concurrency:
+      group: publish-artifacts
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: out }
       - run: |
+          git fetch origin main
+          git reset --hard origin/main
+          REMOTE_CODE=$(jq -r '.version_code // 0' ALTOMEDIA/version.json 2>/dev/null || echo 0)
+          if [ "$REMOTE_CODE" -gt "$GITHUB_RUN_NUMBER" ]; then
+            echo "Remote artifact build $REMOTE_CODE is newer than this run $GITHUB_RUN_NUMBER; skipping."
+            exit 0
+          fi
           mkdir -p ALTOMEDIA/{apk,aab,firmware}
           cp out/altodrum-apk/*.apk ALTOMEDIA/apk/AltoDrum.apk
           cp out/altodrum-aab/*.aab ALTOMEDIA/aab/AltoDrum.aab
@@ -64,5 +74,4 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add ALTOMEDIA
           git commit -m "Artefak build $GITHUB_RUN_NUMBER [skip ci]"
-          git pull --rebase
           git push

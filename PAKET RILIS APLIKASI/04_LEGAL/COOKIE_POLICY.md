@@ -1,6 +1,6 @@
 # Cookie Policy
 
-**Berlaku:** 28 Desember 2026
+**Berlaku:** 31 Desember 2026
 
 ## Aplikasi Android
 

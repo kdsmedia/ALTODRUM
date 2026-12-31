@@ -6,8 +6,8 @@
 | Developer | ALTOMEDIA INDONESIA |
 | Package name | `com.altomedia.altodrum` |
 | Application ID | `com.altomedia.altodrum` |
-| Version name | `0.1.87` |
-| Version code | `87` |
+| Version name | `0.1.90` |
+| Version code | `90` |
 | Minimum SDK | 26 |
 | Target SDK | 36 |
 | Compile SDK | 36 |
@@ -27,4 +27,4 @@
 
 ## Build
 
-APK/AAB 0.1.87 dibuat oleh CI run 87. Version code berasal dari `GITHUB_RUN_NUMBER`; version name `0.1.<run>`.
+APK/AAB 0.1.90 dibuat oleh CI run 90. Version code berasal dari `GITHUB_RUN_NUMBER`; version name `0.1.<run>`.

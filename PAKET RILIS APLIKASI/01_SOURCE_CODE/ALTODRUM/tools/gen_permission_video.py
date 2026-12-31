@@ -135,7 +135,7 @@ SETTINGS = Image.open(SHOTS / "06-settings.png").convert("RGB")
 SETTINGS_OLD = SETTINGS.copy()
 _d = ImageDraw.Draw(SETTINGS_OLD)
 _d.rounded_rectangle((570, 419, 1120, 455), radius=8, fill=(20, 29, 42))
-_d.text((596, 423), "0.1.86 (build 86)", font=font(18), fill=MUTED)
+_d.text((596, 423), "0.1.87 (build 86)", font=font(18), fill=MUTED)
 ICON_IMG = Image.open(ICON).convert("RGBA")
 
 
@@ -242,7 +242,7 @@ def scene_intro(local, duration):
     paragraph(d, (100, 356), "Alur pembaruan APK yang dimulai pengguna.", font(29), (203, 213, 225), 1030)
     d.rounded_rectangle((100, 466, 1030, 548), radius=18, fill=(15, 24, 36), outline=(34, 211, 238, 90), width=1)
     d.text((124, 482), "REQUEST_INSTALL_PACKAGES", font=font(24, bold=True, mono=True), fill=CYAN)
-    d.text((100, 600), "AltoDrum 0.1.87  •  Play Console", font=font(24, bold=True), fill=(148, 163, 184))
+    d.text((100, 600), "AltoDrum 0.1.90  •  Play Console", font=font(24, bold=True), fill=(148, 163, 184))
     d.text((100, 680), "Video ini menjelaskan kapan izin dipakai dan apa yang dilakukan pengguna.", font=font(23), fill=(148, 163, 184))
     d.rectangle((0, 920, W, 1040), fill=(5, 9, 16, 225))
     d.rectangle((0, 920, 10, 1040), fill=MAGENTA)
@@ -280,10 +280,10 @@ def draw_dialog(frame, local, duration):
     shadowed_box(frame, (326, 132, 1594, 858), radius=32, fill=(24, 34, 47), outline=(45, 64, 82), width=2)
     d = ImageDraw.Draw(frame)
     d.text((382, 176), "Pembaruan AltoDrum", font=font(45, bold=True), fill=WHITE)
-    d.text((383, 236), "Versi terbaru: 0.1.87  •  28 Desember 2026", font=font(21), fill=CYAN)
+    d.text((383, 236), "Versi terbaru: 0.1.90  •  31 Desember 2026", font=font(21), fill=CYAN)
     d.line((382, 280, 1538, 280), fill=(45, 64, 82), width=1)
 
-    paragraph(d, (382, 308), "Build terpasang: 0.1.86", font(25), (203, 213, 225), 1100)
+    paragraph(d, (382, 308), "Build terpasang: 0.1.87", font(25), (203, 213, 225), 1100)
     paragraph(d, (382, 352), "Pembaruan tersedia dari dalam aplikasi. Pengguna dapat memilih Nanti atau melanjutkan.", font(23), MUTED, 1100)
 
     d.text((382, 424), "Catatan pembaruan", font=font(20, bold=True), fill=WHITE)
@@ -404,7 +404,7 @@ def scene_installer(local, duration):
     frame.alpha_composite(icon, (900, 180))
     d.text((760, 330), "Perbarui aplikasi?", font=font(42, bold=True), fill=(15, 23, 42))
     d.text((820, 394), "AltoDrum", font=font(31, bold=True), fill=(15, 23, 42))
-    d.text((714, 448), "Versi 0.1.86  →  0.1.87", font=font(23), fill=(71, 85, 105))
+    d.text((714, 448), "Versi 0.1.87  →  0.1.90", font=font(23), fill=(71, 85, 105))
     paragraph(d, (430, 526), "Aplikasi ini akan diperbarui. Data yang tersimpan di aplikasi tidak dihapus.", font(24), (51, 65, 85), 1060)
     d.rounded_rectangle((430, 632, 1490, 704), radius=16, fill=(254, 249, 195), outline=(234, 179, 8, 100), width=1)
     d.text((456, 650), "Hanya lanjutkan jika Anda memilih pembaruan ini dari dalam AltoDrum.", font=font(19, bold=True), fill=(113, 63, 18))
@@ -423,7 +423,7 @@ def scene_installer(local, duration):
 def scene_success(local, duration):
     frame = screen(SETTINGS, dim=50)
     d = ImageDraw.Draw(frame)
-    caption(frame, "Aplikasi kembali terbuka dengan versi 0.1.87. Izin pemasangan tidak digunakan lagi sampai pembaruan berikutnya.", GREEN)
+    caption(frame, "Aplikasi kembali terbuka dengan versi 0.1.90. Izin pemasangan tidak digunakan lagi sampai pembaruan berikutnya.", GREEN)
     timeline(frame, 67 + local)
     return frame
 
@@ -450,7 +450,7 @@ def scene_outro(local, duration):
     d.rectangle((0, 920, W, 1040), fill=(5, 9, 16, 235))
     d.rectangle((0, 920, 10, 1040), fill=MAGENTA)
     d.text((54, 944), "Untuk pembaruan aplikasi yang dimulai pengguna.", font=font(33, bold=False), fill=WHITE)
-    d.text((54, 1000), "ALTOMEDIA INDONESIA  •  AltoDrum 0.1.87  •  kdsmedia.github.io/ALTODRUM", font=font(18), fill=(148, 163, 184))
+    d.text((54, 1000), "ALTOMEDIA INDONESIA  •  AltoDrum 0.1.90  •  kdsmedia.github.io/ALTODRUM", font=font(18), fill=(148, 163, 184))
     timeline(frame, 78 + local)
     return frame
 

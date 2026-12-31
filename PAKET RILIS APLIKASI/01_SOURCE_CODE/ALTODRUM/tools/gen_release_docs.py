@@ -6,17 +6,17 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.87"
-CODE = "87"
+VER = "0.1.90"
+CODE = "90"
 MIN = "26"
 TARGET = "36"
 COMPILE = "36"
-APK_SHA = "52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b"
-AAB_SHA = "d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe"
-FW_SHA = "2673ce20014e2e22d11a5c1acc386e25ad29547b19aeaa8b56094a575bd191cf"
+APK_SHA = "43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78"
+AAB_SHA = "dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d"
+FW_SHA = "8de227ca1c89e641bcd0d1f21bcef38dac18aa2eae6d7d1431497d606275d571"
 CERT_SHA256 = "0A:81:BD:C3:E0:D9:94:C6:1E:E8:5F:E9:7A:EC:05:CF:81:20:50:FA:81:BB:31:AD:C7:77:CA:93:53:9C:E7:2D"
 CERT_SHA1 = "4F:16:A6:FE:00:82:9A:88:38:24:CD:5A:BD:AF:28:37:8C:AB:A4:8D"
-DATE = "28 Desember 2026"
+DATE = "31 Desember 2026"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
 PRIVACY = SITE + "privacy-policy.html"
@@ -57,7 +57,7 @@ Paket ini disiapkan untuk publikasi, distribusi, dokumentasi, promosi, dan pemel
 - Audio **tidak lewat USB**. Audio keluar dari jack headphone HP ke ampli/speaker aktif.
 - Tidak ada akun, iklan, analytics, atau server aplikasi. Pengaturan disimpan lokal di `SharedPreferences`.
 - Pembaruan APK memakai `version.json` di GitHub, HTTPS, dan verifikasi SHA-256 sebelum pemasangan.
-- Build APK/AAB 0.1.87 dibuat oleh GitHub Actions dan sudah ditandatangani. Sertifikat APK v2 dan AAB diverifikasi.
+- Build APK/AAB 0.1.90 dibuat oleh GitHub Actions dan sudah ditandatangani. Sertifikat APK v2 dan AAB diverifikasi.
 
 ## Batas penting paket ini
 
@@ -171,11 +171,11 @@ Status per {DATE}. Tanda “Selesai dengan catatan” berarti file sudah dibuat 
 
 | Persyaratan | Status | Bukti / catatan |
 |---|---|---|
-| Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (234 file) + ZIP; termasuk Android, firmware, protokol, tes, tools, aset audio |
-| File APK | Selesai | `02_BUILD/AltoDrum-{VER}.apk`; versi 0.1.87/87; APK v2 signed |
+| Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (237 file; ZIP 235 tanpa APK/AAB/firmware); termasuk Android, firmware, protokol, tes, tools, aset audio |
+| File APK | Selesai | `02_BUILD/AltoDrum-{VER}.apk`; versi 0.1.90/90; APK v2 signed |
 | File AAB | Selesai | `02_BUILD/AltoDrum-{VER}.aab`; jarsigner verified |
 | Signing config | Selesai dengan catatan | `02_BUILD/SIGNING.md`; tidak ada keystore/password di paket |
-| Package/version | Selesai | `{PKGNAME}`, 0.1.87, code 87 |
+| Package/version | Selesai | `{PKGNAME}`, 0.1.90, code 90 |
 | Dokumentasi build | Selesai | `01_SOURCE_CODE/ALTODRUM/BUILD_INSTRUCTIONS.md`, `02_BUILD/BUILD_INFO.md` |
 | Ikon 512 | Selesai | `03_PLAY_STORE/icon-512.png` (512×512) |
 | Feature graphic 1024×500 | Selesai | `03_PLAY_STORE/feature-graphic-1024x500.png` |
@@ -188,6 +188,7 @@ Status per {DATE}. Tanda “Selesai dengan catatan” berarti file sudah dibuat 
 | Play Console | Selesai dengan catatan | `06_PLAY_CONSOLE/` berisi jawaban; akun Play Console tidak diakses |
 | Tutorial publikasi | Selesai dengan catatan | PDF/DOCX/HTML 22 langkah + ilustrasi; bukan screenshot akun |
 | Artikel website/blog | Selesai | 10 artikel HTML di `08_WEBSITE/articles/`; 10 TXT + gabungan di `08_WEBSITE/artikel_txt/` |
+| Video izin Play Console | Selesai dengan catatan | `03_PLAY_STORE/promo/video/PERMISSION_DEMO_100s.mp4`; motion-graphics dari screenshot, bukan rekaman perangkat |
 | Halaman legal HTML | Selesai | Privacy, Terms, Disclaimer, About, Contact, FAQ, Copyright, Data Deletion, Security, Cookie |
 | SEO | Selesai | `08_WEBSITE/SEO_PLAN.md`, sitemap, robots, metadata, schema, OG |
 | Update/maintenance | Selesai | `09_UPDATE_MAINTENANCE/` |
@@ -219,12 +220,12 @@ Dijalankan pada {DATE}.
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Source code ada dan dapat dibuka | Lulus — 234 file, ZIP diuji dengan Python `zipfile` |
-| APK ada | Lulus — 17.551.225 byte |
-| AAB ada | Lulus — 13.647.744 byte |
+| Source code ada dan dapat dibuka | Lulus — 237 file di folder; ZIP 235 file diuji dengan Python `zipfile` |
+| APK ada | Lulus — 17.690.688 byte |
+| AAB ada | Lulus — 13.788.326 byte |
 | APK signature | Lulus — APK v2 signature terdeteksi; sertifikat sama dengan AAB |
 | AAB signature | Lulus — `jarsigner -verify` menyatakan `jar verified` |
-| Package/version | Lulus — `{PKGNAME}`, 0.1.87, code 87 |
+| Package/version | Lulus — `{PKGNAME}`, 0.1.90, code 90 |
 | Min/target SDK | Lulus — min 26, target/compile 36 |
 | Unit test Android | Lulus — 17 tes |
 | Test protokol/trigger firmware | Lulus — `protocol OK`, `trigger OK` |
@@ -407,14 +408,14 @@ w("02_BUILD/BUILD_INFO.md", f"""
 | Minimum SDK | {MIN} (Android 8.0) |
 | Target SDK | {TARGET} |
 | Compile SDK | {COMPILE} |
-| APK | `AltoDrum-{VER}.apk` — 17.551.225 byte |
-| AAB | `AltoDrum-{VER}.aab` — 13.647.744 byte |
+| APK | `AltoDrum-{VER}.apk` — 17.690.688 byte |
+| AAB | `AltoDrum-{VER}.aab` — 13.788.326 byte |
 | Firmware | `AltoDrum-esp32-firmware-{VER}.bin` — 363.536 byte |
 | APK SHA-256 | `{APK_SHA}` |
 | AAB SHA-256 | `{AAB_SHA}` |
 | Firmware SHA-256 | `{FW_SHA}` |
-| Build | GitHub Actions run 87 |
-| Tanggal build | 28 Desember 2026 |
+| Build | GitHub Actions run 90 |
+| Tanggal build | 31 Desember 2026 |
 | CI | success |
 
 ## Signature
@@ -430,7 +431,7 @@ w("02_BUILD/BUILD_INFO.md", f"""
 
 ## Catatan konsistensi
 
-Build 0.1.87 dibuat dari source aplikasi yang sama dengan yang disalin ke paket ini. Setelah build 87, hanya dokumentasi/tutorial yang diperbarui; kode aplikasi tidak berubah. Karena itu APK/AAB 0.1.87 tetap mewakili kode aplikasi di source.
+Build 0.1.90 dibuat dari source aplikasi yang sama dengan yang disalin ke paket ini. Build ini mencakup audit Android 16, perbaikan izin Bluetooth/receiver, verifikasi signature APK, dan pemulihan audio. APK/AAB 0.1.90 mewakili kode aplikasi di source.
 
 ## Verifikasi cepat
 
@@ -540,7 +541,7 @@ AAB **tidak** dapat dipasang langsung. Gunakan:
 
 ## Checklist uji minimum
 
-- [ ] APK terpasang dan versi 0.1.87/87.
+- [ ] APK terpasang dan versi 0.1.90/90.
 - [ ] Splash video 5 detik tampil penuh.
 - [ ] Layar drum landscape tampil.
 - [ ] USB permission muncul dan status firmware v2.

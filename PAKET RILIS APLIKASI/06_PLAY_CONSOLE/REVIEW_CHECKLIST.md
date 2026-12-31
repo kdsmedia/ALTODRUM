@@ -2,7 +2,7 @@
 
 ## Sebelum unggah
 
-- [ ] AAB 0.1.87 siap.
+- [ ] AAB 0.1.90 siap.
 - [ ] Nama/deskripsi final.
 - [ ] Ikon 512 dan feature graphic 1024×500.
 - [ ] Screenshot perangkat nyata (bukan mockup).

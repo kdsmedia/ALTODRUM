@@ -86,7 +86,7 @@ render("about.html", "Tentang AltoDrum — ALTOMEDIA INDONESIA", "Tentang aplika
 <div class="prose">
 <p>AltoDrum adalah modul suara drum elektronik Android dan pengontrol untuk perangkat drum rakitan berbasis ESP32. Aplikasi menerima trigger piezo dari ESP32 melalui USB OTG, memutar sampel drum, dan mengeluarkan audio melalui jack headphone ke ampli/speaker aktif.</p>
 <h2>Pengembang</h2><p>{DEV}, Karawang, Jawa Barat, Indonesia. Kontak: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<h2>Versi</h2><p>Build {VER} (version code 87). Minimum Android 8.0, target Android 16.</p>
+<h2>Versi</h2><p>Build {VER} (version code 90). Minimum Android 8.0, target Android 16.</p>
 <h2>Fitur</h2><p>10 kit, 12 pad, mixer per pad, efek, trigger setup, MIDI Studio USB/Bluetooth, update APK dengan SHA-256, splash video, dan pengaturan lokal.</p>
 <h2>Privasi</h2><p>Tidak ada akun, iklan, analytics, atau server data ALTOMEDIA. Internet hanya untuk update GitHub. Baca <a href="privacy-policy.html">Privacy Policy</a>.</p>
 <h2>Batasan</h2><p>Hasil audio/latency bergantung pada HP, kabel OTG, daya, piezo, mounting, dan ampli. Perakitan hardware adalah tanggung jawab pengguna. Uji perangkat fisik dan baca tutorial sebelum merakit.</p>
@@ -107,8 +107,8 @@ faqs = [
  ("Apakah ESP32 memerlukan baterai?", "Tidak. ESP32 DevKit V1 mendapat daya dari USB OTG HP. Baterai hanya diperlukan jika ingin standalone tanpa HP; untuk AltoDrum tidak perlu. Jika HP membatasi arus, gunakan OTG hub berdaya."),
  ("Apakah audio lewat USB?", "Tidak. USB hanya untuk trigger serial dan daya. Audio keluar dari jack headphone HP ke ampli/speaker aktif."),
  ("Apakah harus punya 12 piezo?", "Firmware mendukung 12 input. Jika hanya punya 10 piezo fisik, input Crash 2/Splash dapat dibiarkan dengan 1M ke GND. Aplikasi tetap menampilkan 12 pad."),
- ("Kenapa kick kecil?", "Speaker HP tidak mampu sub-bass. Build 0.1.87 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli."),
- ("Kenapa ada delay?", "Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.87 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP."),
+ ("Kenapa kick kecil?", "Speaker HP tidak mampu sub-bass. Build 0.1.90 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli."),
+ ("Kenapa ada delay?", "Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.90 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP."),
  ("Kenapa ESP32 tidak terdeteksi?", "Kabel charger-only, OTG tidak aktif, driver USB serial, atau daya kurang. Coba kabel data, OTG hub berdaya, dan port lain."),
  ("Apakah perlu WiFi/Bluetooth?", "Tidak untuk trigger. Firmware tidak menyalakan WiFi/BT karena ADC2 dipakai. Bluetooth hanya untuk MIDI Studio jika diaktifkan."),
  ("Apakah ada iklan/akun?", "Tidak ada iklan, akun, analytics, atau server data. Pengaturan lokal."),

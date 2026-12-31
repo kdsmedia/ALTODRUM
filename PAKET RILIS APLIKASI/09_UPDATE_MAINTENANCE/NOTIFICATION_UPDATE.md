@@ -21,7 +21,7 @@
 ```json
 {
   "version_code": 84,
-  "version_name": "0.1.87",
+  "version_name": "0.1.90",
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_url": "https://raw.githubusercontent.com/.../AltoDrum.apk",

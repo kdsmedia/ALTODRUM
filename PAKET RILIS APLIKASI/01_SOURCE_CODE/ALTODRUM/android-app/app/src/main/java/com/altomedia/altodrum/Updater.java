@@ -3,6 +3,8 @@ package com.altomedia.altodrum;
 import android.app.*;
 import android.content.*;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.*;
@@ -13,6 +15,7 @@ import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
+import java.util.Arrays;
 import java.util.Scanner;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -101,9 +104,14 @@ final class Updater {
                 a.requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, 1));
         NotificationManager nm = a.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel("update", "Pembaruan", NotificationManager.IMPORTANCE_DEFAULT));
-        nm.notify(1, new Notification.Builder(a, "update").setSmallIcon(android.R.drawable.stat_sys_download_done)
-                .setContentTitle("Pembaruan AltoDrum tersedia")
-                .setContentText("Versi " + j.optString("version_name") + " siap diunduh.").build());
+        if (Build.VERSION.SDK_INT < 33
+                || a.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            try {
+                nm.notify(1, new Notification.Builder(a, "update").setSmallIcon(android.R.drawable.stat_sys_download_done)
+                        .setContentTitle("Pembaruan AltoDrum tersedia")
+                        .setContentText("Versi " + j.optString("version_name") + " siap diunduh.").build());
+            } catch (SecurityException ignored) { }
+        }
     }
 
     private static void download(Activity a, String url, File apk, String sha, ProgressBar bar, TextView status,
@@ -139,6 +147,7 @@ final class Updater {
         } catch (Exception e) { fail.run(); }
     }
 
+    @SuppressWarnings("deprecation")
     private static void verify(Activity a, File apk, String sha, Runnable ok, Runnable bad) {
         new Thread(() -> {
             boolean good = false;
@@ -148,11 +157,27 @@ final class Updater {
                 for (int n; (n = in.read(buf)) > 0; ) md.update(buf, 0, n);
                 StringBuilder s = new StringBuilder();
                 for (byte x : md.digest()) s.append(String.format("%02x", x));
-                PackageInfo p = a.getPackageManager().getPackageArchiveInfo(apk.getPath(), 0);
-                good = s.toString().equalsIgnoreCase(sha) && p != null && p.packageName.equals(a.getPackageName());
+                PackageInfo p = a.getPackageManager().getPackageArchiveInfo(apk.getPath(), PackageManager.GET_SIGNATURES);
+                good = s.toString().equalsIgnoreCase(sha) && p != null
+                        && p.packageName.equals(a.getPackageName()) && sameSignature(a, p);
             } catch (Exception ignored) { }
             a.runOnUiThread(good ? ok : bad);
         }).start();
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean sameSignature(Context c, PackageInfo archive) {
+        try {
+            PackageInfo installed = c.getPackageManager().getPackageInfo(c.getPackageName(), PackageManager.GET_SIGNATURES);
+            Signature[] current = installed.signatures;
+            Signature[] candidate = archive.signatures;
+            if (current == null || candidate == null || current.length == 0 || current.length != candidate.length) return false;
+            for (int i = 0; i < current.length; i++)
+                if (!Arrays.equals(current[i].toByteArray(), candidate[i].toByteArray())) return false;
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private static void install(Activity a, File apk) {

@@ -1,8 +1,8 @@
 Judul: AltoDrum: Modul Drum Elektronik Android dengan Trigger ESP32
 Deskripsi: Mengenal AltoDrum, aplikasi drum elektronik Android yang menerima trigger piezo dari ESP32 lewat USB OTG dan memutar audio lewat jack headphone.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: AltoDrum, drum elektronik Android, trigger ESP32, piezo, USB OTG, modul drum, ALTOMEDIA
 
 RINGKASAN

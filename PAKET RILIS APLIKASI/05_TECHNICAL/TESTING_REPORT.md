@@ -1,6 +1,6 @@
 # Laporan testing dan quality control
 
-Tanggal: 28 Desember 2026. Build: 0.1.87 (87).
+Tanggal: 31 Desember 2026. Build: 0.1.90 (90).
 
 ## Yang diuji
 
@@ -11,7 +11,7 @@ Tanggal: 28 Desember 2026. Build: 0.1.87 (87).
 | Protokol firmware | `tests/test_protocol.cpp` | `protocol OK` |
 | Trigger firmware | `tests/test_trigger.cpp` | `trigger OK` |
 | Sinkronisasi | `tools/check_esp32_sync.py` | `SYNC OK` |
-| APK package/version | androguard | `com.altomedia.altodrum`, 0.1.87, 84 |
+| APK package/version | androguard | `com.altomedia.altodrum`, 0.1.90, 90 |
 | APK signature | androguard v2 | Signed v2; cert `0A:81:BD:C3:E0:D9:94:C6:1E:E8:5F:E9:7A:EC:05:CF:81:20:50:FA:81:BB:31:AD:C7:77:CA:93:53:9C:E7:2D` |
 | AAB signature | jarsigner | `jar verified` |
 | Checksum | SHA-256 | Cocok dengan metadata |

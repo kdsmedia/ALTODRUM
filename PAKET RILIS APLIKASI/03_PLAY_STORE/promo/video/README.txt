@@ -19,7 +19,7 @@ ALUR YANG DITUNJUKKAN
 5. Pengguna menekan Pasang Pembaruan.
 6. Pengguna mengaktifkan izin "Instal aplikasi tidak dikenal" hanya untuk AltoDrum.
 7. Android menampilkan konfirmasi; pengguna menekan Perbarui.
-8. Aplikasi kembali terbuka dengan versi 0.1.87.
+8. Aplikasi kembali terbuka dengan versi 0.1.90.
 9. Penjelasan: tidak ada instalasi otomatis; URL APK dibatasi ke GitHub resmi.
 
 CARA MENGGUNAKAN DI PLAY CONSOLE
@@ -33,13 +33,13 @@ CATATAN PENTING
 Video ini adalah demo motion-graphics dari screenshot aplikasi dan tampilan
 alur yang sesuai dengan implementasi Updater.java. Video ini BUKAN rekaman
 layar perangkat fisik. Untuk bukti final, sebaiknya tetap rekam di HP Android
-nyata saat melakukan pembaruan 0.1.86 -> 0.1.87 jika reviewer memintanya.
+nyata saat melakukan pembaruan 0.1.87 -> 0.1.90 jika reviewer memintanya.
 
 Judul YouTube yang disarankan:
 "AltoDrum - Demo Izin Pemasangan Paket (REQUEST_INSTALL_PACKAGES)"
 
 Deskripsi singkat:
-"Demo alur pembaruan APK AltoDrum 0.1.87. Izin pemasangan hanya dipakai
+"Demo alur pembaruan APK AltoDrum 0.1.90. Izin pemasangan hanya dipakai
 setelah pengguna menekan Periksa Pembaruan > Unduh APK > Pasang Pembaruan.
 Tidak ada instalasi otomatis. APK berasal dari GitHub resmi dan diverifikasi
 SHA-256."

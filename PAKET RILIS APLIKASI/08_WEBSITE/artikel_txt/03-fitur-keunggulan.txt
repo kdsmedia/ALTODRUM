@@ -1,13 +1,13 @@
 Judul: Fitur dan Keunggulan AltoDrum
 Deskripsi: 10 kit drum, 12 pad, mixer, efek, trigger setup, MIDI Studio, update SHA-256, dan privasi lokal dalam satu aplikasi drum Android.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: fitur AltoDrum, 10 drum kit, mixer drum, trigger setup, MIDI Studio, drum Android
 
 RINGKASAN
 =========
-AltoDrum tidak hanya memutar satu suara drum. Aplikasi ini menyediakan kit, mixer, efek, pengaturan trigger, MIDI, dan pembaruan. Berikut fitur yang benar-benar ada di build 0.1.87 dan penjelasan kegunaannya.
+AltoDrum tidak hanya memutar satu suara drum. Aplikasi ini menyediakan kit, mixer, efek, pengaturan trigger, MIDI, dan pembaruan. Berikut fitur yang benar-benar ada di build 0.1.90 dan penjelasan kegunaannya.
 
 10 drum kit
 -----------

@@ -20,9 +20,9 @@ Upload `03_PLAY_STORE/promo/video/PERMISSION_DEMO_100s.mp4` ke YouTube sebagai *
 5. Pengguna menekan Pasang Pembaruan.
 6. Pengguna mengaktifkan izin "Instal aplikasi tidak dikenal" hanya untuk AltoDrum.
 7. Android menampilkan konfirmasi; pengguna menekan Perbarui.
-8. Aplikasi kembali terbuka dengan versi 0.1.87.
+8. Aplikasi kembali terbuka dengan versi 0.1.90.
 
 ## Catatan
 - Video adalah demo motion-graphics dari screenshot aplikasi, bukan rekaman perangkat fisik.
-- Jika reviewer meminta bukti tambahan, rekam HP Android nyata saat update 0.1.86 -> 0.1.87.
+- Jika reviewer meminta bukti tambahan, rekam HP Android nyata saat update 0.1.87 -> 0.1.90.
 - Jangan mengunggah video sebagai publik jika menampilkan data pribadi.

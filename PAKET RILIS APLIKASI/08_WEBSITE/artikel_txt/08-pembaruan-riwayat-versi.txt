@@ -1,15 +1,15 @@
 Judul: Pembaruan dan Riwayat Versi AltoDrum
-Deskripsi: Riwayat versi AltoDrum, perubahan 0.1.87, cara update APK, verifikasi SHA-256, dan kompatibilitas.
-Tanggal: 28 Desember 2026
+Deskripsi: Riwayat versi AltoDrum, perubahan 0.1.90, cara update APK, verifikasi SHA-256, dan kompatibilitas.
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
-Kata kunci: update AltoDrum, riwayat versi, changelog, 0.1.87, SHA-256
+Versi: AltoDrum 0.1.90
+Kata kunci: update AltoDrum, riwayat versi, changelog, 0.1.90, SHA-256
 
 RINGKASAN
 =========
-AltoDrum 0.1.87 adalah build terbaru dalam paket ini. Pembaruan berfokus pada latency trigger, karakter kick, volume output, splash video, dan MIDI Studio.
+AltoDrum 0.1.90 adalah build terbaru dalam paket ini. Pembaruan berfokus pada latency trigger, karakter kick, volume output, splash video, dan MIDI Studio.
 
-Perubahan 0.1.87
+Perubahan 0.1.90
 ----------------
 
 - HIT USB diproses langsung di thread serial; audio tidak menunggu UI.
@@ -23,7 +23,7 @@ Perubahan 0.1.87
 Riwayat ringkas
 ---------------
 
-VersiFokus0.1.87Latency, kick, volume, splash, MIDI0.1.83Kick band-pass/body0.1.82Volume output0.1.81Kick lebih bass0.1.80Full-screen splash
+VersiFokus0.1.90Latency, kick, volume, splash, MIDI0.1.83Kick band-pass/body0.1.82Volume output0.1.81Kick lebih bass0.1.80Full-screen splash
 
 Cara update
 -----------
@@ -45,7 +45,7 @@ Minimum Android 8.0 (API 26), target 36. USB host wajib. Audio via jack headphon
 Checksum
 --------
 
-APK 0.1.87: 52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b. AAB: d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe.
+APK 0.1.90: 43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78. AAB: dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d.
 
 Dampak perubahan ke pengguna
 ----------------------------
@@ -57,12 +57,12 @@ Pengguna yang menyimpan pengaturan trigger/mixer tidak perlu mengatur ulang sete
 Kompatibilitas firmware
 -----------------------
 
-Protokol tetap v1 dan firmware v2. Aplikasi 0.1.87 tetap memakai 12 sensor, baud 921600, dan pin yang sama. Jika firmware diubah, jalankan tools/check_esp32_sync.py dan uji ulang semua pad. Jangan mencampur firmware lama dengan aplikasi yang mengharapkan field baru tanpa dokumentasi.
+Protokol tetap v1 dan firmware v2. Aplikasi 0.1.90 tetap memakai 12 sensor, baud 921600, dan pin yang sama. Jika firmware diubah, jalankan tools/check_esp32_sync.py dan uji ulang semua pad. Jangan mencampur firmware lama dengan aplikasi yang mengharapkan field baru tanpa dokumentasi.
 
 Cara memeriksa versi terpasang
 ------------------------------
 
-Buka PENGATURAN → Versi Aplikasi. Versi yang benar untuk paket ini adalah 0.1.87 (build 87). Di Play Store, buka halaman aplikasi → Tentang aplikasi/versi. Di APK, gunakan adb shell dumpsys package com.altomedia.altodrum.
+Buka PENGATURAN → Versi Aplikasi. Versi yang benar untuk paket ini adalah 0.1.90 (build 90). Di Play Store, buka halaman aplikasi → Tentang aplikasi/versi. Di APK, gunakan adb shell dumpsys package com.altomedia.altodrum.
 
 Jika versi berbeda, jangan memaksa memasang APK dari sumber tidak resmi. Periksa checksum APK dan pastikan package name sama.
 

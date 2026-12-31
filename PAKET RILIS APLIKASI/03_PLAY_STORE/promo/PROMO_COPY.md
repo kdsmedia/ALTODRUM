@@ -1,4 +1,4 @@
-# Materi promosi tertulis — AltoDrum 0.1.87
+# Materi promosi tertulis — AltoDrum 0.1.90
 
 Semua materi menyebut kebutuhan hardware dan tidak mengklaim hasil yang belum diuji.
 
@@ -17,7 +17,7 @@ Baca panduan instalasi di website. Link di bio.
 
 Bikin drum elektronik sendiri? AltoDrum menggabungkan aplikasi Android dan firmware ESP32. Piezo pada pad mengirim trigger lewat USB OTG; aplikasi memutar sampel drum dan mengeluarkan audio dari jack headphone ke ampli/speaker.
 
-Yang ada di build 0.1.87:
+Yang ada di build 0.1.90:
 • 10 kit: Acoustic Rock sampai Studio Custom
 • 12 pad: kick, snare, tom, floor tom, hi-hat, crash, ride, splash
 • Mixer per pad + efek
@@ -36,7 +36,7 @@ Panduan wiring dan instalasi ada di website. Mulai volume rendah dan ukur tegang
 
 ## WhatsApp / Telegram
 
-🥁 **AltoDrum 0.1.87** — drum elektronik Android + trigger ESP32.
+🥁 **AltoDrum 0.1.90** — drum elektronik Android + trigger ESP32.
 
 10 kit, 12 pad, mixer, trigger setup, MIDI Studio. Audio via jack headphone ke ampli. Tanpa iklan/akun. ESP32 dapat daya dari USB OTG.
 
@@ -46,7 +46,7 @@ Info: https://kdsmedia.github.io/ALTODRUM/
 
 ## YouTube
 
-**Judul:** AltoDrum 0.1.87 — Drum Elektronik Android + ESP32 (10 Kit, 12 Pad, MIDI)
+**Judul:** AltoDrum 0.1.90 — Drum Elektronik Android + ESP32 (10 Kit, 12 Pad, MIDI)
 
 **Deskripsi:**
 AltoDrum adalah aplikasi drum elektronik Android yang menerima trigger piezo dari ESP32 lewat USB OTG. Audio keluar dari jack headphone ke ampli/speaker aktif; USB hanya untuk trigger dan daya.
@@ -66,9 +66,9 @@ Drum elektronik Android + ESP32. 10 kit, 12 pad, mixer, trigger, MIDI. Audio lew
 
 ## Email / press release singkat
 
-**Subjek:** AltoDrum 0.1.87 — modul drum elektronik Android + ESP32
+**Subjek:** AltoDrum 0.1.90 — modul drum elektronik Android + ESP32
 
-ALTOMEDIA INDONESIA merilis AltoDrum 0.1.87, aplikasi drum elektronik Android yang bekerja dengan ESP32 melalui USB OTG. Pembaruan berfokus pada respons trigger, karakter kick, volume output, splash video, dan MIDI Studio.
+ALTOMEDIA INDONESIA merilis AltoDrum 0.1.90, aplikasi drum elektronik Android yang bekerja dengan ESP32 melalui USB OTG. Pembaruan berfokus pada respons trigger, karakter kick, volume output, splash video, dan MIDI Studio.
 
 AltoDrum menyediakan 10 kit, 12 pad, mixer per pad, efek, trigger setup, dan MIDI Studio USB/Bluetooth. Aplikasi tidak memakai iklan, akun, atau analytics; pengaturan disimpan lokal. Audio keluar dari jack headphone ke ampli/speaker aktif, bukan lewat USB.
 

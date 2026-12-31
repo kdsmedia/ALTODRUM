@@ -95,7 +95,7 @@ ARTICLES = [
  "focus": "fitur AltoDrum",
  "image": "screenshot-mixer.png",
  "imagealt": "Layar mixer AltoDrum dengan volume per pad",
- "lead": "AltoDrum tidak hanya memutar satu suara drum. Aplikasi ini menyediakan kit, mixer, efek, pengaturan trigger, MIDI, dan pembaruan. Berikut fitur yang benar-benar ada di build 0.1.87 dan penjelasan kegunaannya.",
+ "lead": "AltoDrum tidak hanya memutar satu suara drum. Aplikasi ini menyediakan kit, mixer, efek, pengaturan trigger, MIDI, dan pembaruan. Berikut fitur yang benar-benar ada di build 0.1.90 dan penjelasan kegunaannya.",
  "sections": [
   ("10 drum kit", [
    "<p>Kit yang tersedia: Acoustic Rock, Hard Rock, Heavy Metal, Jazz, Pop, Funk, Electronic, Latin, Dangdut, dan Studio Custom. Setiap kit memiliki sampel dan warna visual sendiri. Pengguna dapat berpindah kit tanpa mengubah pengaturan trigger atau mixer secara keseluruhan.</p>",
@@ -144,7 +144,7 @@ ARTICLES = [
   ]),
   ("Instal aplikasi", [
    "<p>Pasang APK dari paket rilis atau Play Store (jika sudah tersedia). Aktifkan izin instal dari sumber tidak dikenal hanya untuk aplikasi pemasang/berkas. Setelah terpasang, buka AltoDrum. Video splash 5 detik akan tampil, lalu layar drum.</p>",
-   "<p>Jika memakai ADB: <code>adb install -r AltoDrum-0.1.87.apk</code>. Versi yang benar adalah 0.1.87/87.</p>"
+   "<p>Jika memakai ADB: <code>adb install -r AltoDrum-0.1.90.apk</code>. Versi yang benar adalah 0.1.90/90.</p>"
   ]),
   ("Hubungkan ESP32", [
    "<p>Hubungkan HP ke ESP32 memakai OTG adapter dan kabel data. Aplikasi akan meminta izin USB; pilih Izinkan. Status yang benar: <strong>Terhubung (USB OTG) • firmware v2</strong>. ESP32 mendapat daya dari USB OTG; tidak perlu baterai.</p>",
@@ -186,7 +186,7 @@ ARTICLES = [
  "lead": "Instalasi terdiri dari dua bagian: APK di HP dan firmware di ESP32. Jangan melewati pengujian hardware. Tutorial ini merangkum langkah minimum yang aman; detail wiring ada di TUTORIAL_ESP32_PIEZO.txt.",
  "sections": [
   ("1. Pasang APK", [
-   "<p>Salin APK ke HP atau gunakan ADB. Aktifkan izin instal dari sumber tidak dikenal untuk aplikasi pemasang. Buka APK, pilih Instal, lalu buka AltoDrum. Pastikan versi 0.1.87/87. Jika muncul peringatan Play Protect, periksa sumber file; gunakan APK dari paket resmi.</p>"
+   "<p>Salin APK ke HP atau gunakan ADB. Aktifkan izin instal dari sumber tidak dikenal untuk aplikasi pemasang. Buka APK, pilih Instal, lalu buka AltoDrum. Pastikan versi 0.1.90/90. Jika muncul peringatan Play Protect, periksa sumber file; gunakan APK dari paket resmi.</p>"
   ]),
   ("2. Upload firmware", [
    "<p>Firmware v2 ada di <code>ALTOMEDIA/firmware/AltoDrum-esp32.bin</code>. Cara termudah: flash binary gabungan di alamat 0x0 memakai esptool. Alternatif: build dari source dengan PlatformIO. Tutup serial monitor sebelum membuka aplikasi; dua program tidak boleh membaca port yang sama.</p>",
@@ -209,7 +209,7 @@ ARTICLES = [
    "<p>Jangan menyentuh rangkaian saat daya terhubung. Jangan memberi 5V ke GPIO. Gunakan TVS/Zener 3.3V untuk margin. Jika ragu, minta bantuan teknisi dan ukur dengan osiloskop.</p>"
   ]),
   ("Checklist", [
-   "<ul><li>APK 0.1.87 terpasang.</li><li>Firmware v2 terpasang.</li><li>3V3-GND tidak short.</li><li>Semua 1M/10k/dioda benar.</li><li>Tegangan GPIO ≤3.3V.</li><li>Status firmware v2.</li><li>12 pad merespons.</li><li>Tidak ada double-hit/crosstalk berlebihan.</li></ul>"
+   "<ul><li>APK 0.1.90 terpasang.</li><li>Firmware v2 terpasang.</li><li>3V3-GND tidak short.</li><li>Semua 1M/10k/dioda benar.</li><li>Tegangan GPIO ≤3.3V.</li><li>Status firmware v2.</li><li>12 pad merespons.</li><li>Tidak ada double-hit/crosstalk berlebihan.</li></ul>"
   ])
  ],
  "related": ["04-cara-menggunakan", "06-panduan-fitur", "09-troubleshooting"]
@@ -276,10 +276,10 @@ ARTICLES = [
    "<p>Firmware mendukung 12 input. Jika hanya punya 10 piezo fisik, input Crash 2/Splash dapat dibiarkan dengan 1M ke GND. Aplikasi tetap menampilkan 12 pad.</p>"
   ]),
   ("Kenapa kick kecil?", [
-   "<p>Speaker HP tidak mampu sub-bass. Build 0.1.87 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli.</p>"
+   "<p>Speaker HP tidak mampu sub-bass. Build 0.1.90 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli.</p>"
   ]),
   ("Kenapa ada delay?", [
-   "<p>Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.87 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP.</p>"
+   "<p>Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.90 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP.</p>"
   ]),
   ("Kenapa ESP32 tidak terdeteksi?", [
    "<p>Kabel charger-only, OTG tidak aktif, driver USB serial, atau daya kurang. Coba kabel data, OTG hub berdaya, dan port lain.</p>"
@@ -308,19 +308,19 @@ ARTICLES = [
 {
  "slug": "08-pembaruan-riwayat-versi",
  "title": "Pembaruan dan Riwayat Versi AltoDrum",
- "seo": "Riwayat Versi dan Pembaruan AltoDrum 0.1.87",
- "desc": "Riwayat versi AltoDrum, perubahan 0.1.87, cara update APK, verifikasi SHA-256, dan kompatibilitas.",
- "keywords": "update AltoDrum, riwayat versi, changelog, 0.1.87, SHA-256",
+ "seo": "Riwayat Versi dan Pembaruan AltoDrum 0.1.90",
+ "desc": "Riwayat versi AltoDrum, perubahan 0.1.90, cara update APK, verifikasi SHA-256, dan kompatibilitas.",
+ "keywords": "update AltoDrum, riwayat versi, changelog, 0.1.90, SHA-256",
  "focus": "pembaruan AltoDrum",
  "image": "screenshot-drum-kit.png",
  "imagealt": "Pemilih kit AltoDrum",
- "lead": "AltoDrum 0.1.87 adalah build terbaru dalam paket ini. Pembaruan berfokus pada latency trigger, karakter kick, volume output, splash video, dan MIDI Studio.",
+ "lead": "AltoDrum 0.1.90 adalah build terbaru dalam paket ini. Pembaruan berfokus pada latency trigger, karakter kick, volume output, splash video, dan MIDI Studio.",
  "sections": [
-  ("Perubahan 0.1.87", [
+  ("Perubahan 0.1.90", [
    "<ul><li>HIT USB diproses langsung di thread serial; audio tidak menunggu UI.</li><li>Buffer audio 192 frame; latency lebih rendah.</li><li>Kick band-pass 90–300 Hz, body 100–180 Hz, punch, click, level +30%.</li><li>Output drum 4× + soft limiter.</li><li>Splash video memenuhi layar.</li><li>MIDI Studio USB/Bluetooth, program change, clock, velocity curve.</li><li>Tutorial wiring piezo/BAT54S dikoreksi.</li></ul>"
   ]),
   ("Riwayat ringkas", [
-   "<table><thead><tr><th>Versi</th><th>Fokus</th></tr></thead><tbody><tr><td>0.1.87</td><td>Latency, kick, volume, splash, MIDI</td></tr><tr><td>0.1.83</td><td>Kick band-pass/body</td></tr><tr><td>0.1.82</td><td>Volume output</td></tr><tr><td>0.1.81</td><td>Kick lebih bass</td></tr><tr><td>0.1.80</td><td>Full-screen splash</td></tr></tbody></table>"
+   "<table><thead><tr><th>Versi</th><th>Fokus</th></tr></thead><tbody><tr><td>0.1.90</td><td>Latency, kick, volume, splash, MIDI</td></tr><tr><td>0.1.83</td><td>Kick band-pass/body</td></tr><tr><td>0.1.82</td><td>Volume output</td></tr><tr><td>0.1.81</td><td>Kick lebih bass</td></tr><tr><td>0.1.80</td><td>Full-screen splash</td></tr></tbody></table>"
   ]),
   ("Cara update", [
    "<p>Buka PENGATURAN → Periksa Pembaruan. Aplikasi membandingkan `version_code`, menampilkan changelog, mengunduh APK, memverifikasi SHA-256, lalu membuka pemasang. Pengguna harus mengizinkan sumber tidak dikenal.</p>",
@@ -333,7 +333,7 @@ ARTICLES = [
    "<p>Minimum Android 8.0 (API 26), target 36. USB host wajib. Audio via jack headphone. Perangkat MIDI opsional. Uji perangkat fisik sebelum rilis.</p>"
   ]),
   ("Checksum", [
-   "<p>APK 0.1.87: <span class=\"mono\">52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b</span>. AAB: <span class=\"mono\">d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe</span>.</p>"
+   "<p>APK 0.1.90: <span class=\"mono\">43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78</span>. AAB: <span class=\"mono\">dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d</span>.</p>"
   ])
  ],
  "related": ["09-troubleshooting", "01-pengenalan-alto-drum", "03-fitur-keunggulan"]
@@ -359,10 +359,10 @@ ARTICLES = [
    "<p>Audio harus dari jack headphone ke ampli, bukan USB. Cek volume media, fader KICK/MASTER, power, dan kabel audio. Coba headphone langsung.</p>"
   ]),
   ("Delay", [
-   "<p>Build 0.1.87 memutar audio di thread serial dan buffer 192 frame. Delay aktual tergantung HP. Tutup aplikasi berat, gunakan mode audio normal, dan uji dengan headphone. Jika masih, catat latency dan perangkat.</p>"
+   "<p>Build 0.1.90 memutar audio di thread serial dan buffer 192 frame. Delay aktual tergantung HP. Tutup aplikasi berat, gunakan mode audio normal, dan uji dengan headphone. Jika masih, catat latency dan perangkat.</p>"
   ]),
   ("Kick kecil", [
-   "<p>Speaker HP tidak mampu sub-bass. Naikkan fader KICK/MASTER; gunakan headphone/ampli. Kick 0.1.87 sudah diberi midrange dan level +30%.</p>"
+   "<p>Speaker HP tidak mampu sub-bass. Naikkan fader KICK/MASTER; gunakan headphone/ampli. Kick 0.1.90 sudah diberi midrange dan level +30%.</p>"
   ]),
   ("Double-hit", [
    "<p>Naikkan `mask_us` firmware 40000–60000, tambah busa/damping, dan pastikan piezo tidak memantul.</p>"
@@ -387,17 +387,17 @@ ARTICLES = [
 },
 {
  "slug": "10-pengumuman-resmi",
- "title": "Pengumuman Resmi Rilis AltoDrum 0.1.87",
- "seo": "Pengumuman Rilis AltoDrum 0.1.87",
- "desc": "Pengumuman resmi AltoDrum 0.1.87: trigger USB lebih responsif, kick lebih terdengar, volume output, splash, MIDI Studio, dan tutorial wiring.",
- "keywords": "rilis AltoDrum, 0.1.87, pengumuman, drum elektronik Android, ESP32",
- "focus": "rilis AltoDrum 0.1.87",
+ "title": "Pengumuman Resmi Rilis AltoDrum 0.1.90",
+ "seo": "Pengumuman Rilis AltoDrum 0.1.90",
+ "desc": "Pengumuman resmi AltoDrum 0.1.90: trigger USB lebih responsif, kick lebih terdengar, volume output, splash, MIDI Studio, dan tutorial wiring.",
+ "keywords": "rilis AltoDrum, 0.1.90, pengumuman, drum elektronik Android, ESP32",
+ "focus": "rilis AltoDrum 0.1.90",
  "image": "screenshot-drum-play.png",
- "imagealt": "Layar drum AltoDrum 0.1.87",
- "lead": "ALTOMEDIA INDONESIA mengumumkan AltoDrum 0.1.87, pembaruan yang berfokus pada respons trigger, karakter kick, volume output, dan pengalaman bermain.",
+ "imagealt": "Layar drum AltoDrum 0.1.90",
+ "lead": "ALTOMEDIA INDONESIA mengumumkan AltoDrum 0.1.90, pembaruan yang berfokus pada respons trigger, karakter kick, volume output, dan pengalaman bermain.",
  "sections": [
   ("Ringkasan rilis", [
-   "<p>AltoDrum 0.1.87 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.</p>"
+   "<p>AltoDrum 0.1.90 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.</p>"
   ]),
   ("Fitur yang disorot", [
    "<ul><li>10 kit, 12 pad, mixer, efek, trigger setup.</li><li>MIDI Studio USB/Bluetooth.</li><li>Splash video 5 detik full-screen.</li><li>Update APK dengan SHA-256.</li><li>Tidak ada iklan/akun/analytics.</li></ul>"
@@ -457,10 +457,10 @@ EXTRA = {
    "<p>Pengguna yang menyimpan pengaturan trigger/mixer tidak perlu mengatur ulang setelah update normal. Namun, jika melakukan clear data/uninstall, pengaturan akan hilang. Catat nilai penting sebelum melakukan reset.</p>"
   ]),
   ("Kompatibilitas firmware", [
-   "<p>Protokol tetap v1 dan firmware v2. Aplikasi 0.1.87 tetap memakai 12 sensor, baud 921600, dan pin yang sama. Jika firmware diubah, jalankan <code>tools/check_esp32_sync.py</code> dan uji ulang semua pad. Jangan mencampur firmware lama dengan aplikasi yang mengharapkan field baru tanpa dokumentasi.</p>"
+   "<p>Protokol tetap v1 dan firmware v2. Aplikasi 0.1.90 tetap memakai 12 sensor, baud 921600, dan pin yang sama. Jika firmware diubah, jalankan <code>tools/check_esp32_sync.py</code> dan uji ulang semua pad. Jangan mencampur firmware lama dengan aplikasi yang mengharapkan field baru tanpa dokumentasi.</p>"
   ]),
   ("Cara memeriksa versi terpasang", [
-   "<p>Buka PENGATURAN → Versi Aplikasi. Versi yang benar untuk paket ini adalah 0.1.87 (build 87). Di Play Store, buka halaman aplikasi → Tentang aplikasi/versi. Di APK, gunakan <code>adb shell dumpsys package com.altomedia.altodrum</code>.</p>",
+   "<p>Buka PENGATURAN → Versi Aplikasi. Versi yang benar untuk paket ini adalah 0.1.90 (build 90). Di Play Store, buka halaman aplikasi → Tentang aplikasi/versi. Di APK, gunakan <code>adb shell dumpsys package com.altomedia.altodrum</code>.</p>",
    "<p>Jika versi berbeda, jangan memaksa memasang APK dari sumber tidak resmi. Periksa checksum APK dan pastikan package name sama.</p>"
   ]),
   ("Rencana pembaruan", [
@@ -486,14 +486,14 @@ EXTRA = {
    "<p>Kick memakai band-pass 90–300 Hz, body 120–165 Hz, punch 200–255 Hz, click pendek, dan sub 48–90 Hz. Level kick dinaikkan 30% sebelum limiter. Output memakai makeup gain 4× dan tanh untuk menjaga puncak di bawah full scale.</p>"
   ]),
   ("Verifikasi unduhan", [
-   "<p>APK 0.1.87 memiliki SHA-256 52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b. AAB memiliki SHA-256 d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe. Periksa checksum sebelum memasang/mengunggah.</p>"
+   "<p>APK 0.1.90 memiliki SHA-256 43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78. AAB memiliki SHA-256 dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d. Periksa checksum sebelum memasang/mengunggah.</p>"
   ]),
   ("Dampak bagi pengguna", [
    "<p>Pengguna akan merasakan trigger yang lebih responsif karena audio tidak menunggu UI. Kick lebih terdengar di speaker HP karena ada energi midrange, meskipun bass dalam tetap terbatas. Volume output lebih kuat, tetapi limiter menjaga puncak tetap di bawah full scale.</p>",
    "<p>Pengguna yang memakai MIDI Studio mendapat opsi USB/Bluetooth, program change, clock, dan velocity curve. Pengguna yang hanya memakai trigger tidak perlu mengaktifkan MIDI/Bluetooth.</p>"
   ]),
   ("Langkah berikutnya", [
-   "<p>Uji build 0.1.87 di perangkat fisik, ambil screenshot asli, aktifkan privacy URL, dan jalankan closed testing. Setelah stabil, unggah ke production dan pantau Android vitals. Masukan pengguna akan menjadi dasar roadmap berikutnya.</p>"
+   "<p>Uji build 0.1.90 di perangkat fisik, ambil screenshot asli, aktifkan privacy URL, dan jalankan closed testing. Setelah stabil, unggah ke production dan pantau Android vitals. Masukan pengguna akan menjadi dasar roadmap berikutnya.</p>"
   ])
  ]
 }

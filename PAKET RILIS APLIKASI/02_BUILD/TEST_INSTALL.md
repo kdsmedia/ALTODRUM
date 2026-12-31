@@ -3,7 +3,7 @@
 ## APK (manual)
 
 ```bash
-adb install -r AltoDrum-0.1.87.apk
+adb install -r AltoDrum-0.1.90.apk
 adb shell dumpsys package com.altomedia.altodrum | grep -E 'versionName|versionCode'
 ```
 
@@ -23,7 +23,7 @@ AAB **tidak** dapat dipasang langsung. Gunakan:
 
 ## Checklist uji minimum
 
-- [ ] APK terpasang dan versi 0.1.87/87.
+- [ ] APK terpasang dan versi 0.1.90/90.
 - [ ] Splash video 5 detik tampil penuh.
 - [ ] Layar drum landscape tampil.
 - [ ] USB permission muncul dan status firmware v2.

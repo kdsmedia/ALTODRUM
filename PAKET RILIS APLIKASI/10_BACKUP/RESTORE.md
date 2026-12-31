@@ -3,7 +3,7 @@
 ## 1. Ekstrak source
 
 ```bash
-unzip ALTODRUM-source-0.1.87.zip
+unzip ALTODRUM-source-0.1.90.zip
 cd ALTODRUM
 ```
 
@@ -34,7 +34,7 @@ g++ -std=c++17 tests/test_trigger.cpp -o /tmp/tt && /tmp/tt
 
 ## 5. Verifikasi
 
-- APK version 0.1.87/87.
+- APK version 0.1.90/90.
 - Package `com.altomedia.altodrum`.
 - SHA-256 APK `d811e2...`.
 - AAB `d30eb4...`.
@@ -45,4 +45,4 @@ Tidak ada database. Tidak ada restore SQL.
 
 ## 7. Aset
 
-Ekstrak `ALTODRUM-assets-0.1.87.zip` ke folder paket jika hilang.
+Ekstrak `ALTODRUM-assets-0.1.90.zip` ke folder paket jika hilang.

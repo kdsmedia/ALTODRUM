@@ -1,13 +1,13 @@
 ARTIKEL BLOG ALTODRUM
 ======================
-Versi 0.1.87 — 28 Desember 2026
+Versi 0.1.90 — 31 Desember 2026
 10 artikel siap copas.
 
 Judul: AltoDrum: Modul Drum Elektronik Android dengan Trigger ESP32
 Deskripsi: Mengenal AltoDrum, aplikasi drum elektronik Android yang menerima trigger piezo dari ESP32 lewat USB OTG dan memutar audio lewat jack headphone.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: AltoDrum, drum elektronik Android, trigger ESP32, piezo, USB OTG, modul drum, ALTOMEDIA
 
 RINGKASAN
@@ -91,9 +91,9 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/01-pengenalan-alto-drum.htm
 
 Judul: Latar Belakang dan Tujuan Pembuatan AltoDrum
 Deskripsi: Alasan di balik AltoDrum: drum elektronik yang dapat dirakit, memakai ESP32 untuk trigger piezo, dan memanfaatkan HP sebagai sumber suara.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: latar belakang AltoDrum, drum elektronik rakitan, ESP32 piezo, modul drum murah, ALTOMEDIA
 
 RINGKASAN
@@ -151,14 +151,14 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/02-latar-belakang-tujuan.ht
 
 Judul: Fitur dan Keunggulan AltoDrum
 Deskripsi: 10 kit drum, 12 pad, mixer, efek, trigger setup, MIDI Studio, update SHA-256, dan privasi lokal dalam satu aplikasi drum Android.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: fitur AltoDrum, 10 drum kit, mixer drum, trigger setup, MIDI Studio, drum Android
 
 RINGKASAN
 =========
-AltoDrum tidak hanya memutar satu suara drum. Aplikasi ini menyediakan kit, mixer, efek, pengaturan trigger, MIDI, dan pembaruan. Berikut fitur yang benar-benar ada di build 0.1.87 dan penjelasan kegunaannya.
+AltoDrum tidak hanya memutar satu suara drum. Aplikasi ini menyediakan kit, mixer, efek, pengaturan trigger, MIDI, dan pembaruan. Berikut fitur yang benar-benar ada di build 0.1.90 dan penjelasan kegunaannya.
 
 10 drum kit
 -----------
@@ -219,9 +219,9 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/03-fitur-keunggulan.html
 
 Judul: Cara Menggunakan AltoDrum dari Instalasi sampai Bermain
 Deskripsi: Panduan menggunakan AltoDrum: instal APK, hubungkan ESP32 USB OTG, atur audio jack headphone, mainkan pad, mixer, trigger, dan MIDI.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: cara menggunakan AltoDrum, instal AltoDrum, USB OTG ESP32, drum Android, mixer drum
 
 RINGKASAN
@@ -240,7 +240,7 @@ Instal aplikasi
 
 Pasang APK dari paket rilis atau Play Store (jika sudah tersedia). Aktifkan izin instal dari sumber tidak dikenal hanya untuk aplikasi pemasang/berkas. Setelah terpasang, buka AltoDrum. Video splash 5 detik akan tampil, lalu layar drum.
 
-Jika memakai ADB: adb install -r AltoDrum-0.1.87.apk. Versi yang benar adalah 0.1.87/87.
+Jika memakai ADB: adb install -r AltoDrum-0.1.90.apk. Versi yang benar adalah 0.1.90/90.
 
 Hubungkan ESP32
 ---------------
@@ -296,9 +296,9 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/04-cara-menggunakan.html
 
 Judul: Tutorial Instalasi APK dan Firmware ESP32 AltoDrum
 Deskripsi: Langkah instalasi APK AltoDrum, upload firmware ESP32, wiring piezo yang aman, kalibrasi, dan uji pertama.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: instalasi AltoDrum, firmware ESP32, wiring piezo, upload firmware, USB OTG
 
 RINGKASAN
@@ -308,7 +308,7 @@ Instalasi terdiri dari dua bagian: APK di HP dan firmware di ESP32. Jangan melew
 1. Pasang APK
 -------------
 
-Salin APK ke HP atau gunakan ADB. Aktifkan izin instal dari sumber tidak dikenal untuk aplikasi pemasang. Buka APK, pilih Instal, lalu buka AltoDrum. Pastikan versi 0.1.87/87. Jika muncul peringatan Play Protect, periksa sumber file; gunakan APK dari paket resmi.
+Salin APK ke HP atau gunakan ADB. Aktifkan izin instal dari sumber tidak dikenal untuk aplikasi pemasang. Buka APK, pilih Instal, lalu buka AltoDrum. Pastikan versi 0.1.90/90. Jika muncul peringatan Play Protect, periksa sumber file; gunakan APK dari paket resmi.
 
 2. Upload firmware
 ------------------
@@ -347,7 +347,7 @@ Jangan menyentuh rangkaian saat daya terhubung. Jangan memberi 5V ke GPIO. Gunak
 Checklist
 ---------
 
-- APK 0.1.87 terpasang.
+- APK 0.1.90 terpasang.
 - Firmware v2 terpasang.
 - 3V3-GND tidak short.
 - Semua 1M/10k/dioda benar.
@@ -375,9 +375,9 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/05-tutorial-instalasi.html
 
 Judul: Panduan Setiap Fitur AltoDrum
 Deskripsi: Penjelasan setiap fitur AltoDrum: Drum Play, Drum Kit, Mixer, Efek, Trigger Setup, MIDI Studio, Pengaturan, power, splash, dan update.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: panduan fitur AltoDrum, drum play, drum kit, mixer, trigger setup, MIDI Studio
 
 RINGKASAN
@@ -450,9 +450,9 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/06-panduan-fitur.html
 
 Judul: FAQ AltoDrum: Pertanyaan yang Sering Diajukan
 Deskripsi: Jawaban pertanyaan umum AltoDrum: baterai, USB OTG, audio, latency, firmware, kit, MIDI, update, dan keamanan.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: FAQ AltoDrum, apakah perlu baterai, USB OTG, latency, firmware ESP32
 
 RINGKASAN
@@ -477,12 +477,12 @@ Firmware mendukung 12 input. Jika hanya punya 10 piezo fisik, input Crash 2/Spla
 Kenapa kick kecil?
 ------------------
 
-Speaker HP tidak mampu sub-bass. Build 0.1.87 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli.
+Speaker HP tidak mampu sub-bass. Build 0.1.90 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli.
 
 Kenapa ada delay?
 -----------------
 
-Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.87 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP.
+Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.90 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP.
 
 Kenapa ESP32 tidak terdeteksi?
 ------------------------------
@@ -541,17 +541,17 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/07-faq.html
 ========================================================================
 
 Judul: Pembaruan dan Riwayat Versi AltoDrum
-Deskripsi: Riwayat versi AltoDrum, perubahan 0.1.87, cara update APK, verifikasi SHA-256, dan kompatibilitas.
-Tanggal: 28 Desember 2026
+Deskripsi: Riwayat versi AltoDrum, perubahan 0.1.90, cara update APK, verifikasi SHA-256, dan kompatibilitas.
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
-Kata kunci: update AltoDrum, riwayat versi, changelog, 0.1.87, SHA-256
+Versi: AltoDrum 0.1.90
+Kata kunci: update AltoDrum, riwayat versi, changelog, 0.1.90, SHA-256
 
 RINGKASAN
 =========
-AltoDrum 0.1.87 adalah build terbaru dalam paket ini. Pembaruan berfokus pada latency trigger, karakter kick, volume output, splash video, dan MIDI Studio.
+AltoDrum 0.1.90 adalah build terbaru dalam paket ini. Pembaruan berfokus pada latency trigger, karakter kick, volume output, splash video, dan MIDI Studio.
 
-Perubahan 0.1.87
+Perubahan 0.1.90
 ----------------
 
 - HIT USB diproses langsung di thread serial; audio tidak menunggu UI.
@@ -565,7 +565,7 @@ Perubahan 0.1.87
 Riwayat ringkas
 ---------------
 
-VersiFokus0.1.87Latency, kick, volume, splash, MIDI0.1.83Kick band-pass/body0.1.82Volume output0.1.81Kick lebih bass0.1.80Full-screen splash
+VersiFokus0.1.90Latency, kick, volume, splash, MIDI0.1.83Kick band-pass/body0.1.82Volume output0.1.81Kick lebih bass0.1.80Full-screen splash
 
 Cara update
 -----------
@@ -587,7 +587,7 @@ Minimum Android 8.0 (API 26), target 36. USB host wajib. Audio via jack headphon
 Checksum
 --------
 
-APK 0.1.87: 52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b. AAB: d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe.
+APK 0.1.90: 43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78. AAB: dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d.
 
 Dampak perubahan ke pengguna
 ----------------------------
@@ -599,12 +599,12 @@ Pengguna yang menyimpan pengaturan trigger/mixer tidak perlu mengatur ulang sete
 Kompatibilitas firmware
 -----------------------
 
-Protokol tetap v1 dan firmware v2. Aplikasi 0.1.87 tetap memakai 12 sensor, baud 921600, dan pin yang sama. Jika firmware diubah, jalankan tools/check_esp32_sync.py dan uji ulang semua pad. Jangan mencampur firmware lama dengan aplikasi yang mengharapkan field baru tanpa dokumentasi.
+Protokol tetap v1 dan firmware v2. Aplikasi 0.1.90 tetap memakai 12 sensor, baud 921600, dan pin yang sama. Jika firmware diubah, jalankan tools/check_esp32_sync.py dan uji ulang semua pad. Jangan mencampur firmware lama dengan aplikasi yang mengharapkan field baru tanpa dokumentasi.
 
 Cara memeriksa versi terpasang
 ------------------------------
 
-Buka PENGATURAN → Versi Aplikasi. Versi yang benar untuk paket ini adalah 0.1.87 (build 87). Di Play Store, buka halaman aplikasi → Tentang aplikasi/versi. Di APK, gunakan adb shell dumpsys package com.altomedia.altodrum.
+Buka PENGATURAN → Versi Aplikasi. Versi yang benar untuk paket ini adalah 0.1.90 (build 90). Di Play Store, buka halaman aplikasi → Tentang aplikasi/versi. Di APK, gunakan adb shell dumpsys package com.altomedia.altodrum.
 
 Jika versi berbeda, jangan memaksa memasang APK dari sumber tidak resmi. Periksa checksum APK dan pastikan package name sama.
 
@@ -622,9 +622,9 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/08-pembaruan-riwayat-versi.
 
 Judul: Troubleshooting AltoDrum: Solusi Masalah Umum
 Deskripsi: Solusi masalah AltoDrum: ESP32 tidak terdeteksi, tidak ada suara, delay, kick kecil, double-hit, ADC2, update, dan MIDI.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: troubleshooting AltoDrum, ESP32 tidak terdeteksi, audio tidak keluar, delay, double hit
 
 RINGKASAN
@@ -649,12 +649,12 @@ Audio harus dari jack headphone ke ampli, bukan USB. Cek volume media, fader KIC
 Delay
 -----
 
-Build 0.1.87 memutar audio di thread serial dan buffer 192 frame. Delay aktual tergantung HP. Tutup aplikasi berat, gunakan mode audio normal, dan uji dengan headphone. Jika masih, catat latency dan perangkat.
+Build 0.1.90 memutar audio di thread serial dan buffer 192 frame. Delay aktual tergantung HP. Tutup aplikasi berat, gunakan mode audio normal, dan uji dengan headphone. Jika masih, catat latency dan perangkat.
 
 Kick kecil
 ----------
 
-Speaker HP tidak mampu sub-bass. Naikkan fader KICK/MASTER; gunakan headphone/ampli. Kick 0.1.87 sudah diberi midrange dan level +30%.
+Speaker HP tidak mampu sub-bass. Naikkan fader KICK/MASTER; gunakan headphone/ampli. Kick 0.1.90 sudah diberi midrange dan level +30%.
 
 Double-hit
 ----------
@@ -708,21 +708,21 @@ Sumber: https://kdsmedia.github.io/ALTODRUM/articles/09-troubleshooting.html
 
 ========================================================================
 
-Judul: Pengumuman Resmi Rilis AltoDrum 0.1.87
-Deskripsi: Pengumuman resmi AltoDrum 0.1.87: trigger USB lebih responsif, kick lebih terdengar, volume output, splash, MIDI Studio, dan tutorial wiring.
-Tanggal: 28 Desember 2026
+Judul: Pengumuman Resmi Rilis AltoDrum 0.1.90
+Deskripsi: Pengumuman resmi AltoDrum 0.1.90: trigger USB lebih responsif, kick lebih terdengar, volume output, splash, MIDI Studio, dan tutorial wiring.
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
-Kata kunci: rilis AltoDrum, 0.1.87, pengumuman, drum elektronik Android, ESP32
+Versi: AltoDrum 0.1.90
+Kata kunci: rilis AltoDrum, 0.1.90, pengumuman, drum elektronik Android, ESP32
 
 RINGKASAN
 =========
-ALTOMEDIA INDONESIA mengumumkan AltoDrum 0.1.87, pembaruan yang berfokus pada respons trigger, karakter kick, volume output, dan pengalaman bermain.
+ALTOMEDIA INDONESIA mengumumkan AltoDrum 0.1.90, pembaruan yang berfokus pada respons trigger, karakter kick, volume output, dan pengalaman bermain.
 
 Ringkasan rilis
 ---------------
 
-AltoDrum 0.1.87 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.
+AltoDrum 0.1.90 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.
 
 Fitur yang disorot
 ------------------
@@ -763,7 +763,7 @@ Kick memakai band-pass 90–300 Hz, body 120–165 Hz, punch 200–255 Hz, click
 Verifikasi unduhan
 ------------------
 
-APK 0.1.87 memiliki SHA-256 52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b. AAB memiliki SHA-256 d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe. Periksa checksum sebelum memasang/mengunggah.
+APK 0.1.90 memiliki SHA-256 43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78. AAB memiliki SHA-256 dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d. Periksa checksum sebelum memasang/mengunggah.
 
 Dampak bagi pengguna
 --------------------
@@ -775,7 +775,7 @@ Pengguna yang memakai MIDI Studio mendapat opsi USB/Bluetooth, program change, c
 Langkah berikutnya
 ------------------
 
-Uji build 0.1.87 di perangkat fisik, ambil screenshot asli, aktifkan privacy URL, dan jalankan closed testing. Setelah stabil, unggah ke production dan pantau Android vitals. Masukan pengguna akan menjadi dasar roadmap berikutnya.
+Uji build 0.1.90 di perangkat fisik, ambil screenshot asli, aktifkan privacy URL, dan jalankan closed testing. Setelah stabil, unggah ke production dan pantau Android vitals. Masukan pengguna akan menjadi dasar roadmap berikutnya.
 
 Sumber: https://kdsmedia.github.io/ALTODRUM/articles/10-pengumuman-resmi.html
 

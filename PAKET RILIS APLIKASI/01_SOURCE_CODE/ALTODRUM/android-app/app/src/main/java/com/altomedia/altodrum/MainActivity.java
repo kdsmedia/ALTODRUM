@@ -7,11 +7,14 @@ import android.hardware.usb.*;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
+import androidx.core.content.ContextCompat;
 import com.hoho.android.usbserial.driver.*;
 import com.hoho.android.usbserial.util.SerialInputOutputManager;
 import java.util.List;
 
-public class MainActivity extends Activity implements SerialInputOutputManager.Listener {
+public class MainActivity extends ComponentActivity implements SerialInputOutputManager.Listener {
     private static final String PERMISSION = "com.altomedia.altodrum.USB_PERMISSION";
     private final PacketParser parser = new PacketParser();
     private DrumView view;
@@ -49,24 +52,33 @@ public class MainActivity extends Activity implements SerialInputOutputManager.L
         view.onConnect = () -> connect(true);
         view.onSettings = () -> InfoMenu.show(this);
         setContentView(view);
-        updateLoop.run();
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                if (!view.closePicker()) finish();
+            }
+        });
         IntentFilter filter = new IntentFilter(PERMISSION);
         filter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED);
         filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
-        else registerReceiver(receiver, filter);
+        ContextCompat.registerReceiver(this, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
     }
-
-    @SuppressWarnings("deprecation")
-    @Override public void onBackPressed() { if (!view.closePicker()) super.onBackPressed(); }
 
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] result) {
         super.onRequestPermissionsResult(code, perms, result);
         if (view != null) view.onPermissionsResult(code, result);
     }
 
-    @Override protected void onStart() { super.onStart(); connect(true); }
-    @Override protected void onStop() { disconnect("Terhenti"); super.onStop(); }
+    @Override protected void onStart() {
+        super.onStart();
+        connect(true);
+        updateHandler.removeCallbacks(updateLoop);
+        updateHandler.post(updateLoop);
+    }
+    @Override protected void onStop() {
+        updateHandler.removeCallbacks(updateLoop);
+        disconnect("Terhenti");
+        super.onStop();
+    }
     @Override protected void onDestroy() { updateHandler.removeCallbacks(updateLoop); unregisterReceiver(receiver); super.onDestroy(); }
 
     private void connect(boolean ask) {

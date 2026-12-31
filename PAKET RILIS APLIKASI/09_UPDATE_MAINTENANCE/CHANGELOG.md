@@ -2,8 +2,10 @@
 
 Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
-## 0.1.87
+## 0.1.90
 
+- Audit: navigasi back Android 16, izin Bluetooth, receiver USB, dan verifikasi signature APK.
+- Pemulihan audio setelah AudioTrack gagal.
 - Trigger USB/OTG diproses langsung di thread serial; buffer audio 192 frame, latency turun.
 - Kick lebih terdengar di speaker HP: band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, level +30%.
 - Volume output drum dinaikkan (makeup gain 4× + soft limiter), tidak lagi pelan.
@@ -21,4 +23,4 @@ Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
 ## Catatan
 
-Changelog ini adalah ringkasan kumulatif build 0.1.87. Untuk riwayat per build, lihat Git history/CI artifacts.
+Changelog ini adalah ringkasan kumulatif build 0.1.90. Untuk riwayat per build, lihat Git history/CI artifacts.

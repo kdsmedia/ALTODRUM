@@ -1,6 +1,6 @@
 # Informasi izin aplikasi
 
-Aplikasi: AltoDrum 0.1.87 (`com.altomedia.altodrum`)
+Aplikasi: AltoDrum 0.1.90 (`com.altomedia.altodrum`)
 
 | Izin | Mengapa | Kapan | Data |
 |---|---|---|---|

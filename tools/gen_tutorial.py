@@ -48,9 +48,9 @@ STEPS = [
  "image":"console-02-store-listing.png","caption":"Ilustrasi App content/store listing."},
 {"title":"Atur package name","paras":[
  "Package name AltoDrum adalah com.altomedia.altodrum. Package name ditentukan oleh applicationId di AAB, bukan diketik bebas di Play Console. Setelah AAB pertama diunggah, package name tidak dapat diubah.",
- "Pastikan AAB yang diunggah adalah AltoDrum-0.1.87.aab dan applicationId-nya com.altomedia.altodrum. Jika salah package, buat aplikasi baru; jangan mencoba mengganti package di AAB yang sudah terbit.",
+ "Pastikan AAB yang diunggah adalah AltoDrum-0.1.90.aab dan applicationId-nya com.altomedia.altodrum. Jika salah package, buat aplikasi baru; jangan mencoba mengganti package di AAB yang sudah terbit.",
  "Jangan mengganti applicationId saat update. Jika ingin produk baru dengan package berbeda, buat aplikasi Play terpisah."],
- "bullets":["Package: com.altomedia.altodrum.","Version name: 0.1.87.","Version code: 84.","Jangan mengubah package setelah rilis."],
+ "bullets":["Package: com.altomedia.altodrum.","Version name: 0.1.90.","Version code: 90.","Jangan mengubah package setelah rilis."],
  "image":"console-02-store-listing.png","caption":"Package name berasal dari AAB."},
 {"title":"Unggah ikon dan screenshot","paras":[
  "Siapkan ikon 512×512 PNG, feature graphic 1024×500, dan minimal 2 screenshot. Untuk AltoDrum, gunakan 6 screenshot landscape 1920×1080: Drum Play, Drum Kit, Mixer, Trigger Setup, MIDI Studio, dan Pengaturan.",
@@ -95,10 +95,10 @@ STEPS = [
  "bullets":["Login required: No.","Test account: Tidak perlu.","Hardware: ESP32/USB OTG untuk trigger.","Audio: jack headphone."],
  "image":"console-05-production.png","caption":"Ilustrasi App access/production."},
 {"title":"Unggah file AAB","paras":[
- "Buka Testing → Internal testing → Create new release. Unggah 02_BUILD/AltoDrum-0.1.87.aab. Play Console akan membaca package/version dari AAB.",
+ "Buka Testing → Internal testing → Create new release. Unggah 02_BUILD/AltoDrum-0.1.90.aab. Play Console akan membaca package/version dari AAB.",
  "Isi release notes dalam bahasa Indonesia. Tinjau peringatan Play Console (misalnya permission, SDK, signing). Perbaiki jika ada error sebelum menyimpan.",
  "Jangan mengunggah APK ke Play Console untuk produksi; Play memakai AAB. APK hanya untuk pengujian manual."],
- "bullets":["AAB: AltoDrum-0.1.87.aab.","Version: 0.1.87 (84).","Release notes: perubahan utama.","Periksa error/warning."],
+ "bullets":["AAB: AltoDrum-0.1.90.aab.","Version: 0.1.90 (90).","Release notes: perubahan utama.","Periksa error/warning."],
  "image":"console-04-testing.png","caption":"Ilustrasi upload AAB/internal testing."},
 {"title":"Atur Play App Signing","paras":[
  "Saat AAB pertama diunggah, Play Console menawarkan Play App Signing. Biarkan Google mengelola app signing key; developer memegang upload key.",
@@ -224,7 +224,7 @@ def md_for_step(i, s):
 
 md = INTRO + "\n" + "\n".join(md_for_step(i+1, s) for i, s in enumerate(STEPS))
 md += "\n## Lampiran A — Checklist rilis\n\n"
-for b in ["AAB 0.1.87 siap", "APK diuji di HP", "USB OTG/ESP32 diuji", "Audio jack/ampli diuji", "Screenshot perangkat nyata", "Privacy URL aktif", "Data safety diisi", "Content rating diisi", "Target audience 13+", "App access no login", "Ads no", "Permissions declaration", "Kontak aktif", "Internal testing selesai", "Closed testing selesai (jika wajib)", "Production access disetujui"]:
+for b in ["AAB 0.1.90 siap", "APK diuji di HP", "USB OTG/ESP32 diuji", "Audio jack/ampli diuji", "Screenshot perangkat nyata", "Privacy URL aktif", "Data safety diisi", "Content rating diisi", "Target audience 13+", "App access no login", "Ads no", "Permissions declaration", "Kontak aktif", "Internal testing selesai", "Closed testing selesai (jika wajib)", "Production access disetujui"]:
     md += f"- [ ] {b}\n"
 md += "\n## Lampiran B — Kontak\n\n- Developer: " + DEV + "\n- Email: " + EMAIL + "\n- Website: " + SITE + "\n"
 (TUT / "TUTORIAL_PUBLIKASI_GOOGLE_PLAY.md").write_text(md, encoding="utf-8")
@@ -273,7 +273,7 @@ figcaption{{font-size:8.5pt;color:#5b6875;margin-top:1.5mm;text-align:center}}
 <div class="cover"><img src="images/tutorial-cover.png" alt="Cover panduan"><h1>Panduan Publikasi<br>Google Play Store</h1><p><strong>{APP} {VER}</strong><br>{DEV}<br>{DATE}</p></div>
 <div class="toc"><h1>Daftar isi</h1><ol>{''.join(f'<li>{s["title"]}</li>' for s in STEPS)}</ol><p class="meta">Dokumen ini memakai ilustrasi. Tampilan Google Play Console dapat berubah. Screenshot aplikasi di paket adalah mockup; ganti dengan capture perangkat nyata sebelum unggah.</p><div class="note"><strong>Penting:</strong> Jangan mengunggah keystore/password. Jawaban Play Console harus sesuai perilaku aplikasi. Uji perangkat fisik dan closed testing sebelum production.</div></div>
 {step_html}
-<section class="step"><div class="stepnum">LAMPIRAN</div><h2>Checklist rilis</h2><ul>{''.join(f'<li>☐ {b}</li>' for b in ["AAB 0.1.87 siap","APK diuji di HP","USB OTG/ESP32 diuji","Audio jack/ampli diuji","Screenshot perangkat nyata","Privacy URL aktif","Data safety diisi","Content rating diisi","Target audience 13+","App access no login","Ads no","Permissions declaration","Kontak aktif","Internal testing selesai","Closed testing selesai (jika wajib)","Production access disetujui"])}</ul>
+<section class="step"><div class="stepnum">LAMPIRAN</div><h2>Checklist rilis</h2><ul>{''.join(f'<li>☐ {b}</li>' for b in ["AAB 0.1.90 siap","APK diuji di HP","USB OTG/ESP32 diuji","Audio jack/ampli diuji","Screenshot perangkat nyata","Privacy URL aktif","Data safety diisi","Content rating diisi","Target audience 13+","App access no login","Ads no","Permissions declaration","Kontak aktif","Internal testing selesai","Closed testing selesai (jika wajib)","Production access disetujui"])}</ul>
 <h2>Kontak</h2><p>{DEV}<br>{EMAIL}<br>{SITE}</p>
 <p class="footer">Dokumen dibuat untuk paket rilis {APP} {VER}. Ilustrasi bukan screenshot akun Google Play Console. Kebijakan/tampilan Google Play dapat berubah.</p></section>
 </body></html>"""
@@ -304,7 +304,7 @@ p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = p.add_run(f"Panduan Publikasi Google Play Store\n{APP} {VER}\n{DEV}\n{DATE}"); r.bold = True; r.font.size = Pt(15)
 doc.add_page_break()
 doc.add_heading("Sebelum mulai", level=1)
-for line in ["AAB: 02_BUILD/AltoDrum-0.1.87.aab", "APK uji: 02_BUILD/AltoDrum-0.1.87.apk", "Ikon: 03_PLAY_STORE/icon-512.png", "Feature graphic: 03_PLAY_STORE/feature-graphic-1024x500.png", "Screenshot: 03_PLAY_STORE/screenshots/", "Privacy: " + SITE + "privacy-policy.html", "Kontak: " + EMAIL]:
+for line in ["AAB: 02_BUILD/AltoDrum-0.1.90.aab", "APK uji: 02_BUILD/AltoDrum-0.1.90.apk", "Ikon: 03_PLAY_STORE/icon-512.png", "Feature graphic: 03_PLAY_STORE/feature-graphic-1024x500.png", "Screenshot: 03_PLAY_STORE/screenshots/", "Privacy: " + SITE + "privacy-policy.html", "Kontak: " + EMAIL]:
     doc.add_paragraph(line, style="List Bullet")
 doc.add_paragraph("Screenshot di paket adalah mockup; ganti dengan capture perangkat nyata. Ilustrasi Play Console bukan screenshot akun. Jangan mengunggah keystore/password.")
 doc.add_page_break()
@@ -325,7 +325,7 @@ for i, s in enumerate(STEPS, 1):
             print("docx image", s["image"], e)
 doc.add_page_break()
 doc.add_heading("Checklist rilis", level=1)
-for b in ["AAB 0.1.87 siap","APK diuji di HP","USB OTG/ESP32 diuji","Audio jack/ampli diuji","Screenshot perangkat nyata","Privacy URL aktif","Data safety diisi","Content rating diisi","Target audience 13+","App access no login","Ads no","Permissions declaration","Kontak aktif","Internal testing selesai","Closed testing selesai (jika wajib)","Production access disetujui"]:
+for b in ["AAB 0.1.90 siap","APK diuji di HP","USB OTG/ESP32 diuji","Audio jack/ampli diuji","Screenshot perangkat nyata","Privacy URL aktif","Data safety diisi","Content rating diisi","Target audience 13+","App access no login","Ads no","Permissions declaration","Kontak aktif","Internal testing selesai","Closed testing selesai (jika wajib)","Production access disetujui"]:
     doc.add_paragraph("☐ " + b)
 doc.add_heading("Kontak", level=1)
 doc.add_paragraph(f"{DEV}\n{EMAIL}\n{SITE}")

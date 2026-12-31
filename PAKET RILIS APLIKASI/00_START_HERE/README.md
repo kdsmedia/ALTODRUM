@@ -1,14 +1,14 @@
-# PAKET RILIS APLIKASI — AltoDrum 0.1.87
+# PAKET RILIS APLIKASI — AltoDrum 0.1.90
 
 Paket ini disiapkan untuk publikasi, distribusi, dokumentasi, promosi, dan pemeliharaan aplikasi **AltoDrum** dari **ALTOMEDIA INDONESIA**.
 
-- **Tanggal paket:** 28 Desember 2026
-- **Versi aplikasi:** 0.1.87 (version code 87)
+- **Tanggal paket:** 31 Desember 2026
+- **Versi aplikasi:** 0.1.90 (version code 90)
 - **Package / application ID:** `com.altomedia.altodrum`
-- **APK:** `02_BUILD/AltoDrum-0.1.87.apk`
-- **AAB:** `02_BUILD/AltoDrum-0.1.87.aab`
-- **Firmware ESP32:** `02_BUILD/AltoDrum-esp32-firmware-0.1.87.bin`
-- **Sumber:** `01_SOURCE_CODE/ALTODRUM/` dan `01_SOURCE_CODE/ALTODRUM-source-0.1.87.zip`
+- **APK:** `02_BUILD/AltoDrum-0.1.90.apk`
+- **AAB:** `02_BUILD/AltoDrum-0.1.90.aab`
+- **Firmware ESP32:** `02_BUILD/AltoDrum-esp32-firmware-0.1.90.bin`
+- **Sumber:** `01_SOURCE_CODE/ALTODRUM/` dan `01_SOURCE_CODE/ALTODRUM-source-0.1.90.zip`
 
 ## Mulai dari sini
 
@@ -25,7 +25,7 @@ Paket ini disiapkan untuk publikasi, distribusi, dokumentasi, promosi, dan pemel
 - Audio **tidak lewat USB**. Audio keluar dari jack headphone HP ke ampli/speaker aktif.
 - Tidak ada akun, iklan, analytics, atau server aplikasi. Pengaturan disimpan lokal di `SharedPreferences`.
 - Pembaruan APK memakai `version.json` di GitHub, HTTPS, dan verifikasi SHA-256 sebelum pemasangan.
-- Build APK/AAB 0.1.87 dibuat oleh GitHub Actions dan sudah ditandatangani. Sertifikat APK v2 dan AAB diverifikasi.
+- Build APK/AAB 0.1.90 dibuat oleh GitHub Actions dan sudah ditandatangani. Sertifikat APK v2 dan AAB diverifikasi.
 
 ## Batas penting paket ini
 
@@ -40,8 +40,8 @@ Paket ini disiapkan untuk publikasi, distribusi, dokumentasi, promosi, dan pemel
 
 | Berkas | SHA-256 |
 |---|---|
-| APK | `52b88518922c6a50f219dd3bce7195c155f0ea5b9ff0ef88879ce8a53541eb4b` |
-| AAB | `d88b32cab0e4516ff72b2b3684606e656696e15201e7fe0c9c429a832d0e37fe` |
-| Firmware | `2673ce20014e2e22d11a5c1acc386e25ad29547b19aeaa8b56094a575bd191cf` |
+| APK | `43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78` |
+| AAB | `dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d` |
+| Firmware | `8de227ca1c89e641bcd0d1f21bcef38dac18aa2eae6d7d1431497d606275d571` |
 
 Checksum lengkap ada di `02_BUILD/CHECKSUMS.sha256`.

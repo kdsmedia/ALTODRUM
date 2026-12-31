@@ -1,8 +1,8 @@
 Judul: Troubleshooting AltoDrum: Solusi Masalah Umum
 Deskripsi: Solusi masalah AltoDrum: ESP32 tidak terdeteksi, tidak ada suara, delay, kick kecil, double-hit, ADC2, update, dan MIDI.
-Tanggal: 28 Desember 2026
+Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.87
+Versi: AltoDrum 0.1.90
 Kata kunci: troubleshooting AltoDrum, ESP32 tidak terdeteksi, audio tidak keluar, delay, double hit
 
 RINGKASAN
@@ -27,12 +27,12 @@ Audio harus dari jack headphone ke ampli, bukan USB. Cek volume media, fader KIC
 Delay
 -----
 
-Build 0.1.87 memutar audio di thread serial dan buffer 192 frame. Delay aktual tergantung HP. Tutup aplikasi berat, gunakan mode audio normal, dan uji dengan headphone. Jika masih, catat latency dan perangkat.
+Build 0.1.90 memutar audio di thread serial dan buffer 192 frame. Delay aktual tergantung HP. Tutup aplikasi berat, gunakan mode audio normal, dan uji dengan headphone. Jika masih, catat latency dan perangkat.
 
 Kick kecil
 ----------
 
-Speaker HP tidak mampu sub-bass. Naikkan fader KICK/MASTER; gunakan headphone/ampli. Kick 0.1.87 sudah diberi midrange dan level +30%.
+Speaker HP tidak mampu sub-bass. Naikkan fader KICK/MASTER; gunakan headphone/ampli. Kick 0.1.90 sudah diberi midrange dan level +30%.
 
 Double-hit
 ----------
