@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.res.ColorStateList;
@@ -27,6 +28,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /** Popup pengaturan/info. Panduan hardware dan kebijakan privasi tidak ditampilkan di aplikasi; lihat repo. */
+@SuppressLint("SetTextI18n")
 final class InfoMenu {
     private static final int CYAN = 0xFF5FD4F5;
     private static final int WHITE = 0xFFE8EAED;

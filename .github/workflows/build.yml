@@ -56,6 +56,10 @@ jobs:
       - run: |
           git fetch origin main
           git reset --hard origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" HEAD; then
+            echo "main moved after build; refusing to publish stale artifacts."
+            exit 0
+          fi
           REMOTE_CODE=$(jq -r '.version_code // 0' ALTOMEDIA/version.json 2>/dev/null || echo 0)
           if [ "$REMOTE_CODE" -gt "$GITHUB_RUN_NUMBER" ]; then
             echo "Remote artifact build $REMOTE_CODE is newer than this run $GITHUB_RUN_NUMBER; skipping."

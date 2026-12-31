@@ -1,3 +1,4 @@
+- Update tanpa izin pemasangan: buka Play Store atau browser, pengguna memasang APK secara manual; REQUEST_INSTALL_PACKAGES dihapus.
 - Audit: perbaikan navigasi back Android 16, izin Bluetooth, receiver USB, dan verifikasi signature APK saat pembaruan.
 - Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas
 - MIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve
