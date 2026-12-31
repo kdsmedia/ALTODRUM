@@ -57,7 +57,6 @@ public class MainActivity extends ComponentActivity implements SerialInputOutput
                 if (!view.closePicker()) finish();
             }
         });
-        updateLoop.run();
         IntentFilter filter = new IntentFilter(PERMISSION);
         filter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED);
         filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
@@ -69,8 +68,17 @@ public class MainActivity extends ComponentActivity implements SerialInputOutput
         if (view != null) view.onPermissionsResult(code, result);
     }
 
-    @Override protected void onStart() { super.onStart(); connect(true); }
-    @Override protected void onStop() { disconnect("Terhenti"); super.onStop(); }
+    @Override protected void onStart() {
+        super.onStart();
+        connect(true);
+        updateHandler.removeCallbacks(updateLoop);
+        updateHandler.post(updateLoop);
+    }
+    @Override protected void onStop() {
+        updateHandler.removeCallbacks(updateLoop);
+        disconnect("Terhenti");
+        super.onStop();
+    }
     @Override protected void onDestroy() { updateHandler.removeCallbacks(updateLoop); unregisterReceiver(receiver); super.onDestroy(); }
 
     private void connect(boolean ask) {

@@ -1,3 +1,4 @@
+- Audit: perbaikan navigasi back Android 16, izin Bluetooth, receiver USB, dan verifikasi signature APK saat pembaruan.
 - Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas
 - MIDI Studio: MIDI Out/In USB & Bluetooth, program change, clock, velocity curve
 - Tutorial perakitan ESP32 + piezo tersedia di repo (TUTORIAL_ESP32_PIEZO.txt)
