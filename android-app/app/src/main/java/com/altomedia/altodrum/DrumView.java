@@ -108,7 +108,7 @@ final class DrumView extends View {
         return true;
     }
 
-    void status(String s) { status = s.toUpperCase(); invalidate(); }
+    void status(String s) { status = s.toUpperCase(java.util.Locale.ROOT); invalidate(); }
 
     /** peak = nilai ADC mentah; velocity dihitung dari pengaturan trigger pad. */
     void hit(int pad, int peak) {

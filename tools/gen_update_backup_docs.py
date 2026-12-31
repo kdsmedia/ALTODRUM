@@ -30,7 +30,10 @@ w("09_UPDATE_MAINTENANCE/VERSION_HISTORY.md", f"""
 
 | Versi | Build | Tanggal | Ringkasan |
 |---|---|---|---|
-| 0.1.87 | 84 | 27 Des 2026 | Trigger USB langsung di thread serial; buffer audio 192 frame; kick lebih terdengar; tutorial wiring dikoreksi |
+| 0.1.87 | 87 | 28 Des 2026 | **Target Android 16 (API 36)**, AGP 8.13.2, Gradle 8.13; memperbaiki error Play Console |
+| 0.1.86 | 86 | 27 Des 2026 | Artefak CI; masih target API 35, tidak dapat dipakai untuk update Play Store |
+| 0.1.85 | 85 | 27 Des 2026 | Artefak CI setelah perbaikan tutorial; target API 35 |
+| 0.1.84 | 84 | 27 Des 2026 | Trigger USB langsung di thread serial; buffer audio 192 frame; kick lebih terdengar; tutorial wiring dikoreksi |
 | 0.1.83 | 83 | 27 Des 2026 | Kick band-pass 90–300 Hz, body/punch/click, level +30% |
 | 0.1.82 | 82 | 27 Des 2026 | Volume output 4× + soft limiter |
 | 0.1.81 | 81 | 27 Des 2026 | Kick lebih bass, tidak snare-like |
@@ -44,9 +47,10 @@ w("09_UPDATE_MAINTENANCE/VERSION_HISTORY.md", f"""
 
 ## Status rilis
 
-- 0.1.87: build CI sukses; APK/AAB tersedia.
+- 0.1.87: build CI sukses; APK/AAB **targetSdk 36**; siap diunggah ulang ke Play Console.
+- 0.1.86/0.1.85: target API 35; **jangan dipakai** untuk update Play Store.
 - Uji perangkat fisik: belum.
-- Play Store: belum diunggah.
+- Play Store: unggah ulang AAB 0.1.87.
 """)
 
 w("09_UPDATE_MAINTENANCE/CHANGELOG.md", f"""
@@ -486,7 +490,7 @@ w("10_BACKUP/BACKUP_MANIFEST.md", f"""
 
 | Item | Berkas | Keterangan |
 |---|---|---|
-| Source code | `ALTODRUM-source-0.1.87.zip` | 234 file; termasuk Android, firmware, AUDIO, docs |
+| Source code | `ALTODRUM-source-0.1.87.zip` | 237 file di folder (234 di ZIP, tanpa APK/AAB/firmware); termasuk Android, firmware, AUDIO, docs |
 | Aset | `ALTODRUM-assets-0.1.87.zip` | Play Store, tutorial images, website images |
 | Konfigurasi | `ALTODRUM-config-0.1.87.zip` | Gradle, manifest, workflow, metadata |
 | Database | `NO_DATABASE.md` | Tidak ada database |

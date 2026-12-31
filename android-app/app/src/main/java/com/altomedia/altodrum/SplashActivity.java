@@ -1,6 +1,5 @@
 package com.altomedia.altodrum;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
@@ -15,12 +14,15 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 
 /** Splashscreen video intro (sekitar 5 detik), lalu masuk ke MainActivity. */
-public final class SplashActivity extends Activity {
+public final class SplashActivity extends ComponentActivity {
     private static final String TAG = "AltoSplash";
     private static final long FALLBACK_MS = 8000L;
     private FullScreenVideoView video;
@@ -52,6 +54,9 @@ public final class SplashActivity extends Activity {
         root.addView(video, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
         setContentView(root);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { launch(); }
+        });
 
         video.setOnPreparedListener(mp -> {
             if (launched || isFinishing() || isDestroyed()) return;
@@ -181,8 +186,6 @@ public final class SplashActivity extends Activity {
         }
         super.onDestroy();
     }
-
-    @Override public void onBackPressed() { launch(); }
 
     @Override public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);

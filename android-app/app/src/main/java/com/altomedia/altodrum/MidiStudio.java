@@ -1,6 +1,7 @@
 package com.altomedia.altodrum;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
@@ -535,6 +536,7 @@ final class MidiStudio {
         } catch (Throwable e) { return null; }
     }
 
+    @SuppressLint("MissingPermission")
     void startBtScan() {
         if (!supported) { status = "MIDI TIDAK DIDUKUNG PERANGKAT"; notifyUi(); return; }
         Activity a = activity();
@@ -578,6 +580,7 @@ final class MidiStudio {
         h.postDelayed(btStop, 8000);
     }
 
+    @SuppressLint("MissingPermission")
     private void stopBtScan() {
         if (btStop != null) { h.removeCallbacks(btStop); btStop = null; }
         if (btScanner != null) { try { btScanner.stopScan(btCallback); } catch (Throwable ignored) { } btScanner = null; }
@@ -610,6 +613,7 @@ final class MidiStudio {
         }
     };
 
+    @SuppressLint("MissingPermission")
     private void addBt(BluetoothDevice d) {
         if (d == null) return;
         String addr;
@@ -634,6 +638,7 @@ final class MidiStudio {
         catch (Throwable e) { return false; }
     }
 
+    @SuppressLint("MissingPermission")
     private void connectBt(BluetoothDevice d) {
         if (!supported || mm == null) { status = "MIDI TIDAK DIDUKUNG PERANGKAT"; notifyUi(); return; }
         String n;

@@ -171,7 +171,7 @@ Status per {DATE}. Tanda “Selesai dengan catatan” berarti file sudah dibuat 
 
 | Persyaratan | Status | Bukti / catatan |
 |---|---|---|
-| Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (234 file) + ZIP; termasuk Android, firmware, protokol, tes, tools, aset audio |
+| Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (237 file; ZIP 234 tanpa APK/AAB/firmware); termasuk Android, firmware, protokol, tes, tools, aset audio |
 | File APK | Selesai | `02_BUILD/AltoDrum-{VER}.apk`; versi 0.1.87/87; APK v2 signed |
 | File AAB | Selesai | `02_BUILD/AltoDrum-{VER}.aab`; jarsigner verified |
 | Signing config | Selesai dengan catatan | `02_BUILD/SIGNING.md`; tidak ada keystore/password di paket |
@@ -188,6 +188,7 @@ Status per {DATE}. Tanda “Selesai dengan catatan” berarti file sudah dibuat 
 | Play Console | Selesai dengan catatan | `06_PLAY_CONSOLE/` berisi jawaban; akun Play Console tidak diakses |
 | Tutorial publikasi | Selesai dengan catatan | PDF/DOCX/HTML 22 langkah + ilustrasi; bukan screenshot akun |
 | Artikel website/blog | Selesai | 10 artikel HTML di `08_WEBSITE/articles/`; 10 TXT + gabungan di `08_WEBSITE/artikel_txt/` |
+| Video izin Play Console | Selesai dengan catatan | `03_PLAY_STORE/promo/video/PERMISSION_DEMO_100s.mp4`; motion-graphics dari screenshot, bukan rekaman perangkat |
 | Halaman legal HTML | Selesai | Privacy, Terms, Disclaimer, About, Contact, FAQ, Copyright, Data Deletion, Security, Cookie |
 | SEO | Selesai | `08_WEBSITE/SEO_PLAN.md`, sitemap, robots, metadata, schema, OG |
 | Update/maintenance | Selesai | `09_UPDATE_MAINTENANCE/` |
@@ -219,7 +220,7 @@ Dijalankan pada {DATE}.
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Source code ada dan dapat dibuka | Lulus — 234 file, ZIP diuji dengan Python `zipfile` |
+| Source code ada dan dapat dibuka | Lulus — 237 file di folder; ZIP 234 file diuji dengan Python `zipfile` |
 | APK ada | Lulus — 17.551.225 byte |
 | AAB ada | Lulus — 13.647.744 byte |
 | APK signature | Lulus — APK v2 signature terdeteksi; sertifikat sama dengan AAB |
