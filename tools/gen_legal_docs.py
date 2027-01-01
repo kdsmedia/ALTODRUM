@@ -6,7 +6,7 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.90"
+VER = "0.1.91"
 DATE = "31 Desember 2026"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
@@ -82,8 +82,8 @@ Alamat MAC perangkat MIDI terakhir dapat disimpan lokal untuk menyambung ulang. 
 Aplikasi memakai `INTERNET` untuk:
 
 - memeriksa `version.json` di GitHub;
-- mengunduh APK pembaruan dari URL GitHub yang diizinkan;
-- memverifikasi SHA-256 sebelum pemasangan.
+- membuka Play Store atau tautan APK HTTPS;
+- pengguna memasang APK secara manual.
 
 Permintaan HTTPS tersebut mengirim alamat IP dan user-agent standar ke GitHub. GitHub adalah pihak ketiga independen dan dapat mencatat akses sesuai [Kebijakan Privasi GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). ALTOMEDIA tidak menerima atau menyimpan log tersebut.
 
@@ -357,9 +357,7 @@ Aplikasi: {APP} {VER} (`{PKGNAME}`)
 
 | Izin | Mengapa | Kapan | Data |
 |---|---|---|---|
-| `INTERNET` | Cek/unduh update GitHub | Saat cek update | IP dikirim ke GitHub |
-| `REQUEST_INSTALL_PACKAGES` | Pasang APK update | Saat pengguna menekan Pasang | APK lokal |
-| `POST_NOTIFICATIONS` | Notifikasi update | Android 13+ | Lokal |
+| `INTERNET` | Cek update dan membuka tautan unduhan | Saat cek update | IP dikirim ke GitHub |
 | `BLUETOOTH_SCAN` | Scan MIDI BLE | Saat MIDI BT | Lokal |
 | `BLUETOOTH_CONNECT` | Hubungkan MIDI BLE | Saat MIDI BT | Lokal |
 | `BLUETOOTH`/`BLUETOOTH_ADMIN` | MIDI BT Android ≤11 | Saat MIDI BT | Lokal |
@@ -369,13 +367,13 @@ Aplikasi: {APP} {VER} (`{PKGNAME}`)
 
 ## Tidak diminta
 
-Kamera, mikrofon, kontak, SMS, telepon, penyimpanan luas, lokasi untuk iklan.
+Kamera, mikrofon, kontak, SMS, telepon, penyimpanan luas, lokasi untuk iklan, izin pemasangan paket, dan izin notifikasi.
 
 ## Penjelasan izin sensitif
 
-- **REQUEST_INSTALL_PACKAGES**: hanya untuk update resmi dari GitHub setelah verifikasi SHA-256; pengguna tetap mengonfirmasi instalasi.
 - **BLUETOOTH_SCAN**: `neverForLocation`; tidak digunakan untuk lokasi.
 - **ACCESS_FINE_LOCATION**: hanya Android ≤11 untuk scan BLE; tidak untuk lokasi.
+- **REQUEST_INSTALL_PACKAGES**: tidak diminta; pembaruan melalui Play Store/browser.
 """)
 
 w("04_LEGAL/SECURITY_INFORMATION.md", f"""
@@ -384,10 +382,9 @@ w("04_LEGAL/SECURITY_INFORMATION.md", f"""
 ## 1. Update
 
 - HTTPS ke `raw.githubusercontent.com`.
-- Allowlist URL APK.
-- Verifikasi SHA-256.
-- Verifikasi package name.
-- Pengguna mengonfirmasi instalasi.
+- Hanya membuka Play Store atau browser.
+- Aplikasi tidak mengunduh/memasang APK sendiri.
+- Tidak ada `REQUEST_INSTALL_PACKAGES`.
 
 ## 2. Data
 
@@ -400,7 +397,7 @@ w("04_LEGAL/SECURITY_INFORMATION.md", f"""
 
 - Minimal sesuai fitur.
 - Bluetooth/lokasi hanya untuk MIDI BT.
-- `REQUEST_INSTALL_PACKAGES` hanya untuk update.
+- Tidak ada izin pemasangan paket atau notifikasi.
 
 ## 4. Hardware
 
@@ -408,27 +405,6 @@ w("04_LEGAL/SECURITY_INFORMATION.md", f"""
 - Jangan 5V ke GPIO.
 - Hindari ground loop.
 - Uji dengan volume rendah.
-
-## 5. Supply chain
-
-- Dependensi sedikit: usb-serial-for-android, AndroidX Core, JUnit.
-- Build CI dari source.
-- Jangan commit keystore/token.
-
-## 6. Pelaporan
-
-Laporkan kerentanan ke {EMAIL} dengan:
-
-- versi aplikasi;
-- langkah reproduksi;
-- dampak;
-- bukti (tanpa data pribadi orang lain).
-
-Kami akan meninjau dan menindaklanjuti secara wajar.
-
-## 7. Batasan
-
-Tidak ada audit keamanan pihak ketiga. Uji perangkat fisik dan Play Console belum dilakukan.
 """)
 
 w("04_LEGAL/COOKIE_POLICY.md", f"""

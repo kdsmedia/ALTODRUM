@@ -212,7 +212,7 @@ d = ImageDraw.Draw(im)
 rrect(im, (480, 130, 1440, 950), 28, (27, 31, 37, 250), (95, 212, 245, 90), 2)
 text(d, (520, 170), "PENGATURAN", 28, (232, 234, 237, 255), True)
 text(d, (520, 212), "AltoDrum  •  ALTOMEDIA INDONESIA", 15, (154, 163, 174, 255))
-items = [("i", "Tentang", "Tentang aplikasi dan fitur"), ("#", "Versi Aplikasi", "0.1.90 (build 90)"), ("U", "Periksa Pembaruan", "Cek rilis terbaru di GitHub"), ("@", "Hubungi Admin", "altomediaindonesia@gmail.com"), ("*", "Beri Rating", "Dukung di Play Store"), ("!", "Disclaimer", "Batasan dan keamanan perangkat")]
+items = [("i", "Tentang", "Tentang aplikasi dan fitur"), ("#", "Versi Aplikasi", "0.1.91 (build 91)"), ("U", "Periksa Pembaruan", "Cek rilis terbaru di GitHub"), ("@", "Hubungi Admin", "altomediaindonesia@gmail.com"), ("*", "Beri Rating", "Dukung di Play Store"), ("!", "Disclaimer", "Batasan dan keamanan perangkat")]
 for i, (g, t, s) in enumerate(items):
     y = 270 + i * 105
     d.rounded_rectangle((520, y, 1400, y + 88), radius=16, fill=(35, 40, 48, 255), outline=(95, 212, 245, 50))
@@ -311,8 +311,8 @@ def console(title, sub, fields, button="SIMPAN", out="console.png"):
 console("Buat aplikasi baru", "Nama, bahasa, jenis aplikasi, dan deklarasi awal.", [("Nama aplikasi", "AltoDrum"), ("Bahasa default", "Bahasa Indonesia (id)"), ("Jenis aplikasi", "Aplikasi"), ("Gratis / berbayar", "Gratis")], "BUAT APLIKASI", "console-01-create-app.png")
 console("Store listing", "Detail listing yang dilihat pengguna.", [("Nama aplikasi", "AltoDrum"), ("Deskripsi singkat", "Drum elektronik Android + trigger ESP32"), ("Deskripsi lengkap", "10 kit, mixer, trigger, MIDI Studio..."), ("Kategori", "Musik & Audio")], "SIMPAN", "console-02-store-listing.png")
 console("Data safety", "Jawaban harus sesuai perilaku aplikasi.", [("Data dikumpulkan", "Tidak ada"), ("Data dibagikan", "Tidak ada"), ("Enkripsi transit", "Ya (HTTPS untuk update)"), ("Penghapusan data", "Pengaturan lokal dapat dihapus")], "BERIKUTNYA", "console-03-data-safety.png")
-console("Pengujian", "Internal / closed testing sebelum produksi.", [("Track", "Internal testing"), ("Rilis", "0.1.90 (90)"), ("Negara", "Indonesia + negara lain"), ("Penguji", "Email penguji internal")], "BUAT RILIS", "console-04-testing.png")
-console("Produksi", "Ajukan rilis setelah testing dan deklarasi selesai.", [("Negara", "Semua negara"), ("Harga", "Gratis"), ("AAB", "AltoDrum-0.1.90.aab"), ("Status", "Siap ditinjau")], "AJUKAN TINJAUAN", "console-05-production.png")
+console("Pengujian", "Internal / closed testing sebelum produksi.", [("Track", "Internal testing"), ("Rilis", "0.1.91 (91)"), ("Negara", "Indonesia + negara lain"), ("Penguji", "Email penguji internal")], "BUAT RILIS", "console-04-testing.png")
+console("Produksi", "Ajukan rilis setelah testing dan deklarasi selesai.", [("Negara", "Semua negara"), ("Harga", "Gratis"), ("AAB", "AltoDrum-0.1.91.aab"), ("Status", "Siap ditinjau")], "AJUKAN TINJAUAN", "console-05-production.png")
 console("Kebijakan & penolakan", "Tindak lanjuti email Google Play.", [("Cek", "Kebijakan Program Developer"), ("Perbaiki", "Data safety / privacy / konten"), ("Unggah ulang", "AAB versi lebih tinggi"), ("Ajukan", "Tinjauan ulang")], "BUKA KEBIJAKAN", "console-06-policy.png")
 
 # copy website images

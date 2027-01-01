@@ -767,7 +767,12 @@ final class DrumView extends View {
         if (power) for (int i = 0; i < 12; i++) if (System.currentTimeMillis() - hit[i] < SWING_MS) { postInvalidateDelayed(16); break; }
     }
 
+    @Override public boolean performClick() {
+        return super.performClick();
+    }
+
     @Override public boolean onTouchEvent(MotionEvent e) {
+        if (e.getAction() == MotionEvent.ACTION_UP) performClick();
         float x = (e.getX() - dx) / scale + 170, y = (e.getY() - dy) / scale + 85;
                 int act = e.getAction();
         boolean held = act == MotionEvent.ACTION_DOWN || act == MotionEvent.ACTION_MOVE;

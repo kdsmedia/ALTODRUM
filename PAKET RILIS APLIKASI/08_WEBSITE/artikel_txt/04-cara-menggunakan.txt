@@ -2,7 +2,7 @@ Judul: Cara Menggunakan AltoDrum dari Instalasi sampai Bermain
 Deskripsi: Panduan menggunakan AltoDrum: instal APK, hubungkan ESP32 USB OTG, atur audio jack headphone, mainkan pad, mixer, trigger, dan MIDI.
 Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.90
+Versi: AltoDrum 0.1.91
 Kata kunci: cara menggunakan AltoDrum, instal AltoDrum, USB OTG ESP32, drum Android, mixer drum
 
 RINGKASAN
@@ -21,7 +21,7 @@ Instal aplikasi
 
 Pasang APK dari paket rilis atau Play Store (jika sudah tersedia). Aktifkan izin instal dari sumber tidak dikenal hanya untuk aplikasi pemasang/berkas. Setelah terpasang, buka AltoDrum. Video splash 5 detik akan tampil, lalu layar drum.
 
-Jika memakai ADB: adb install -r AltoDrum-0.1.90.apk. Versi yang benar adalah 0.1.90/90.
+Jika memakai ADB: adb install -r AltoDrum-0.1.91.apk. Versi yang benar adalah 0.1.91/91.
 
 Hubungkan ESP32
 ---------------

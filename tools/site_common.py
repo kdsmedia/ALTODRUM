@@ -9,7 +9,7 @@ APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 EMAIL = "altomediaindonesia@gmail.com"
 DATE = "2026-12-31"
-VER = "0.1.90"
+VER = "0.1.91"
 
 TEMPLATE = Template("""<!doctype html>
 <html lang="id">

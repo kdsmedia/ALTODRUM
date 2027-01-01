@@ -4,11 +4,11 @@ Status per 31 Desember 2026. Tanda “Selesai dengan catatan” berarti file sud
 
 | Persyaratan | Status | Bukti / catatan |
 |---|---|---|
-| Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (237 file; ZIP 235 tanpa APK/AAB/firmware); termasuk Android, firmware, protokol, tes, tools, aset audio |
-| File APK | Selesai | `02_BUILD/AltoDrum-0.1.90.apk`; versi 0.1.90/90; APK v2 signed |
-| File AAB | Selesai | `02_BUILD/AltoDrum-0.1.90.aab`; jarsigner verified |
+| Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (249 file; ZIP 244 tanpa APK/AAB/firmware); termasuk Android, firmware, protokol, tes, tools, aset audio |
+| File APK | Selesai | `02_BUILD/AltoDrum-0.1.91.apk`; versi 0.1.91/91; APK v2 signed |
+| File AAB | Selesai | `02_BUILD/AltoDrum-0.1.91.aab`; jarsigner verified |
 | Signing config | Selesai dengan catatan | `02_BUILD/SIGNING.md`; tidak ada keystore/password di paket |
-| Package/version | Selesai | `com.altomedia.altodrum`, 0.1.90, code 90 |
+| Package/version | Selesai | `com.altomedia.altodrum`, 0.1.91, code 91 |
 | Dokumentasi build | Selesai | `01_SOURCE_CODE/ALTODRUM/BUILD_INSTRUCTIONS.md`, `02_BUILD/BUILD_INFO.md` |
 | Ikon 512 | Selesai | `03_PLAY_STORE/icon-512.png` (512×512) |
 | Feature graphic 1024×500 | Selesai | `03_PLAY_STORE/feature-graphic-1024x500.png` |
@@ -36,7 +36,7 @@ Status per 31 Desember 2026. Tanda “Selesai dengan catatan” berarti file sud
 4. **Siapkan akun Google Play Developer** dan selesaikan verifikasi identitas.
 5. **Backup keystore** di tempat aman; jangan unggah ke repo.
 6. **Jalankan closed testing** dan perbaiki temuan sebelum production.
-7. **Tinjau deklarasi `REQUEST_INSTALL_PACKAGES`**; pastikan kebijakan self-update diterima Google Play.
+7. **Tidak ada izin pemasangan aplikasi**: pembaruan dibuka melalui Play Store atau browser; pengguna memasang APK secara manual.
 
 ## Batasan yang tidak dapat diselesaikan di lingkungan ini
 

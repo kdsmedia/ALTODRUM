@@ -2,6 +2,14 @@
 
 Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
+## 0.1.91
+
+- Menghapus `REQUEST_INSTALL_PACKAGES` dan `POST_NOTIFICATIONS`; pembaruan dibuka lewat Play Store/browser.
+- Menghapus FileProvider dan alur unduh/pasang APK otomatis.
+- Update dialog: Buka Play Store / Unduh APK / Nanti.
+- Perbaikan warning lint: accessibility `performClick`, monochrome icon, izin Bluetooth target API, splash.
+- Perbaikan race publish CI: menolak artifact dari commit yang sudah tidak menjadi ancestor `main`.
+
 ## 0.1.90
 
 - Audit: navigasi back Android 16, izin Bluetooth, receiver USB, dan verifikasi signature APK.
@@ -23,4 +31,4 @@ Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
 ## Catatan
 
-Changelog ini adalah ringkasan kumulatif build 0.1.90. Untuk riwayat per build, lihat Git history/CI artifacts.
+Changelog ini adalah ringkasan kumulatif build 0.1.91. Untuk riwayat per build, lihat Git history/CI artifacts.

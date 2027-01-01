@@ -4,9 +4,7 @@ Sumber: `android-app/app/src/main/AndroidManifest.xml`.
 
 | Permission / feature | Tujuan | Catatan |
 |---|---|---|
-| `INTERNET` | Cek update `version.json` dan unduh APK dari GitHub | HTTPS |
-| `REQUEST_INSTALL_PACKAGES` | Memasang APK pembaruan setelah SHA-256 cocok | Sensitive; perlu deklarasi Play |
-| `POST_NOTIFICATIONS` | Notifikasi pembaruan (Android 13+) | Opsional |
+| `INTERNET` | Cek update `version.json` dan membuka tautan unduhan | HTTPS |
 | `BLUETOOTH` (maxSdk 30) | MIDI Bluetooth lama | Hanya saat MIDI BT |
 | `BLUETOOTH_ADMIN` (maxSdk 30) | Scan/pair MIDI BT lama | Hanya saat MIDI BT |
 | `ACCESS_FINE_LOCATION` (maxSdk 30) | Scan BLE pada Android 11 ke bawah | Tidak dipakai untuk lokasi |
@@ -27,4 +25,4 @@ Sumber: `android-app/app/src/main/AndroidManifest.xml`.
 
 ## Catatan Play Store
 
-`REQUEST_INSTALL_PACKAGES` dan `BLUETOOTH_SCAN` memerlukan perhatian kebijakan. Aplikasi tidak berfungsi sebagai toko aplikasi; izin instalasi hanya untuk update resmi AltoDrum dari URL GitHub yang diizinkan.
+`BLUETOOTH_SCAN` memerlukan perhatian kebijakan. Aplikasi tidak meminta izin pemasangan paket; pembaruan dibuka melalui Play Store atau browser.

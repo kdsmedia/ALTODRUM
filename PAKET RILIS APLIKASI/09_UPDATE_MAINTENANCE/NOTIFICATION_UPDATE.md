@@ -1,18 +1,16 @@
-# Notifikasi pembaruan
+# Pemberitahuan pembaruan
 
 ## In-app
 
-- `Updater.check()` saat aplikasi dibuka dan setiap 6 jam.
-- Manual: PENGATURAN → Periksa Pembaruan.
-- Dialog menampilkan versi, tanggal, changelog, tombol Unduh/Nanti.
+- `Updater.check()` saat aplikasi dibuka dan manual dari PENGATURAN.
+- Dialog menampilkan versi, tanggal, changelog, dan tombol Play Store/Unduh APK/Nanti.
 - Jika `mandatory`/di bawah minimum, tombol Nanti tidak ditampilkan.
 
-## Android notification
+## Tanpa notifikasi Android
 
-- Channel `update`.
-- Ikon download.
-- Izin `POST_NOTIFICATIONS` Android 13+.
-- Bukan push notification; tidak ada token/FCM.
+- Aplikasi tidak meminta `POST_NOTIFICATIONS`.
+- Tidak ada channel, push, FCM, atau token perangkat.
+- Pengguna membuka aplikasi untuk melihat pembaruan.
 
 ## Metadata
 
@@ -20,8 +18,8 @@
 
 ```json
 {
-  "version_code": 84,
-  "version_name": "0.1.90",
+  "version_code": 91,
+  "version_name": "0.1.91",
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_url": "https://raw.githubusercontent.com/.../AltoDrum.apk",
@@ -34,5 +32,5 @@
 
 - Ubah version_code lebih tinggi di server uji.
 - Pastikan dialog muncul.
-- Unduh, verifikasi SHA, install.
-- Pastikan package name cocok.
+- Tekan Buka Play Store atau Unduh APK; browser terbuka.
+- Pastikan tidak ada permintaan izin pemasangan dari aplikasi.

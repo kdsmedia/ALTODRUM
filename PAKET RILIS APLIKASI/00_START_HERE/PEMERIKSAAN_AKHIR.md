@@ -4,12 +4,12 @@ Dijalankan pada 31 Desember 2026.
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Source code ada dan dapat dibuka | Lulus — 237 file di folder; ZIP 235 file diuji dengan Python `zipfile` |
-| APK ada | Lulus — 17.690.688 byte |
-| AAB ada | Lulus — 13.788.326 byte |
+| Source code ada dan dapat dibuka | Lulus — 249 file di folder; ZIP 244 file diuji dengan Python `zipfile` |
+| APK ada | Lulus — 17.686.644 byte |
+| AAB ada | Lulus — 13.784.384 byte |
 | APK signature | Lulus — APK v2 signature terdeteksi; sertifikat sama dengan AAB |
 | AAB signature | Lulus — `jarsigner -verify` menyatakan `jar verified` |
-| Package/version | Lulus — `com.altomedia.altodrum`, 0.1.90, code 90 |
+| Package/version | Lulus — `com.altomedia.altodrum`, 0.1.91, code 91 |
 | Min/target SDK | Lulus — min 26, target/compile 36 |
 | Unit test Android | Lulus — 17 tes |
 | Test protokol/trigger firmware | Lulus — `protocol OK`, `trigger OK` |

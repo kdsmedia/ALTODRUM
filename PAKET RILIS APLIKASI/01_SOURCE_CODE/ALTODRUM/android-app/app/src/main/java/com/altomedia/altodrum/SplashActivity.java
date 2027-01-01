@@ -1,5 +1,6 @@
 package com.altomedia.altodrum;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
@@ -22,6 +23,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 
 /** Splashscreen video intro (sekitar 5 detik), lalu masuk ke MainActivity. */
+@SuppressLint("CustomSplashScreen")
 public final class SplashActivity extends ComponentActivity {
     private static final String TAG = "AltoSplash";
     private static final long FALLBACK_MS = 8000L;

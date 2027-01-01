@@ -1,12 +1,10 @@
 # Informasi izin aplikasi
 
-Aplikasi: AltoDrum 0.1.90 (`com.altomedia.altodrum`)
+Aplikasi: AltoDrum 0.1.91 (`com.altomedia.altodrum`)
 
 | Izin | Mengapa | Kapan | Data |
 |---|---|---|---|
-| `INTERNET` | Cek/unduh update GitHub | Saat cek update | IP dikirim ke GitHub |
-| `REQUEST_INSTALL_PACKAGES` | Pasang APK update | Saat pengguna menekan Pasang | APK lokal |
-| `POST_NOTIFICATIONS` | Notifikasi update | Android 13+ | Lokal |
+| `INTERNET` | Cek update dan membuka tautan unduhan | Saat cek update | IP dikirim ke GitHub |
 | `BLUETOOTH_SCAN` | Scan MIDI BLE | Saat MIDI BT | Lokal |
 | `BLUETOOTH_CONNECT` | Hubungkan MIDI BLE | Saat MIDI BT | Lokal |
 | `BLUETOOTH`/`BLUETOOTH_ADMIN` | MIDI BT Android ≤11 | Saat MIDI BT | Lokal |
@@ -16,10 +14,10 @@ Aplikasi: AltoDrum 0.1.90 (`com.altomedia.altodrum`)
 
 ## Tidak diminta
 
-Kamera, mikrofon, kontak, SMS, telepon, penyimpanan luas, lokasi untuk iklan.
+Kamera, mikrofon, kontak, SMS, telepon, penyimpanan luas, lokasi untuk iklan, izin pemasangan paket, dan izin notifikasi.
 
 ## Penjelasan izin sensitif
 
-- **REQUEST_INSTALL_PACKAGES**: hanya untuk update resmi dari GitHub setelah verifikasi SHA-256; pengguna tetap mengonfirmasi instalasi.
 - **BLUETOOTH_SCAN**: `neverForLocation`; tidak digunakan untuk lokasi.
 - **ACCESS_FINE_LOCATION**: hanya Android ≤11 untuk scan BLE; tidak untuk lokasi.
+- **REQUEST_INSTALL_PACKAGES**: tidak diminta; pembaruan melalui Play Store/browser.

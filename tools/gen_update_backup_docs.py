@@ -10,8 +10,8 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.90"
-CODE = "90"
+VER = "0.1.91"
+CODE = "91"
 DATE = "31 Desember 2026"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
@@ -30,6 +30,7 @@ w("09_UPDATE_MAINTENANCE/VERSION_HISTORY.md", f"""
 
 | Versi | Build | Tanggal | Ringkasan |
 |---|---|---|---|
+| 0.1.91 | 91 | 31 Des 2026 | Hapus `REQUEST_INSTALL_PACKAGES`/notifikasi; update lewat Play Store/browser; perbaikan warning lint |
 | 0.1.90 | 90 | 31 Des 2026 | Audit penuh: back Android 16, izin Bluetooth, receiver USB, verifikasi signature APK, pemulihan audio |
 | 0.1.87 | 87 | 28 Des 2026 | **Target Android 16 (API 36)**, AGP 8.13.2, Gradle 8.13; memperbaiki error Play Console |
 | 0.1.86 | 86 | 27 Des 2026 | Artefak CI; masih target API 35, tidak dapat dipakai untuk update Play Store |
@@ -44,21 +45,29 @@ w("09_UPDATE_MAINTENANCE/VERSION_HISTORY.md", f"""
 | 0.1.77 | 77 | 27 Des 2026 | Pengaturan/power/knob |
 | 0.1.76 | 76 | 27 Des 2026 | MIDI Studio, panel, tutorial |
 
-> Riwayat lengkap ada di `ALTOMEDIA/changelog.txt` dan riwayat Git. Tabel ini hanya merangkum build yang relevan dengan paket 0.1.90.
+> Riwayat lengkap ada di `ALTOMEDIA/changelog.txt` dan riwayat Git. Tabel ini hanya merangkum build yang relevan dengan paket 0.1.91.
 
 ## Status rilis
 
-- 0.1.90: build CI sukses; audit Android 16 dan hardening updater; APK/AAB siap.
+- 0.1.91: build CI; tanpa izin pemasangan, update Play Store/browser; APK/AAB siap.
 - 0.1.87: targetSdk 36; build Play Console sebelumnya.
 - 0.1.86/0.1.85: target API 35; **jangan dipakai** untuk update Play Store.
 - Uji perangkat fisik: belum.
-- Play Store: unggah AAB 0.1.90.
+- Play Store: unggah AAB 0.1.91.
 """)
 
 w("09_UPDATE_MAINTENANCE/CHANGELOG.md", f"""
 # Changelog — {APP}
 
 Sumber kanonik: `ALTOMEDIA/changelog.txt`.
+
+## 0.1.91
+
+- Menghapus `REQUEST_INSTALL_PACKAGES` dan `POST_NOTIFICATIONS`; pembaruan dibuka lewat Play Store/browser.
+- Menghapus FileProvider dan alur unduh/pasang APK otomatis.
+- Update dialog: Buka Play Store / Unduh APK / Nanti.
+- Perbaikan warning lint: accessibility `performClick`, monochrome icon, izin Bluetooth target API, splash.
+- Perbaikan race publish CI: menolak artifact dari commit yang sudah tidak menjadi ancestor `main`.
 
 ## 0.1.90
 
@@ -81,13 +90,19 @@ Sumber kanonik: `ALTOMEDIA/changelog.txt`.
 
 ## Catatan
 
-Changelog ini adalah ringkasan kumulatif build 0.1.90. Untuk riwayat per build, lihat Git history/CI artifacts.
+Changelog ini adalah ringkasan kumulatif build 0.1.91. Untuk riwayat per build, lihat Git history/CI artifacts.
 """)
 
-w("09_UPDATE_MAINTENANCE/RELEASE_NOTES_0.1.90.md", f"""
-# Release notes — {APP} 0.1.90
+w("09_UPDATE_MAINTENANCE/RELEASE_NOTES_0.1.91.md", f"""
+# Release notes — {APP} 0.1.91
 
 ## Yang baru
+
+- `REQUEST_INSTALL_PACKAGES` dan `POST_NOTIFICATIONS` dihapus.
+- Pembaruan dibuka melalui Play Store atau browser; pengguna memasang APK manual.
+- Tidak ada FileProvider, unduhan APK otomatis, atau pemasangan dari dalam aplikasi.
+
+## Perbaikan sebelumnya
 
 - Trigger USB OTG diproses langsung di thread serial; audio tidak menunggu UI.
 - Buffer audio 192 frame; latency lebih rendah.
@@ -154,7 +169,7 @@ GITHUB_RUN_NUMBER=85 gradle -p android-app assembleRelease bundleRelease
 
 ```bash
 git add .
-git commit -m "Rilis 0.1.90: ..."
+git commit -m "Rilis 0.1.91: ..."
 git push origin main
 ```
 
@@ -259,7 +274,7 @@ w("09_UPDATE_MAINTENANCE/BUG_CRASH.md", f"""
 
 ## 1. Reproduksi
 
-- Catat versi aplikasi (0.1.90/90), HP, Android, firmware.
+- Catat versi aplikasi (0.1.91/91), HP, Android, firmware.
 - Catat langkah, input, dan hasil.
 - Cek apakah terjadi tanpa ESP32.
 
@@ -300,21 +315,19 @@ Hentikan rollout, perbaiki, unggah versionCode baru. Jangan menurunkan versionCo
 """)
 
 w("09_UPDATE_MAINTENANCE/NOTIFICATION_UPDATE.md", """
-# Notifikasi pembaruan
+# Pemberitahuan pembaruan
 
 ## In-app
 
-- `Updater.check()` saat aplikasi dibuka dan setiap 6 jam.
-- Manual: PENGATURAN → Periksa Pembaruan.
-- Dialog menampilkan versi, tanggal, changelog, tombol Unduh/Nanti.
+- `Updater.check()` saat aplikasi dibuka dan manual dari PENGATURAN.
+- Dialog menampilkan versi, tanggal, changelog, dan tombol Play Store/Unduh APK/Nanti.
 - Jika `mandatory`/di bawah minimum, tombol Nanti tidak ditampilkan.
 
-## Android notification
+## Tanpa notifikasi Android
 
-- Channel `update`.
-- Ikon download.
-- Izin `POST_NOTIFICATIONS` Android 13+.
-- Bukan push notification; tidak ada token/FCM.
+- Aplikasi tidak meminta `POST_NOTIFICATIONS`.
+- Tidak ada channel, push, FCM, atau token perangkat.
+- Pengguna membuka aplikasi untuk melihat pembaruan.
 
 ## Metadata
 
@@ -322,8 +335,8 @@ w("09_UPDATE_MAINTENANCE/NOTIFICATION_UPDATE.md", """
 
 ```json
 {
-  "version_code": 84,
-  "version_name": "0.1.90",
+  "version_code": 91,
+  "version_name": "0.1.91",
   "minimum_version_code": 1,
   "mandatory": false,
   "apk_url": "https://raw.githubusercontent.com/.../AltoDrum.apk",
@@ -336,8 +349,8 @@ w("09_UPDATE_MAINTENANCE/NOTIFICATION_UPDATE.md", """
 
 - Ubah version_code lebih tinggi di server uji.
 - Pastikan dialog muncul.
-- Unduh, verifikasi SHA, install.
-- Pastikan package name cocok.
+- Tekan Buka Play Store atau Unduh APK; browser terbuka.
+- Pastikan tidak ada permintaan izin pemasangan dari aplikasi.
 """)
 
 w("09_UPDATE_MAINTENANCE/MAINTENANCE_CALENDAR.md", f"""
@@ -401,7 +414,7 @@ except Exception:
     print("copied source backup")
 
 # assets zip
-assets_zip = bak / "ALTODRUM-assets-0.1.90.zip"
+assets_zip = bak / "ALTODRUM-assets-0.1.91.zip"
 with zipfile.ZipFile(assets_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     for base in [PKG / "03_PLAY_STORE", PKG / "07_TUTORIAL_PUBLIKASI" / "images", PKG / "08_WEBSITE" / "assets"]:
         for p in sorted(base.rglob("*")):
@@ -410,7 +423,7 @@ with zipfile.ZipFile(assets_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as 
 print("assets zip", assets_zip.stat().st_size)
 
 # config zip
-config_zip = bak / "ALTODRUM-config-0.1.90.zip"
+config_zip = bak / "ALTODRUM-config-0.1.91.zip"
 configs = [
     ROOT / "android-app/app/build.gradle",
     ROOT / "android-app/build.gradle",
@@ -475,11 +488,11 @@ w("10_BACKUP/ARCHIVE_VERSIONS.md", f"""
 
 ## Tersedia di paket
 
-- 0.1.90 APK/AAB/firmware.
+- 0.1.91 APK/AAB/firmware.
 
 ## Riwayat
 
-Build 0.1.76–0.1.90 tercatat di Git history dan CI artifacts. Build lama tidak disalin ke paket ini untuk menghindari duplikasi besar.
+Build 0.1.76–0.1.91 tercatat di Git history dan CI artifacts. Build lama tidak disalin ke paket ini untuk menghindari duplikasi besar.
 
 ## Rekomendasi arsip
 
@@ -494,9 +507,9 @@ w("10_BACKUP/BACKUP_MANIFEST.md", f"""
 
 | Item | Berkas | Keterangan |
 |---|---|---|
-| Source code | `ALTODRUM-source-0.1.90.zip` | 237 file di folder (ZIP 235 file, tanpa APK/AAB/firmware); termasuk Android, firmware, AUDIO, docs |
-| Aset | `ALTODRUM-assets-0.1.90.zip` | Play Store, tutorial images, website images |
-| Konfigurasi | `ALTODRUM-config-0.1.90.zip` | Gradle, manifest, workflow, metadata |
+| Source code | `ALTODRUM-source-0.1.91.zip` | 249 file di folder (ZIP 244 file, tanpa APK/AAB/firmware); termasuk Android, firmware, AUDIO, docs |
+| Aset | `ALTODRUM-assets-0.1.91.zip` | Play Store, tutorial images, website images |
+| Konfigurasi | `ALTODRUM-config-0.1.91.zip` | Gradle, manifest, workflow, metadata |
 | Database | `NO_DATABASE.md` | Tidak ada database |
 | Signing | `SIGNING_KEY.md` | Tidak ada keystore di paket |
 | Checksum | `CHECKSUMS.sha256` | SHA-256 semua arsip |
@@ -508,7 +521,7 @@ w("10_BACKUP/BACKUP_MANIFEST.md", f"""
 
 ## Catatan
 
-- Source backup adalah hardlink/salinan dari `01_SOURCE_CODE/ALTODRUM-source-0.1.90.zip`.
+- Source backup adalah hardlink/salinan dari `01_SOURCE_CODE/ALTODRUM-source-0.1.91.zip`.
 - Jangan menghapus salah satu tanpa memeriksa yang lain.
 - Backup ini tidak menggantikan backup Git/offsite.
 """)
@@ -519,7 +532,7 @@ w("10_BACKUP/RESTORE.md", f"""
 ## 1. Ekstrak source
 
 ```bash
-unzip ALTODRUM-source-0.1.90.zip
+unzip ALTODRUM-source-0.1.91.zip
 cd ALTODRUM
 ```
 
@@ -550,7 +563,7 @@ g++ -std=c++17 tests/test_trigger.cpp -o /tmp/tt && /tmp/tt
 
 ## 5. Verifikasi
 
-- APK version 0.1.90/90.
+- APK version 0.1.91/91.
 - Package `com.altomedia.altodrum`.
 - SHA-256 APK `d811e2...`.
 - AAB `d30eb4...`.
@@ -561,7 +574,7 @@ Tidak ada database. Tidak ada restore SQL.
 
 ## 7. Aset
 
-Ekstrak `ALTODRUM-assets-0.1.90.zip` ke folder paket jika hilang.
+Ekstrak `ALTODRUM-assets-0.1.91.zip` ke folder paket jika hilang.
 """)
 
 # checksums

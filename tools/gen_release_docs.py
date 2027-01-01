@@ -6,14 +6,14 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.90"
-CODE = "90"
+VER = "0.1.91"
+CODE = "91"
 MIN = "26"
 TARGET = "36"
 COMPILE = "36"
-APK_SHA = "43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78"
-AAB_SHA = "dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d"
-FW_SHA = "8de227ca1c89e641bcd0d1f21bcef38dac18aa2eae6d7d1431497d606275d571"
+APK_SHA = "857249e42357bc00694df1c203941540f108d1ed6de36423e51e9adb6e375a1f"
+AAB_SHA = "0fd54ff26ee27c3711048d022b1a96d89da59186f4c1fcc079e929fe438d91b6"
+FW_SHA = "da053c7f12200bc528c025bc32c4ef945d2d50512fa4f52c3c79573f3915f54d"
 CERT_SHA256 = "0A:81:BD:C3:E0:D9:94:C6:1E:E8:5F:E9:7A:EC:05:CF:81:20:50:FA:81:BB:31:AD:C7:77:CA:93:53:9C:E7:2D"
 CERT_SHA1 = "4F:16:A6:FE:00:82:9A:88:38:24:CD:5A:BD:AF:28:37:8C:AB:A4:8D"
 DATE = "31 Desember 2026"
@@ -56,8 +56,8 @@ Paket ini disiapkan untuk publikasi, distribusi, dokumentasi, promosi, dan pemel
 - Aplikasi adalah modul suara drum elektronik Android yang menerima trigger dari ESP32 lewat USB OTG.
 - Audio **tidak lewat USB**. Audio keluar dari jack headphone HP ke ampli/speaker aktif.
 - Tidak ada akun, iklan, analytics, atau server aplikasi. Pengaturan disimpan lokal di `SharedPreferences`.
-- Pembaruan APK memakai `version.json` di GitHub, HTTPS, dan verifikasi SHA-256 sebelum pemasangan.
-- Build APK/AAB 0.1.90 dibuat oleh GitHub Actions dan sudah ditandatangani. Sertifikat APK v2 dan AAB diverifikasi.
+- Pembaruan memakai `version.json` di GitHub; aplikasi membuka Play Store/browser, pengguna memasang manual.
+- Build APK/AAB 0.1.91 dibuat oleh GitHub Actions dan sudah ditandatangani. Sertifikat APK v2 dan AAB diverifikasi.
 
 ## Batas penting paket ini
 
@@ -171,11 +171,11 @@ Status per {DATE}. Tanda “Selesai dengan catatan” berarti file sudah dibuat 
 
 | Persyaratan | Status | Bukti / catatan |
 |---|---|---|
-| Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (237 file; ZIP 235 tanpa APK/AAB/firmware); termasuk Android, firmware, protokol, tes, tools, aset audio |
-| File APK | Selesai | `02_BUILD/AltoDrum-{VER}.apk`; versi 0.1.90/90; APK v2 signed |
+| Source code lengkap | Selesai | `01_SOURCE_CODE/ALTODRUM/` (249 file; ZIP 244 tanpa APK/AAB/firmware); termasuk Android, firmware, protokol, tes, tools, aset audio |
+| File APK | Selesai | `02_BUILD/AltoDrum-{VER}.apk`; versi 0.1.91/91; APK v2 signed |
 | File AAB | Selesai | `02_BUILD/AltoDrum-{VER}.aab`; jarsigner verified |
 | Signing config | Selesai dengan catatan | `02_BUILD/SIGNING.md`; tidak ada keystore/password di paket |
-| Package/version | Selesai | `{PKGNAME}`, 0.1.90, code 90 |
+| Package/version | Selesai | `{PKGNAME}`, 0.1.91, code 91 |
 | Dokumentasi build | Selesai | `01_SOURCE_CODE/ALTODRUM/BUILD_INSTRUCTIONS.md`, `02_BUILD/BUILD_INFO.md` |
 | Ikon 512 | Selesai | `03_PLAY_STORE/icon-512.png` (512×512) |
 | Feature graphic 1024×500 | Selesai | `03_PLAY_STORE/feature-graphic-1024x500.png` |
@@ -203,7 +203,7 @@ Status per {DATE}. Tanda “Selesai dengan catatan” berarti file sudah dibuat 
 4. **Siapkan akun Google Play Developer** dan selesaikan verifikasi identitas.
 5. **Backup keystore** di tempat aman; jangan unggah ke repo.
 6. **Jalankan closed testing** dan perbaiki temuan sebelum production.
-7. **Tinjau deklarasi `REQUEST_INSTALL_PACKAGES`**; pastikan kebijakan self-update diterima Google Play.
+7. **Tidak ada izin pemasangan aplikasi**: pembaruan dibuka melalui Play Store atau browser; pengguna memasang APK secara manual.
 
 ## Batasan yang tidak dapat diselesaikan di lingkungan ini
 
@@ -220,12 +220,12 @@ Dijalankan pada {DATE}.
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Source code ada dan dapat dibuka | Lulus — 237 file di folder; ZIP 235 file diuji dengan Python `zipfile` |
-| APK ada | Lulus — 17.690.688 byte |
-| AAB ada | Lulus — 13.788.326 byte |
+| Source code ada dan dapat dibuka | Lulus — 249 file di folder; ZIP 244 file diuji dengan Python `zipfile` |
+| APK ada | Lulus — 17.686.644 byte |
+| AAB ada | Lulus — 13.784.384 byte |
 | APK signature | Lulus — APK v2 signature terdeteksi; sertifikat sama dengan AAB |
 | AAB signature | Lulus — `jarsigner -verify` menyatakan `jar verified` |
-| Package/version | Lulus — `{PKGNAME}`, 0.1.90, code 90 |
+| Package/version | Lulus — `{PKGNAME}`, 0.1.91, code 91 |
 | Min/target SDK | Lulus — min 26, target/compile 36 |
 | Unit test Android | Lulus — 17 tes |
 | Test protokol/trigger firmware | Lulus — `protocol OK`, `trigger OK` |
@@ -269,7 +269,7 @@ Yang **wajib** diuji sebelum rilis:
 - audio via jack headphone ke ampli,
 - latency dan kestabilan trigger 12 pad,
 - MIDI USB/Bluetooth,
-- update APK dan verifikasi SHA-256,
+- pembukaan Play Store/browser dan pemasangan manual,
 - berbagai ukuran layar landscape.
 
 ## 2. Screenshot Play Store adalah mockup
@@ -288,9 +288,9 @@ Halaman privacy policy tersedia di `08_WEBSITE/privacy-policy.html`. URL yang di
 
 Keystore produksi dan password tidak boleh berada di paket publik. Build CI menggunakan GitHub Secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Backup keystore harus dilakukan terpisah di tempat aman.
 
-## 6. `REQUEST_INSTALL_PACKAGES`
+## 6. Pembaruan tanpa izin pemasangan
 
-Aplikasi memakai izin ini untuk memasang APK pembaruan yang diunduh dari GitHub setelah verifikasi SHA-256. Google Play dapat meminta penjelasan/declaration. Jika kebijakan menolak self-update, hapus alur unduh APK dan arahkan pembaruan ke Play Store.
+Aplikasi **tidak meminta `REQUEST_INSTALL_PACKAGES`**. Pemeriksa pembaruan hanya menampilkan versi baru dan membuka Play Store atau browser untuk mengunduh APK. Pengguna memasang APK secara manual melalui pemasang Android. Tidak ada unduhan atau pemasangan otomatis dari dalam aplikasi.
 
 ## 7. Tidak ada server/database aplikasi
 
@@ -408,13 +408,13 @@ w("02_BUILD/BUILD_INFO.md", f"""
 | Minimum SDK | {MIN} (Android 8.0) |
 | Target SDK | {TARGET} |
 | Compile SDK | {COMPILE} |
-| APK | `AltoDrum-{VER}.apk` — 17.690.688 byte |
-| AAB | `AltoDrum-{VER}.aab` — 13.788.326 byte |
+| APK | `AltoDrum-{VER}.apk` — 17.686.644 byte |
+| AAB | `AltoDrum-{VER}.aab` — 13.784.384 byte |
 | Firmware | `AltoDrum-esp32-firmware-{VER}.bin` — 363.536 byte |
 | APK SHA-256 | `{APK_SHA}` |
 | AAB SHA-256 | `{AAB_SHA}` |
 | Firmware SHA-256 | `{FW_SHA}` |
-| Build | GitHub Actions run 90 |
+| Build | GitHub Actions run 91 |
 | Tanggal build | 31 Desember 2026 |
 | CI | success |
 
@@ -431,7 +431,7 @@ w("02_BUILD/BUILD_INFO.md", f"""
 
 ## Catatan konsistensi
 
-Build 0.1.90 dibuat dari source aplikasi yang sama dengan yang disalin ke paket ini. Build ini mencakup audit Android 16, perbaikan izin Bluetooth/receiver, verifikasi signature APK, dan pemulihan audio. APK/AAB 0.1.90 mewakili kode aplikasi di source.
+Build 0.1.91 dibuat dari source aplikasi yang sama dengan yang disalin ke paket ini. Build ini mencakup audit Android 16, perbaikan izin Bluetooth/receiver, verifikasi signature APK, dan pemulihan audio. APK/AAB 0.1.91 mewakili kode aplikasi di source.
 
 ## Verifikasi cepat
 
@@ -541,7 +541,7 @@ AAB **tidak** dapat dipasang langsung. Gunakan:
 
 ## Checklist uji minimum
 
-- [ ] APK terpasang dan versi 0.1.90/90.
+- [ ] APK terpasang dan versi 0.1.91/91.
 - [ ] Splash video 5 detik tampil penuh.
 - [ ] Layar drum landscape tampil.
 - [ ] USB permission muncul dan status firmware v2.

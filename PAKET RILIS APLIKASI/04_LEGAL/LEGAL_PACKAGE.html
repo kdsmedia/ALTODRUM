@@ -22,11 +22,11 @@ code{background:#eef3f7;padding:.3mm 1mm;border-radius:1mm;font-family:DejaVu Sa
 pre{background:#f2f5f8;border:1px solid #d8e1e8;padding:2.5mm;border-radius:2mm;white-space:pre-wrap;font-size:8.5pt}
 blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background:#f4fbfd}
 </style></head><body>
-<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Dokumen Legal AltoDrum</h1><p>Privacy, Terms, Disclaimer, Copyright, Data, Permissions, Security, Cookie<br>ALTOMEDIA INDONESIA<br>2026-12-31</p><p>Versi aplikasi 0.1.90 • https://kdsmedia.github.io/ALTODRUM/</p></div>
+<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Dokumen Legal AltoDrum</h1><p>Privacy, Terms, Disclaimer, Copyright, Data, Permissions, Security, Cookie<br>ALTOMEDIA INDONESIA<br>2026-12-31</p><p>Versi aplikasi 0.1.91 • https://kdsmedia.github.io/ALTODRUM/</p></div>
 <section class="doc"><div class="doclabel">04_LEGAL/PRIVACY_POLICY.md</div><h1>Kebijakan Privasi — AltoDrum</h1>
 <p><strong>Berlaku efektif:</strong> 31 Desember 2026<br />
 <strong>Pengendali data:</strong> ALTOMEDIA INDONESIA<br />
-<strong>Aplikasi:</strong> AltoDrum (<code>com.altomedia.altodrum</code>), versi 0.1.90<br />
+<strong>Aplikasi:</strong> AltoDrum (<code>com.altomedia.altodrum</code>), versi 0.1.91<br />
 <strong>Kontak privasi:</strong> altomediaindonesia@gmail.com<br />
 <strong>URL publik:</strong> https://kdsmedia.github.io/ALTODRUM/privacy-policy.html</p>
 <h2>1. Ringkasan</h2>
@@ -67,8 +67,8 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <p>Aplikasi memakai <code>INTERNET</code> untuk:</p>
 <ul>
 <li>memeriksa <code>version.json</code> di GitHub;</li>
-<li>mengunduh APK pembaruan dari URL GitHub yang diizinkan;</li>
-<li>memverifikasi SHA-256 sebelum pemasangan.</li>
+<li>membuka Play Store atau tautan APK HTTPS;</li>
+<li>pengguna memasang APK secara manual.</li>
 </ul>
 <p>Permintaan HTTPS tersebut mengirim alamat IP dan user-agent standar ke GitHub. GitHub adalah pihak ketiga independen dan dapat mencatat akses sesuai <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Kebijakan Privasi GitHub</a>. ALTOMEDIA tidak menerima atau menyimpan log tersebut.</p>
 <p>Aplikasi tidak memakai Firebase, crash reporting, analytics, atau server API ALTOMEDIA.</p>
@@ -184,7 +184,7 @@ Email: altomediaindonesia@gmail.com</p></section><section class="doc"><div class
 </ul>
 <h2>Kontak</h2>
 <p>altomediaindonesia@gmail.com</p></section><section class="doc"><div class="doclabel">04_LEGAL/DATA_COLLECTION_DISCLOSURE.md</div><h1>Data Collection Disclosure</h1>
-<p><strong>Aplikasi:</strong> AltoDrum 0.1.90 (<code>com.altomedia.altodrum</code>)<br />
+<p><strong>Aplikasi:</strong> AltoDrum 0.1.91 (<code>com.altomedia.altodrum</code>)<br />
 <strong>Tanggal:</strong> 31 Desember 2026</p>
 <h2>Ringkasan</h2>
 <p>Aplikasi <strong>tidak mengumpulkan data pribadi</strong> ke server ALTOMEDIA. Tidak ada akun, iklan, analytics, atau crash reporting.</p>
@@ -313,7 +313,7 @@ Email: altomediaindonesia@gmail.com</p></section><section class="doc"><div class
 <p>Penghapusan lokal terjadi segera setelah clear data/uninstall. Permintaan penghapusan email diproses dalam waktu wajar (biasanya ≤30 hari), kecuali ada kewajiban hukum menyimpan.</p>
 <h2>6. Kontak</h2>
 <p>altomediaindonesia@gmail.com</p></section><section class="doc"><div class="doclabel">04_LEGAL/APP_PERMISSIONS.md</div><h1>Informasi izin aplikasi</h1>
-<p>Aplikasi: AltoDrum 0.1.90 (<code>com.altomedia.altodrum</code>)</p>
+<p>Aplikasi: AltoDrum 0.1.91 (<code>com.altomedia.altodrum</code>)</p>
 <table>
 <thead>
 <tr>
@@ -326,21 +326,9 @@ Email: altomediaindonesia@gmail.com</p></section><section class="doc"><div class
 <tbody>
 <tr>
 <td><code>INTERNET</code></td>
-<td>Cek/unduh update GitHub</td>
+<td>Cek update dan membuka tautan unduhan</td>
 <td>Saat cek update</td>
 <td>IP dikirim ke GitHub</td>
-</tr>
-<tr>
-<td><code>REQUEST_INSTALL_PACKAGES</code></td>
-<td>Pasang APK update</td>
-<td>Saat pengguna menekan Pasang</td>
-<td>APK lokal</td>
-</tr>
-<tr>
-<td><code>POST_NOTIFICATIONS</code></td>
-<td>Notifikasi update</td>
-<td>Android 13+</td>
-<td>Lokal</td>
 </tr>
 <tr>
 <td><code>BLUETOOTH_SCAN</code></td>
@@ -381,20 +369,19 @@ Email: altomediaindonesia@gmail.com</p></section><section class="doc"><div class
 </tbody>
 </table>
 <h2>Tidak diminta</h2>
-<p>Kamera, mikrofon, kontak, SMS, telepon, penyimpanan luas, lokasi untuk iklan.</p>
+<p>Kamera, mikrofon, kontak, SMS, telepon, penyimpanan luas, lokasi untuk iklan, izin pemasangan paket, dan izin notifikasi.</p>
 <h2>Penjelasan izin sensitif</h2>
 <ul>
-<li><strong>REQUEST_INSTALL_PACKAGES</strong>: hanya untuk update resmi dari GitHub setelah verifikasi SHA-256; pengguna tetap mengonfirmasi instalasi.</li>
 <li><strong>BLUETOOTH_SCAN</strong>: <code>neverForLocation</code>; tidak digunakan untuk lokasi.</li>
 <li><strong>ACCESS_FINE_LOCATION</strong>: hanya Android ≤11 untuk scan BLE; tidak untuk lokasi.</li>
+<li><strong>REQUEST_INSTALL_PACKAGES</strong>: tidak diminta; pembaruan melalui Play Store/browser.</li>
 </ul></section><section class="doc"><div class="doclabel">04_LEGAL/SECURITY_INFORMATION.md</div><h1>Security Information</h1>
 <h2>1. Update</h2>
 <ul>
 <li>HTTPS ke <code>raw.githubusercontent.com</code>.</li>
-<li>Allowlist URL APK.</li>
-<li>Verifikasi SHA-256.</li>
-<li>Verifikasi package name.</li>
-<li>Pengguna mengonfirmasi instalasi.</li>
+<li>Hanya membuka Play Store atau browser.</li>
+<li>Aplikasi tidak mengunduh/memasang APK sendiri.</li>
+<li>Tidak ada <code>REQUEST_INSTALL_PACKAGES</code>.</li>
 </ul>
 <h2>2. Data</h2>
 <ul>
@@ -407,7 +394,7 @@ Email: altomediaindonesia@gmail.com</p></section><section class="doc"><div class
 <ul>
 <li>Minimal sesuai fitur.</li>
 <li>Bluetooth/lokasi hanya untuk MIDI BT.</li>
-<li><code>REQUEST_INSTALL_PACKAGES</code> hanya untuk update.</li>
+<li>Tidak ada izin pemasangan paket atau notifikasi.</li>
 </ul>
 <h2>4. Hardware</h2>
 <ul>
@@ -415,24 +402,7 @@ Email: altomediaindonesia@gmail.com</p></section><section class="doc"><div class
 <li>Jangan 5V ke GPIO.</li>
 <li>Hindari ground loop.</li>
 <li>Uji dengan volume rendah.</li>
-</ul>
-<h2>5. Supply chain</h2>
-<ul>
-<li>Dependensi sedikit: usb-serial-for-android, AndroidX Core, JUnit.</li>
-<li>Build CI dari source.</li>
-<li>Jangan commit keystore/token.</li>
-</ul>
-<h2>6. Pelaporan</h2>
-<p>Laporkan kerentanan ke altomediaindonesia@gmail.com dengan:</p>
-<ul>
-<li>versi aplikasi;</li>
-<li>langkah reproduksi;</li>
-<li>dampak;</li>
-<li>bukti (tanpa data pribadi orang lain).</li>
-</ul>
-<p>Kami akan meninjau dan menindaklanjuti secara wajar.</p>
-<h2>7. Batasan</h2>
-<p>Tidak ada audit keamanan pihak ketiga. Uji perangkat fisik dan Play Console belum dilakukan.</p></section><section class="doc"><div class="doclabel">04_LEGAL/COOKIE_POLICY.md</div><h1>Cookie Policy</h1>
+</ul></section><section class="doc"><div class="doclabel">04_LEGAL/COOKIE_POLICY.md</div><h1>Cookie Policy</h1>
 <p><strong>Berlaku:</strong> 31 Desember 2026</p>
 <h2>Aplikasi Android</h2>
 <p>Aplikasi AltoDrum <strong>tidak memakai cookie</strong>, webview, atau pelacakan iklan. Tidak ada cookie yang disimpan oleh aplikasi.</p>

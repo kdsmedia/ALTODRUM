@@ -2,13 +2,9 @@
 
 ## `REQUEST_INSTALL_PACKAGES`
 
-**Digunakan?** Ya.
+**Digunakan?** Tidak.
 
-**Tujuan:** memasang APK pembaruan resmi AltoDrum yang diunduh dari GitHub setelah verifikasi SHA-256 dan package name. Pengguna harus mengaktifkan izin “Install unknown apps” dan mengonfirmasi instalasi.
-
-**Bukan:** toko aplikasi, sideloading aplikasi pihak ketiga, atau instalasi otomatis tanpa persetujuan.
-
-**Jika ditolak Play:** hapus alur update APK mandiri dan arahkan pengguna ke Play Store. Perubahan ini memerlukan update aplikasi.
+Aplikasi tidak meminta izin pemasangan paket. Pembaruan dibuka melalui Play Store atau browser; pengguna memasang APK secara manual. Tidak ada deklarasi `REQUEST_INSTALL_PACKAGES` yang diperlukan.
 
 ## `BLUETOOTH_SCAN`
 
@@ -27,12 +23,12 @@
 
 ## `POST_NOTIFICATIONS`
 
-- Notifikasi update lokal.
-- Tidak ada push/FCM.
+- Tidak diminta.
+- Tidak ada notifikasi lokal/push/FCM.
 
 ## `INTERNET`
 
-- Cek/unduh update GitHub.
+- Cek `version.json` dan membuka tautan unduhan HTTPS.
 
 ## USB host
 
@@ -40,4 +36,4 @@
 
 ## Catatan
 
-Sertakan video/screenshot alur update jika Play meminta bukti. Jangan mengklaim izin yang tidak dipakai.
+Tidak ada izin kamera, mikrofon, kontak, SMS, telepon, atau penyimpanan luas.

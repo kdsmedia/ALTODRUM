@@ -2,7 +2,7 @@ Judul: Panduan Setiap Fitur AltoDrum
 Deskripsi: Penjelasan setiap fitur AltoDrum: Drum Play, Drum Kit, Mixer, Efek, Trigger Setup, MIDI Studio, Pengaturan, power, splash, dan update.
 Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.90
+Versi: AltoDrum 0.1.91
 Kata kunci: panduan fitur AltoDrum, drum play, drum kit, mixer, trigger setup, MIDI Studio
 
 RINGKASAN
@@ -47,7 +47,7 @@ Tentang, Versi, Periksa Pembaruan, Hubungi Admin, Beri Rating, Disclaimer. Pandu
 Power, splash, update
 ---------------------
 
-Power menyalakan/mematikan audio dan MIDI. Splash video 5 detik diputar saat aplikasi dibuka. Update memeriksa `version.json`, mengunduh APK, verifikasi SHA-256, lalu membuka pemasang.
+Power menyalakan/mematikan audio dan MIDI. Splash video 5 detik diputar saat aplikasi dibuka. Update memeriksa `version.json`, lalu membuka Play Store atau browser.
 
 Penyimpanan
 -----------

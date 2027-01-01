@@ -6,14 +6,14 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.90"
-CODE = "90"
+VER = "0.1.91"
+CODE = "91"
 MIN = "26"
 TARGET = "36"
 COMPILE = "36"
-APK_SHA = "43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78"
-AAB_SHA = "dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d"
-FW_SHA = "8de227ca1c89e641bcd0d1f21bcef38dac18aa2eae6d7d1431497d606275d571"
+APK_SHA = "857249e42357bc00694df1c203941540f108d1ed6de36423e51e9adb6e375a1f"
+AAB_SHA = "0fd54ff26ee27c3711048d022b1a96d89da59186f4c1fcc079e929fe438d91b6"
+FW_SHA = "da053c7f12200bc528c025bc32c4ef945d2d50512fa4f52c3c79573f3915f54d"
 CERT_SHA256 = "0A:81:BD:C3:E0:D9:94:C6:1E:E8:5F:E9:7A:EC:05:CF:81:20:50:FA:81:BB:31:AD:C7:77:CA:93:53:9C:E7:2D"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
@@ -58,7 +58,7 @@ w("05_TECHNICAL/PACKAGE_AND_VERSION.md", f"""
 
 ## Build
 
-APK/AAB 0.1.90 dibuat oleh CI run 90. Version code berasal dari `GITHUB_RUN_NUMBER`; version name `0.1.<run>`.
+APK/AAB 0.1.91 dibuat oleh CI run 91. Version code berasal dari `GITHUB_RUN_NUMBER`; version name `0.1.<run>`.
 """)
 
 w("05_TECHNICAL/ARCHITECTURE.md", f"""
@@ -201,7 +201,7 @@ w("05_TECHNICAL/ANDROID_APP.md", f"""
 | `Trigger` | Threshold/ceiling/sensitivity/curve → velocity 1–127 |
 | `PacketParser` | Parser protokol v1 + CRC-8 |
 | `MidiStudio` | MIDI Out/In USB & Bluetooth, clock, program change |
-| `Updater` | Cek `version.json`, unduh APK, SHA-256, install |
+| `Updater` | Cek `version.json`; buka Play Store/browser untuk pembaruan |
 | `InfoMenu` | Dialog Tentang, Versi, Update, Kontak, Rating, Disclaimer |
 | `KitData` | 10 kit dan warna |
 
@@ -302,9 +302,7 @@ Sumber: `android-app/app/src/main/AndroidManifest.xml`.
 
 | Permission / feature | Tujuan | Catatan |
 |---|---|---|
-| `INTERNET` | Cek update `version.json` dan unduh APK dari GitHub | HTTPS |
-| `REQUEST_INSTALL_PACKAGES` | Memasang APK pembaruan setelah SHA-256 cocok | Sensitive; perlu deklarasi Play |
-| `POST_NOTIFICATIONS` | Notifikasi pembaruan (Android 13+) | Opsional |
+| `INTERNET` | Cek update `version.json` dan membuka tautan unduhan | HTTPS |
 | `BLUETOOTH` (maxSdk 30) | MIDI Bluetooth lama | Hanya saat MIDI BT |
 | `BLUETOOTH_ADMIN` (maxSdk 30) | Scan/pair MIDI BT lama | Hanya saat MIDI BT |
 | `ACCESS_FINE_LOCATION` (maxSdk 30) | Scan BLE pada Android 11 ke bawah | Tidak dipakai untuk lokasi |
@@ -325,7 +323,7 @@ Sumber: `android-app/app/src/main/AndroidManifest.xml`.
 
 ## Catatan Play Store
 
-`REQUEST_INSTALL_PACKAGES` dan `BLUETOOTH_SCAN` memerlukan perhatian kebijakan. Aplikasi tidak berfungsi sebagai toko aplikasi; izin instalasi hanya untuk update resmi AltoDrum dari URL GitHub yang diizinkan.
+`BLUETOOTH_SCAN` memerlukan perhatian kebijakan. Aplikasi tidak meminta izin pemasangan paket; pembaruan dibuka melalui Play Store atau browser.
 """)
 
 w("05_TECHNICAL/DATA_STORAGE.md", f"""
@@ -391,7 +389,8 @@ Aplikasi **tidak** menyediakan REST/GraphQL API publik. Tidak ada backend ALTOME
 
 - `GET https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/version.json`
 - `GET` APK pada `apk_url` (harus diawali base URL yang sama).
-- Verifikasi `version_code` > installed, `sha256` APK, package name.
+- Verifikasi `version_code` > installed dan URL HTTPS.
+- Buka Play Store atau browser; pengguna memasang APK manual.
 - Tidak ada autentikasi; file publik.
 
 ## Integrasi 3 — Android MIDI API
@@ -471,15 +470,15 @@ w("05_TECHNICAL/SECURITY.md", f"""
 - Tidak ada akun/password di aplikasi.
 - Tidak ada analytics/ads SDK.
 - Tidak ada data pengguna yang dikirim ke server ALTOMEDIA.
-- Update APK memakai HTTPS dan verifikasi SHA-256.
-- URL APK dibatasi harus diawali base URL GitHub yang diizinkan.
-- Package APK diverifikasi sebelum instalasi.
+- Pemeriksaan pembaruan memakai HTTPS.
+- Aplikasi tidak meminta `REQUEST_INSTALL_PACKAGES` dan tidak memasang APK sendiri.
+- Tautan unduhan hanya boleh HTTPS.
 
 ## Permission berisiko
 
-- `REQUEST_INSTALL_PACKAGES`: hanya untuk update resmi; pengguna harus mengaktifkan izin sumber tidak dikenal.
 - `BLUETOOTH_SCAN`/`CONNECT`: hanya saat MIDI Studio Bluetooth digunakan.
 - `ACCESS_FINE_LOCATION` maxSdk30: hanya untuk scan BLE lama; tidak untuk lokasi.
+- Tidak ada izin pemasangan paket, notifikasi, kamera, mikrofon, kontak, atau penyimpanan luas.
 
 ## Hardware
 
@@ -542,27 +541,22 @@ w("05_TECHNICAL/COMPATIBILITY.md", f"""
 w("05_TECHNICAL/NOTIFICATIONS.md", f"""
 # Notifikasi
 
-## Jenis
+## Status
 
-- Notifikasi pembaruan lokal saat `version.json` lebih baru.
-- Channel: `update`, importance default.
-- Ikon: `android.R.drawable.stat_sys_download_done`.
+- Aplikasi **tidak memakai notifikasi Android**.
+- Tidak ada izin `POST_NOTIFICATIONS`, channel, FCM, push, atau token perangkat.
+- Pembaruan ditampilkan sebagai dialog saat aplikasi dibuka atau saat pengguna memilih Periksa Pembaruan.
 
-## Izin
+## Pemeriksaan pembaruan
 
-- Android 13+: `POST_NOTIFICATIONS`.
-- Jika ditolak, notifikasi tidak tampil; dialog update tetap bisa muncul saat aplikasi dibuka.
-
-## Bukan push notification
-
-- Tidak ada FCM, OneSignal, atau push server.
-- Tidak ada token perangkat.
-- Pemeriksaan update dilakukan lokal setiap 6 jam saat aplikasi berjalan dan saat manual.
+- `Updater.check()` membaca `version.json` melalui HTTPS.
+- Jika versi baru, dialog menampilkan changelog dan tombol Play Store/Unduh APK/Nanti.
+- Pengguna memasang APK manual; aplikasi tidak memasang sendiri.
 
 ## Catatan Play
 
 - Data safety: tidak ada token push yang dikumpulkan.
-- Notification permission harus dijelaskan di listing jika relevan.
+- Tidak ada deklarasi izin notifikasi.
 """)
 
 w("05_TECHNICAL/UPDATE_SYSTEM.md", f"""
@@ -571,13 +565,12 @@ w("05_TECHNICAL/UPDATE_SYSTEM.md", f"""
 ## Alur
 
 1. `Updater.check()` memanggil `version.json` HTTPS.
-2. Validasi `apk_url` harus diawali `https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/`.
+2. Validasi `apk_url` harus diawali `https://`.
 3. Bandingkan `version_code` dengan versi terpasang.
 4. Jika lebih baru, tampilkan dialog + changelog.
-5. Unduh APK ke `getExternalFilesDir(DOWNLOADS)`.
-6. Verifikasi SHA-256 dan package name.
-7. Buka pemasang Android (butuh izin sumber tidak dikenal).
-8. Pengguna mengonfirmasi instalasi.
+5. Tombol **Buka Play Store** membuka halaman Play; tombol **Unduh APK** membuka browser.
+6. Pengguna mengunduh dan memasang APK secara manual.
+7. Aplikasi tidak meminta `REQUEST_INSTALL_PACKAGES` dan tidak menjalankan pemasang.
 
 ## File metadata
 
@@ -589,14 +582,12 @@ w("05_TECHNICAL/UPDATE_SYSTEM.md", f"""
 ## Keamanan
 
 - HTTPS.
-- SHA-256.
-- Package name check.
-- URL allowlist.
-- Tidak ada auto-install tanpa konfirmasi pengguna.
+- URL HTTPS allowlist.
+- Tidak ada unduhan/pemasangan otomatis dari aplikasi.
+- Pengguna memverifikasi sumber sebelum memasang APK.
 
 ## Risiko
 
-- `REQUEST_INSTALL_PACKAGES` dapat ditinjau Google Play.
 - Jika hosting GitHub berubah, `BASE` harus diperbarui.
 - Jangan memakai APK dari sumber tidak resmi.
 """)
@@ -615,7 +606,7 @@ Tanggal: {DATE}. Build: {VER} ({CODE}).
 | Protokol firmware | `tests/test_protocol.cpp` | `protocol OK` |
 | Trigger firmware | `tests/test_trigger.cpp` | `trigger OK` |
 | Sinkronisasi | `tools/check_esp32_sync.py` | `SYNC OK` |
-| APK package/version | androguard | `{PKGNAME}`, 0.1.90, 90 |
+| APK package/version | androguard | `{PKGNAME}`, 0.1.91, 90 |
 | APK signature | androguard v2 | Signed v2; cert `{CERT_SHA256}` |
 | AAB signature | jarsigner | `jar verified` |
 | Checksum | SHA-256 | Cocok dengan metadata |
@@ -639,7 +630,7 @@ Tanggal: {DATE}. Build: {VER} ({CODE}).
 1. HP tertentu tidak memberi cukup daya OTG → reset ESP32.
 2. Latency audio berbeda per HP.
 3. ADC2 noise/ground loop.
-4. Izin `REQUEST_INSTALL_PACKAGES` ditinjau Google.
+4. Tidak ada izin pemasangan aplikasi; alur update memakai Play Store/browser.
 5. Bluetooth MIDI bergantung periferal.
 
 ## Kesimpulan

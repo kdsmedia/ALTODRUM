@@ -3,10 +3,9 @@
 ## 1. Update
 
 - HTTPS ke `raw.githubusercontent.com`.
-- Allowlist URL APK.
-- Verifikasi SHA-256.
-- Verifikasi package name.
-- Pengguna mengonfirmasi instalasi.
+- Hanya membuka Play Store atau browser.
+- Aplikasi tidak mengunduh/memasang APK sendiri.
+- Tidak ada `REQUEST_INSTALL_PACKAGES`.
 
 ## 2. Data
 
@@ -19,7 +18,7 @@
 
 - Minimal sesuai fitur.
 - Bluetooth/lokasi hanya untuk MIDI BT.
-- `REQUEST_INSTALL_PACKAGES` hanya untuk update.
+- Tidak ada izin pemasangan paket atau notifikasi.
 
 ## 4. Hardware
 
@@ -27,24 +26,3 @@
 - Jangan 5V ke GPIO.
 - Hindari ground loop.
 - Uji dengan volume rendah.
-
-## 5. Supply chain
-
-- Dependensi sedikit: usb-serial-for-android, AndroidX Core, JUnit.
-- Build CI dari source.
-- Jangan commit keystore/token.
-
-## 6. Pelaporan
-
-Laporkan kerentanan ke altomediaindonesia@gmail.com dengan:
-
-- versi aplikasi;
-- langkah reproduksi;
-- dampak;
-- bukti (tanpa data pribadi orang lain).
-
-Kami akan meninjau dan menindaklanjuti secara wajar.
-
-## 7. Batasan
-
-Tidak ada audit keamanan pihak ketiga. Uji perangkat fisik dan Play Console belum dilakukan.

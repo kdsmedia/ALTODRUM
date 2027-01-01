@@ -2,7 +2,7 @@
 
 ## 1. Reproduksi
 
-- Catat versi aplikasi (0.1.90/90), HP, Android, firmware.
+- Catat versi aplikasi (0.1.91/91), HP, Android, firmware.
 - Catat langkah, input, dan hasil.
 - Cek apakah terjadi tanpa ESP32.
 

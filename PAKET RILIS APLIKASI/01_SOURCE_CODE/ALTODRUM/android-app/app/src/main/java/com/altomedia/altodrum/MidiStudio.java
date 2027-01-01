@@ -609,7 +609,7 @@ final class MidiStudio {
             for (final ScanResult r : rs) h.post(() -> addBt(r.getDevice()));
         }
         @Override public void onScanFailed(int error) {
-            h.post(() -> { btScanning = false; status = "SCAN BT GAGAL (" + error + ")"; notifyUi(); });
+            h.post(() -> { btScanning = false; btScanner = null; status = "SCAN BT GAGAL (" + error + ")"; notifyUi(); });
         }
     };
 

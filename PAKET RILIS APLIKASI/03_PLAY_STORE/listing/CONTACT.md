@@ -11,7 +11,7 @@
 
 Dukungan diberikan secara wajar melalui email. Sertakan:
 
-- versi aplikasi (0.1.90),
+- versi aplikasi (0.1.91),
 - tipe HP dan versi Android,
 - board ESP32/firmware,
 - langkah reproduksi,

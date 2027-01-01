@@ -2,7 +2,7 @@ Judul: Latar Belakang dan Tujuan Pembuatan AltoDrum
 Deskripsi: Alasan di balik AltoDrum: drum elektronik yang dapat dirakit, memakai ESP32 untuk trigger piezo, dan memanfaatkan HP sebagai sumber suara.
 Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.90
+Versi: AltoDrum 0.1.91
 Kata kunci: latar belakang AltoDrum, drum elektronik rakitan, ESP32 piezo, modul drum murah, ALTOMEDIA
 
 RINGKASAN

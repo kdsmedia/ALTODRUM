@@ -22,7 +22,7 @@ code{background:#eef3f7;padding:.3mm 1mm;border-radius:1mm;font-family:DejaVu Sa
 pre{background:#f2f5f8;border:1px solid #d8e1e8;padding:2.5mm;border-radius:2mm;white-space:pre-wrap;font-size:8.5pt}
 blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background:#f4fbfd}
 </style></head><body>
-<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Dokumentasi Teknis AltoDrum</h1><p>Arsitektur, protokol USB, firmware, audio, MIDI, permissions, data, API, security<br>ALTOMEDIA INDONESIA<br>2026-12-31</p><p>Versi aplikasi 0.1.90 • https://kdsmedia.github.io/ALTODRUM/</p></div>
+<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Dokumentasi Teknis AltoDrum</h1><p>Arsitektur, protokol USB, firmware, audio, MIDI, permissions, data, API, security<br>ALTOMEDIA INDONESIA<br>2026-12-31</p><p>Versi aplikasi 0.1.91 • https://kdsmedia.github.io/ALTODRUM/</p></div>
 <section class="doc"><div class="doclabel">05_TECHNICAL/PACKAGE_AND_VERSION.md</div><h1>Package dan versi</h1>
 <table>
 <thead>
@@ -50,11 +50,11 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 </tr>
 <tr>
 <td>Version name</td>
-<td><code>0.1.90</code></td>
+<td><code>0.1.91</code></td>
 </tr>
 <tr>
 <td>Version code</td>
-<td><code>90</code></td>
+<td><code>91</code></td>
 </tr>
 <tr>
 <td>Minimum SDK</td>
@@ -105,7 +105,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <li><code>androidx.core.content.FileProvider</code> — untuk instalasi APK pembaruan.</li>
 </ul>
 <h2>Build</h2>
-<p>APK/AAB 0.1.90 dibuat oleh CI run 90. Version code berasal dari <code>GITHUB_RUN_NUMBER</code>; version name <code>0.1.&lt;run&gt;</code>.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/ARCHITECTURE.md</div><h1>Arsitektur sistem</h1>
+<p>APK/AAB 0.1.91 dibuat oleh CI run 91. Version code berasal dari <code>GITHUB_RUN_NUMBER</code>; version name <code>0.1.&lt;run&gt;</code>.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/ARCHITECTURE.md</div><h1>Arsitektur sistem</h1>
 <h2>Alur utama</h2>
 <pre><code>Piezo pad
   → rangkaian proteksi (10k seri, 1M bleeder, BAT54S/TVS)
@@ -361,7 +361,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 </tr>
 <tr>
 <td><code>Updater</code></td>
-<td>Cek <code>version.json</code>, unduh APK, SHA-256, install</td>
+<td>Cek <code>version.json</code>; buka Play Store/browser untuk pembaruan</td>
 </tr>
 <tr>
 <td><code>InfoMenu</code></td>
@@ -489,18 +489,8 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <tbody>
 <tr>
 <td><code>INTERNET</code></td>
-<td>Cek update <code>version.json</code> dan unduh APK dari GitHub</td>
+<td>Cek update <code>version.json</code> dan membuka tautan unduhan</td>
 <td>HTTPS</td>
-</tr>
-<tr>
-<td><code>REQUEST_INSTALL_PACKAGES</code></td>
-<td>Memasang APK pembaruan setelah SHA-256 cocok</td>
-<td>Sensitive; perlu deklarasi Play</td>
-</tr>
-<tr>
-<td><code>POST_NOTIFICATIONS</code></td>
-<td>Notifikasi pembaruan (Android 13+)</td>
-<td>Opsional</td>
 </tr>
 <tr>
 <td><code>BLUETOOTH</code> (maxSdk 30)</td>
@@ -554,7 +544,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <li>SMS/telepon</li>
 </ul>
 <h2>Catatan Play Store</h2>
-<p><code>REQUEST_INSTALL_PACKAGES</code> dan <code>BLUETOOTH_SCAN</code> memerlukan perhatian kebijakan. Aplikasi tidak berfungsi sebagai toko aplikasi; izin instalasi hanya untuk update resmi AltoDrum dari URL GitHub yang diizinkan.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/DATA_STORAGE.md</div><h1>Data storage</h1>
+<p><code>BLUETOOTH_SCAN</code> memerlukan perhatian kebijakan. Aplikasi tidak meminta izin pemasangan paket; pembaruan dibuka melalui Play Store atau browser.</p></section><section class="doc"><div class="doclabel">05_TECHNICAL/DATA_STORAGE.md</div><h1>Data storage</h1>
 <h2>SharedPreferences</h2>
 <p>Nama file: <code>alto</code> (<code>Context.getSharedPreferences("alto", 0)</code>).</p>
 <table>
@@ -643,7 +633,8 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <ul>
 <li><code>GET https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/version.json</code></li>
 <li><code>GET</code> APK pada <code>apk_url</code> (harus diawali base URL yang sama).</li>
-<li>Verifikasi <code>version_code</code> &gt; installed, <code>sha256</code> APK, package name.</li>
+<li>Verifikasi <code>version_code</code> &gt; installed dan URL HTTPS.</li>
+<li>Buka Play Store atau browser; pengguna memasang APK manual.</li>
 <li>Tidak ada autentikasi; file publik.</li>
 </ul>
 <h2>Integrasi 3 — Android MIDI API</h2>
@@ -702,15 +693,15 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <li>Tidak ada akun/password di aplikasi.</li>
 <li>Tidak ada analytics/ads SDK.</li>
 <li>Tidak ada data pengguna yang dikirim ke server ALTOMEDIA.</li>
-<li>Update APK memakai HTTPS dan verifikasi SHA-256.</li>
-<li>URL APK dibatasi harus diawali base URL GitHub yang diizinkan.</li>
-<li>Package APK diverifikasi sebelum instalasi.</li>
+<li>Pemeriksaan pembaruan memakai HTTPS.</li>
+<li>Aplikasi tidak meminta <code>REQUEST_INSTALL_PACKAGES</code> dan tidak memasang APK sendiri.</li>
+<li>Tautan unduhan hanya boleh HTTPS.</li>
 </ul>
 <h2>Permission berisiko</h2>
 <ul>
-<li><code>REQUEST_INSTALL_PACKAGES</code>: hanya untuk update resmi; pengguna harus mengaktifkan izin sumber tidak dikenal.</li>
 <li><code>BLUETOOTH_SCAN</code>/<code>CONNECT</code>: hanya saat MIDI Studio Bluetooth digunakan.</li>
 <li><code>ACCESS_FINE_LOCATION</code> maxSdk30: hanya untuk scan BLE lama; tidak untuk lokasi.</li>
+<li>Tidak ada izin pemasangan paket, notifikasi, kamera, mikrofon, kontak, atau penyimpanan luas.</li>
 </ul>
 <h2>Hardware</h2>
 <ul>
@@ -795,38 +786,32 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <li>Perilaku audio/latency berbeda per HP.</li>
 <li>MIDI Bluetooth bergantung pada stack Android/periferal.</li>
 </ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/NOTIFICATIONS.md</div><h1>Notifikasi</h1>
-<h2>Jenis</h2>
+<h2>Status</h2>
 <ul>
-<li>Notifikasi pembaruan lokal saat <code>version.json</code> lebih baru.</li>
-<li>Channel: <code>update</code>, importance default.</li>
-<li>Ikon: <code>android.R.drawable.stat_sys_download_done</code>.</li>
+<li>Aplikasi <strong>tidak memakai notifikasi Android</strong>.</li>
+<li>Tidak ada izin <code>POST_NOTIFICATIONS</code>, channel, FCM, push, atau token perangkat.</li>
+<li>Pembaruan ditampilkan sebagai dialog saat aplikasi dibuka atau saat pengguna memilih Periksa Pembaruan.</li>
 </ul>
-<h2>Izin</h2>
+<h2>Pemeriksaan pembaruan</h2>
 <ul>
-<li>Android 13+: <code>POST_NOTIFICATIONS</code>.</li>
-<li>Jika ditolak, notifikasi tidak tampil; dialog update tetap bisa muncul saat aplikasi dibuka.</li>
-</ul>
-<h2>Bukan push notification</h2>
-<ul>
-<li>Tidak ada FCM, OneSignal, atau push server.</li>
-<li>Tidak ada token perangkat.</li>
-<li>Pemeriksaan update dilakukan lokal setiap 6 jam saat aplikasi berjalan dan saat manual.</li>
+<li><code>Updater.check()</code> membaca <code>version.json</code> melalui HTTPS.</li>
+<li>Jika versi baru, dialog menampilkan changelog dan tombol Play Store/Unduh APK/Nanti.</li>
+<li>Pengguna memasang APK manual; aplikasi tidak memasang sendiri.</li>
 </ul>
 <h2>Catatan Play</h2>
 <ul>
 <li>Data safety: tidak ada token push yang dikumpulkan.</li>
-<li>Notification permission harus dijelaskan di listing jika relevan.</li>
+<li>Tidak ada deklarasi izin notifikasi.</li>
 </ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/UPDATE_SYSTEM.md</div><h1>Sistem pembaruan aplikasi</h1>
 <h2>Alur</h2>
 <ol>
 <li><code>Updater.check()</code> memanggil <code>version.json</code> HTTPS.</li>
-<li>Validasi <code>apk_url</code> harus diawali <code>https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/</code>.</li>
+<li>Validasi <code>apk_url</code> harus diawali <code>https://</code>.</li>
 <li>Bandingkan <code>version_code</code> dengan versi terpasang.</li>
 <li>Jika lebih baru, tampilkan dialog + changelog.</li>
-<li>Unduh APK ke <code>getExternalFilesDir(DOWNLOADS)</code>.</li>
-<li>Verifikasi SHA-256 dan package name.</li>
-<li>Buka pemasang Android (butuh izin sumber tidak dikenal).</li>
-<li>Pengguna mengonfirmasi instalasi.</li>
+<li>Tombol <strong>Buka Play Store</strong> membuka halaman Play; tombol <strong>Unduh APK</strong> membuka browser.</li>
+<li>Pengguna mengunduh dan memasang APK secara manual.</li>
+<li>Aplikasi tidak meminta <code>REQUEST_INSTALL_PACKAGES</code> dan tidak menjalankan pemasang.</li>
 </ol>
 <h2>File metadata</h2>
 <ul>
@@ -838,18 +823,16 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <h2>Keamanan</h2>
 <ul>
 <li>HTTPS.</li>
-<li>SHA-256.</li>
-<li>Package name check.</li>
-<li>URL allowlist.</li>
-<li>Tidak ada auto-install tanpa konfirmasi pengguna.</li>
+<li>URL HTTPS allowlist.</li>
+<li>Tidak ada unduhan/pemasangan otomatis dari aplikasi.</li>
+<li>Pengguna memverifikasi sumber sebelum memasang APK.</li>
 </ul>
 <h2>Risiko</h2>
 <ul>
-<li><code>REQUEST_INSTALL_PACKAGES</code> dapat ditinjau Google Play.</li>
 <li>Jika hosting GitHub berubah, <code>BASE</code> harus diperbarui.</li>
 <li>Jangan memakai APK dari sumber tidak resmi.</li>
 </ul></section><section class="doc"><div class="doclabel">05_TECHNICAL/TESTING_REPORT.md</div><h1>Laporan testing dan quality control</h1>
-<p>Tanggal: 31 Desember 2026. Build: 0.1.90 (90).</p>
+<p>Tanggal: 31 Desember 2026. Build: 0.1.91 (91).</p>
 <h2>Yang diuji</h2>
 <table>
 <thead>
@@ -888,7 +871,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <tr>
 <td>APK package/version</td>
 <td>androguard</td>
-<td><code>com.altomedia.altodrum</code>, 0.1.90, 90</td>
+<td><code>com.altomedia.altodrum</code>, 0.1.91, 90</td>
 </tr>
 <tr>
 <td>APK signature</td>
@@ -938,7 +921,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <li>HP tertentu tidak memberi cukup daya OTG → reset ESP32.</li>
 <li>Latency audio berbeda per HP.</li>
 <li>ADC2 noise/ground loop.</li>
-<li>Izin <code>REQUEST_INSTALL_PACKAGES</code> ditinjau Google.</li>
+<li>Tidak ada izin pemasangan aplikasi; alur update memakai Play Store/browser.</li>
 <li>Bluetooth MIDI bergantung periferal.</li>
 </ol>
 <h2>Kesimpulan</h2>

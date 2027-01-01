@@ -1,23 +1,18 @@
 # Notifikasi
 
-## Jenis
+## Status
 
-- Notifikasi pembaruan lokal saat `version.json` lebih baru.
-- Channel: `update`, importance default.
-- Ikon: `android.R.drawable.stat_sys_download_done`.
+- Aplikasi **tidak memakai notifikasi Android**.
+- Tidak ada izin `POST_NOTIFICATIONS`, channel, FCM, push, atau token perangkat.
+- Pembaruan ditampilkan sebagai dialog saat aplikasi dibuka atau saat pengguna memilih Periksa Pembaruan.
 
-## Izin
+## Pemeriksaan pembaruan
 
-- Android 13+: `POST_NOTIFICATIONS`.
-- Jika ditolak, notifikasi tidak tampil; dialog update tetap bisa muncul saat aplikasi dibuka.
-
-## Bukan push notification
-
-- Tidak ada FCM, OneSignal, atau push server.
-- Tidak ada token perangkat.
-- Pemeriksaan update dilakukan lokal setiap 6 jam saat aplikasi berjalan dan saat manual.
+- `Updater.check()` membaca `version.json` melalui HTTPS.
+- Jika versi baru, dialog menampilkan changelog dan tombol Play Store/Unduh APK/Nanti.
+- Pengguna memasang APK manual; aplikasi tidak memasang sendiri.
 
 ## Catatan Play
 
 - Data safety: tidak ada token push yang dikumpulkan.
-- Notification permission harus dijelaskan di listing jika relevan.
+- Tidak ada deklarasi izin notifikasi.

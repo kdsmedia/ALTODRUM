@@ -1,11 +1,11 @@
-# Panduan Publikasi Google Play Store — AltoDrum 0.1.90
+# Panduan Publikasi Google Play Store — AltoDrum 0.1.91
 
 Panduan ini disusun untuk **ALTOMEDIA INDONESIA** dan aplikasi **AltoDrum** (`com.altomedia.altodrum`). Isinya mencakup 22 langkah publikasi, dari akun developer sampai update aplikasi.
 
 ## Sebelum mulai
 
-- AAB: `02_BUILD/AltoDrum-0.1.90.aab`
-- APK uji: `02_BUILD/AltoDrum-0.1.90.apk`
+- AAB: `02_BUILD/AltoDrum-0.1.91.aab`
+- APK uji: `02_BUILD/AltoDrum-0.1.91.apk`
 - Ikon: `03_PLAY_STORE/icon-512.png`
 - Feature graphic: `03_PLAY_STORE/feature-graphic-1024x500.png`
 - Screenshot: `03_PLAY_STORE/screenshots/`
@@ -100,7 +100,7 @@ Setujui deklarasi bahwa aplikasi mematuhi kebijakan Play dan hukum yang berlaku.
 
 Buka App content. Lengkapi Privacy policy, Ads, Content rating, Target audience, Data safety, App access, dan bagian lain yang diminta. Jawaban harus sesuai perilaku aplikasi sebenarnya.
 
-AltoDrum tidak memakai iklan, tidak membuat akun, dan tidak memakai analytics. Data pengaturan disimpan lokal. Update APK memakai GitHub dan verifikasi SHA-256.
+AltoDrum tidak memakai iklan, tidak membuat akun, dan tidak memakai analytics. Data pengaturan disimpan lokal. Pembaruan dibuka melalui Play Store/browser; pengguna memasang manual.
 
 Jangan mengisi data safety berdasarkan asumsi. Cocokkan dengan manifest, SDK, dan dokumentasi teknis di paket rilis.
 
@@ -119,13 +119,13 @@ Jangan mengisi data safety berdasarkan asumsi. Cocokkan dengan manifest, SDK, da
 
 Package name AltoDrum adalah com.altomedia.altodrum. Package name ditentukan oleh applicationId di AAB, bukan diketik bebas di Play Console. Setelah AAB pertama diunggah, package name tidak dapat diubah.
 
-Pastikan AAB yang diunggah adalah AltoDrum-0.1.90.aab dan applicationId-nya com.altomedia.altodrum. Jika salah package, buat aplikasi baru; jangan mencoba mengganti package di AAB yang sudah terbit.
+Pastikan AAB yang diunggah adalah AltoDrum-0.1.91.aab dan applicationId-nya com.altomedia.altodrum. Jika salah package, buat aplikasi baru; jangan mencoba mengganti package di AAB yang sudah terbit.
 
 Jangan mengganti applicationId saat update. Jika ingin produk baru dengan package berbeda, buat aplikasi Play terpisah.
 
 - Package: com.altomedia.altodrum.
-- Version name: 0.1.90.
-- Version code: 90.
+- Version name: 0.1.91.
+- Version code: 91.
 - Jangan mengubah package setelah rilis.
 
 ![Package name berasal dari AAB.](images/console-02-store-listing.png)
@@ -256,14 +256,14 @@ Jangan membuat kredensial palsu. Jika Play Console meminta catatan, tuliskan keb
 
 ## 13. Unggah file AAB
 
-Buka Testing → Internal testing → Create new release. Unggah 02_BUILD/AltoDrum-0.1.90.aab. Play Console akan membaca package/version dari AAB.
+Buka Testing → Internal testing → Create new release. Unggah 02_BUILD/AltoDrum-0.1.91.aab. Play Console akan membaca package/version dari AAB.
 
 Isi release notes dalam bahasa Indonesia. Tinjau peringatan Play Console (misalnya permission, SDK, signing). Perbaiki jika ada error sebelum menyimpan.
 
 Jangan mengunggah APK ke Play Console untuk produksi; Play memakai AAB. APK hanya untuk pengujian manual.
 
-- AAB: AltoDrum-0.1.90.aab.
-- Version: 0.1.90 (90).
+- AAB: AltoDrum-0.1.91.aab.
+- Version: 0.1.91 (91).
 - Release notes: perubahan utama.
 - Periksa error/warning.
 
@@ -343,7 +343,7 @@ Jika ditolak, baca alasan, perbaiki, dan ajukan ulang. Jangan membuat akun baru 
 
 Buat release production, tinjau semua deklarasi, lalu kirim untuk review. Google biasanya meninjau dalam beberapa hari, tetapi dapat lebih lama.
 
-Pastikan privacy URL aktif, screenshot final, data safety konsisten, dan `REQUEST_INSTALL_PACKAGES` dijelaskan. Jangan mengubah deklarasi saat review berlangsung tanpa alasan.
+Pastikan privacy URL aktif, screenshot final, data safety konsisten, dan tidak ada deklarasi izin pemasangan paket. Jangan mengubah deklarasi saat review berlangsung tanpa alasan.
 
 Pantau email Play Console dan status rilis. Jangan mengunggah build baru selama review kecuali diminta.
 
@@ -360,7 +360,7 @@ Pantau email Play Console dan status rilis. Jangan mengunggah build baru selama 
 
 Jika ditolak, baca email dan policy reference. Perbaiki akar masalah, bukan hanya mengirim ulang. Umumnya terkait privacy, data safety, permission, screenshot, atau konten.
 
-Untuk `REQUEST_INSTALL_PACKAGES`, jelaskan bahwa izin hanya untuk update resmi AltoDrum dari GitHub setelah SHA-256, bukan toko aplikasi. Jika kebijakan menolak, hapus alur update APK dan arahkan ke Play Store.
+Aplikasi tidak meminta `REQUEST_INSTALL_PACKAGES`. Pembaruan dibuka melalui Play Store atau browser; pengguna memasang APK manual. Tidak ada deklarasi izin pemasangan yang perlu diisi.
 
 Setelah perbaikan, naikkan versionCode, unggah AAB baru, dan ajukan ulang. Simpan catatan komunikasi.
 
@@ -427,7 +427,7 @@ Gunakan staged rollout dan pantau crash. Jika bermasalah, hentikan rollout dan u
 
 ## Lampiran A — Checklist rilis
 
-- [ ] AAB 0.1.90 siap
+- [ ] AAB 0.1.91 siap
 - [ ] APK diuji di HP
 - [ ] USB OTG/ESP32 diuji
 - [ ] Audio jack/ampli diuji
@@ -438,7 +438,7 @@ Gunakan staged rollout dan pantau crash. Jika bermasalah, hentikan rollout dan u
 - [ ] Target audience 13+
 - [ ] App access no login
 - [ ] Ads no
-- [ ] Permissions declaration
+- [ ] Tanpa izin pemasangan paket
 - [ ] Kontak aktif
 - [ ] Internal testing selesai
 - [ ] Closed testing selesai (jika wajib)

@@ -13,7 +13,7 @@ File:
 - 07-faq.txt — FAQ AltoDrum: Pertanyaan yang Sering Diajukan
 - 08-pembaruan-riwayat-versi.txt — Pembaruan dan Riwayat Versi AltoDrum
 - 09-troubleshooting.txt — Troubleshooting AltoDrum: Solusi Masalah Umum
-- 10-pengumuman-resmi.txt — Pengumuman Resmi Rilis AltoDrum 0.1.90
+- 10-pengumuman-resmi.txt — Pengumuman Resmi Rilis AltoDrum 0.1.91
 
 SEMUA_ARTIKEL.txt = gabungan semua artikel.
 HTML di ../articles/ tetap dipakai untuk website; folder ini untuk isi blog.

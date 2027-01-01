@@ -2,7 +2,7 @@ Judul: FAQ AltoDrum: Pertanyaan yang Sering Diajukan
 Deskripsi: Jawaban pertanyaan umum AltoDrum: baterai, USB OTG, audio, latency, firmware, kit, MIDI, update, dan keamanan.
 Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.90
+Versi: AltoDrum 0.1.91
 Kata kunci: FAQ AltoDrum, apakah perlu baterai, USB OTG, latency, firmware ESP32
 
 RINGKASAN
@@ -27,12 +27,12 @@ Firmware mendukung 12 input. Jika hanya punya 10 piezo fisik, input Crash 2/Spla
 Kenapa kick kecil?
 ------------------
 
-Speaker HP tidak mampu sub-bass. Build 0.1.90 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli.
+Speaker HP tidak mampu sub-bass. Build 0.1.91 memberi kick midrange 100–180 Hz dan level +30%. Jika masih kecil, naikkan fader KICK, MASTER, dan volume media; gunakan headphone/ampli.
 
 Kenapa ada delay?
 -----------------
 
-Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.90 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP.
+Rantai latency: scan ADC + 3 ms peak window + USB + buffer AudioTrack. Build 0.1.91 memutar audio langsung di thread serial dan memakai buffer 192 frame. Latency aktual tergantung HP.
 
 Kenapa ESP32 tidak terdeteksi?
 ------------------------------
@@ -57,7 +57,7 @@ Tidak ke ALTOMEDIA. Update memakai GitHub; GitHub dapat mencatat IP. Lihat Priva
 Bagaimana update?
 -----------------
 
-PENGATURAN → Periksa Pembaruan. APK diunduh dari GitHub dan diverifikasi SHA-256. Izinkan sumber tidak dikenal untuk pemasang.
+PENGATURAN → Periksa Pembaruan. Aplikasi membuka Play Store atau tautan APK resmi; pengguna memasang manual.
 
 Apakah MIDI didukung?
 ---------------------

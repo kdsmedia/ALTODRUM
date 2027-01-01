@@ -22,7 +22,7 @@ code{background:#eef3f7;padding:.3mm 1mm;border-radius:1mm;font-family:DejaVu Sa
 pre{background:#f2f5f8;border:1px solid #d8e1e8;padding:2.5mm;border-radius:2mm;white-space:pre-wrap;font-size:8.5pt}
 blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background:#f4fbfd}
 </style></head><body>
-<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Panduan Pemeliharaan AltoDrum</h1><p>Version history, changelog, update, build AAB, bug/crash, backup<br>ALTOMEDIA INDONESIA<br>2026-12-31</p><p>Versi aplikasi 0.1.90 • https://kdsmedia.github.io/ALTODRUM/</p></div>
+<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Panduan Pemeliharaan AltoDrum</h1><p>Version history, changelog, update, build AAB, bug/crash, backup<br>ALTOMEDIA INDONESIA<br>2026-12-31</p><p>Versi aplikasi 0.1.91 • https://kdsmedia.github.io/ALTODRUM/</p></div>
 <section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/VERSION_HISTORY.md</div><h1>Version history</h1>
 <table>
 <thead>
@@ -34,6 +34,12 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>0.1.91</td>
+<td>91</td>
+<td>31 Des 2026</td>
+<td>Hapus <code>REQUEST_INSTALL_PACKAGES</code>/notifikasi; update lewat Play Store/browser; perbaikan warning lint</td>
+</tr>
 <tr>
 <td>0.1.90</td>
 <td>90</td>
@@ -115,17 +121,25 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 </tbody>
 </table>
 <blockquote>
-<p>Riwayat lengkap ada di <code>ALTOMEDIA/changelog.txt</code> dan riwayat Git. Tabel ini hanya merangkum build yang relevan dengan paket 0.1.90.</p>
+<p>Riwayat lengkap ada di <code>ALTOMEDIA/changelog.txt</code> dan riwayat Git. Tabel ini hanya merangkum build yang relevan dengan paket 0.1.91.</p>
 </blockquote>
 <h2>Status rilis</h2>
 <ul>
-<li>0.1.90: build CI sukses; audit Android 16 dan hardening updater; APK/AAB siap.</li>
+<li>0.1.91: build CI; tanpa izin pemasangan, update Play Store/browser; APK/AAB siap.</li>
 <li>0.1.87: targetSdk 36; build Play Console sebelumnya.</li>
 <li>0.1.86/0.1.85: target API 35; <strong>jangan dipakai</strong> untuk update Play Store.</li>
 <li>Uji perangkat fisik: belum.</li>
-<li>Play Store: unggah AAB 0.1.90.</li>
+<li>Play Store: unggah AAB 0.1.91.</li>
 </ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/CHANGELOG.md</div><h1>Changelog — AltoDrum</h1>
 <p>Sumber kanonik: <code>ALTOMEDIA/changelog.txt</code>.</p>
+<h2>0.1.91</h2>
+<ul>
+<li>Menghapus <code>REQUEST_INSTALL_PACKAGES</code> dan <code>POST_NOTIFICATIONS</code>; pembaruan dibuka lewat Play Store/browser.</li>
+<li>Menghapus FileProvider dan alur unduh/pasang APK otomatis.</li>
+<li>Update dialog: Buka Play Store / Unduh APK / Nanti.</li>
+<li>Perbaikan warning lint: accessibility <code>performClick</code>, monochrome icon, izin Bluetooth target API, splash.</li>
+<li>Perbaikan race publish CI: menolak artifact dari commit yang sudah tidak menjadi ancestor <code>main</code>.</li>
+</ul>
 <h2>0.1.90</h2>
 <ul>
 <li>Audit: navigasi back Android 16, izin Bluetooth, receiver USB, dan verifikasi signature APK.</li>
@@ -146,7 +160,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <li>Tombol PREV, PENUH, NEXT pindah ke bagian bawah LCD; kembali ke menu lewat gagang di kiri atas.</li>
 </ul>
 <h2>Catatan</h2>
-<p>Changelog ini adalah ringkasan kumulatif build 0.1.90. Untuk riwayat per build, lihat Git history/CI artifacts.</p></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/RELEASE_NOTES_0.1.90.md</div><h1>Release notes — AltoDrum 0.1.90</h1>
+<p>Changelog ini adalah ringkasan kumulatif build 0.1.91. Untuk riwayat per build, lihat Git history/CI artifacts.</p></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/RELEASE_NOTES_0.1.90.md</div><h1>Release notes — AltoDrum 0.1.90</h1>
 <h2>Yang baru</h2>
 <ul>
 <li>Trigger USB OTG diproses langsung di thread serial; audio tidak menunggu UI.</li>
@@ -202,7 +216,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 </code></pre>
 <h2>3. Commit dan push</h2>
 <pre><code class="language-bash">git add .
-git commit -m &quot;Rilis 0.1.90: ...&quot;
+git commit -m &quot;Rilis 0.1.91: ...&quot;
 git push origin main
 </code></pre>
 <h2>4. Pantau CI</h2>
@@ -281,7 +295,7 @@ versionName('0.1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0'))
 </ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/BUG_CRASH.md</div><h1>Penanganan bug dan crash</h1>
 <h2>1. Reproduksi</h2>
 <ul>
-<li>Catat versi aplikasi (0.1.90/90), HP, Android, firmware.</li>
+<li>Catat versi aplikasi (0.1.91/91), HP, Android, firmware.</li>
 <li>Catat langkah, input, dan hasil.</li>
 <li>Cek apakah terjadi tanpa ESP32.</li>
 </ul>
@@ -312,26 +326,24 @@ adb logcat -s AltoSplash:V AndroidRuntime:E
 <li>Email dukungan.</li>
 </ul>
 <h2>6. Rollback</h2>
-<p>Hentikan rollout, perbaiki, unggah versionCode baru. Jangan menurunkan versionCode.</p></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/NOTIFICATION_UPDATE.md</div><h1>Notifikasi pembaruan</h1>
+<p>Hentikan rollout, perbaiki, unggah versionCode baru. Jangan menurunkan versionCode.</p></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/NOTIFICATION_UPDATE.md</div><h1>Pemberitahuan pembaruan</h1>
 <h2>In-app</h2>
 <ul>
-<li><code>Updater.check()</code> saat aplikasi dibuka dan setiap 6 jam.</li>
-<li>Manual: PENGATURAN → Periksa Pembaruan.</li>
-<li>Dialog menampilkan versi, tanggal, changelog, tombol Unduh/Nanti.</li>
+<li><code>Updater.check()</code> saat aplikasi dibuka dan manual dari PENGATURAN.</li>
+<li>Dialog menampilkan versi, tanggal, changelog, dan tombol Play Store/Unduh APK/Nanti.</li>
 <li>Jika <code>mandatory</code>/di bawah minimum, tombol Nanti tidak ditampilkan.</li>
 </ul>
-<h2>Android notification</h2>
+<h2>Tanpa notifikasi Android</h2>
 <ul>
-<li>Channel <code>update</code>.</li>
-<li>Ikon download.</li>
-<li>Izin <code>POST_NOTIFICATIONS</code> Android 13+.</li>
-<li>Bukan push notification; tidak ada token/FCM.</li>
+<li>Aplikasi tidak meminta <code>POST_NOTIFICATIONS</code>.</li>
+<li>Tidak ada channel, push, FCM, atau token perangkat.</li>
+<li>Pengguna membuka aplikasi untuk melihat pembaruan.</li>
 </ul>
 <h2>Metadata</h2>
 <p><code>ALTOMEDIA/version.json</code>:</p>
 <pre><code class="language-json">{
-  &quot;version_code&quot;: 84,
-  &quot;version_name&quot;: &quot;0.1.90&quot;,
+  &quot;version_code&quot;: 91,
+  &quot;version_name&quot;: &quot;0.1.91&quot;,
   &quot;minimum_version_code&quot;: 1,
   &quot;mandatory&quot;: false,
   &quot;apk_url&quot;: &quot;https://raw.githubusercontent.com/.../AltoDrum.apk&quot;,
@@ -343,8 +355,8 @@ adb logcat -s AltoSplash:V AndroidRuntime:E
 <ul>
 <li>Ubah version_code lebih tinggi di server uji.</li>
 <li>Pastikan dialog muncul.</li>
-<li>Unduh, verifikasi SHA, install.</li>
-<li>Pastikan package name cocok.</li>
+<li>Tekan Buka Play Store atau Unduh APK; browser terbuka.</li>
+<li>Pastikan tidak ada permintaan izin pemasangan dari aplikasi.</li>
 </ul></section><section class="doc"><div class="doclabel">09_UPDATE_MAINTENANCE/MAINTENANCE_CALENDAR.md</div><h1>Kalender pemeliharaan</h1>
 <table>
 <thead>

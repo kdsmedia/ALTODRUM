@@ -22,9 +22,9 @@ code{background:#eef3f7;padding:.3mm 1mm;border-radius:1mm;font-family:DejaVu Sa
 pre{background:#f2f5f8;border:1px solid #d8e1e8;padding:2.5mm;border-radius:2mm;white-space:pre-wrap;font-size:8.5pt}
 blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background:#f4fbfd}
 </style></head><body>
-<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Panduan Play Console AltoDrum</h1><p>Store listing, app access, ads, rating, audience, data safety, permissions<br>ALTOMEDIA INDONESIA<br>2026-12-31</p><p>Versi aplikasi 0.1.90 • https://kdsmedia.github.io/ALTODRUM/</p></div>
+<div class="cover"><img src="../03_PLAY_STORE/icon-512.png" alt="AltoDrum"><h1>Panduan Play Console AltoDrum</h1><p>Store listing, app access, ads, rating, audience, data safety, permissions<br>ALTOMEDIA INDONESIA<br>2026-12-31</p><p>Versi aplikasi 0.1.91 • https://kdsmedia.github.io/ALTODRUM/</p></div>
 <section class="doc"><div class="doclabel">06_PLAY_CONSOLE/README.md</div><h1>Panduan pengisian Google Play Console</h1>
-<p>Dokumen ini berisi jawaban yang sesuai kondisi aplikasi <strong>AltoDrum 0.1.90</strong>. Tampilan Play Console dapat berubah; gunakan nama field/menu sebagai panduan.</p>
+<p>Dokumen ini berisi jawaban yang sesuai kondisi aplikasi <strong>AltoDrum 0.1.91</strong>. Tampilan Play Console dapat berubah; gunakan nama field/menu sebagai panduan.</p>
 <h2>Urutan</h2>
 <ol>
 <li>Buat akun developer dan verifikasi identitas.</li>
@@ -56,7 +56,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <ul>
 <li>Jangan mengisi “ya” untuk iklan/analytics jika tidak ada.</li>
 <li>Jangan mengunggah screenshot mockup ke production; ganti dengan capture perangkat.</li>
-<li><code>REQUEST_INSTALL_PACKAGES</code> harus dijelaskan sebagai update resmi, bukan toko aplikasi.</li>
+<li>Tidak ada izin pemasangan paket; update melalui Play Store/browser.</li>
 </ul></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/STORE_LISTING.md</div><h1>Store listing Play Console</h1>
 <h2>Nama aplikasi</h2>
 <p><code>AltoDrum: Drum Elektronik</code></p>
@@ -218,10 +218,8 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <h2>Catatan</h2>
 <p>Jika Play Console menanyakan “data collected”, jawab <strong>No</strong> untuk semua kategori. Jika kebijakan internal menganggap IP address yang dikirim ke GitHub sebagai “collection”, konsultasikan dengan reviewer; namun aplikasi tidak menyimpan/menjual data tersebut.</p></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/PERMISSIONS_DECLARATION.md</div><h1>Permissions declaration</h1>
 <h2><code>REQUEST_INSTALL_PACKAGES</code></h2>
-<p><strong>Digunakan?</strong> Ya.</p>
-<p><strong>Tujuan:</strong> memasang APK pembaruan resmi AltoDrum yang diunduh dari GitHub setelah verifikasi SHA-256 dan package name. Pengguna harus mengaktifkan izin “Install unknown apps” dan mengonfirmasi instalasi.</p>
-<p><strong>Bukan:</strong> toko aplikasi, sideloading aplikasi pihak ketiga, atau instalasi otomatis tanpa persetujuan.</p>
-<p><strong>Jika ditolak Play:</strong> hapus alur update APK mandiri dan arahkan pengguna ke Play Store. Perubahan ini memerlukan update aplikasi.</p>
+<p><strong>Digunakan?</strong> Tidak.</p>
+<p>Aplikasi tidak meminta izin pemasangan paket. Pembaruan dibuka melalui Play Store atau browser; pengguna memasang APK secara manual. Tidak ada deklarasi <code>REQUEST_INSTALL_PACKAGES</code> yang diperlukan.</p>
 <h2><code>BLUETOOTH_SCAN</code></h2>
 <ul>
 <li><code>neverForLocation</code>.</li>
@@ -239,19 +237,19 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 </ul>
 <h2><code>POST_NOTIFICATIONS</code></h2>
 <ul>
-<li>Notifikasi update lokal.</li>
-<li>Tidak ada push/FCM.</li>
+<li>Tidak diminta.</li>
+<li>Tidak ada notifikasi lokal/push/FCM.</li>
 </ul>
 <h2><code>INTERNET</code></h2>
 <ul>
-<li>Cek/unduh update GitHub.</li>
+<li>Cek <code>version.json</code> dan membuka tautan unduhan HTTPS.</li>
 </ul>
 <h2>USB host</h2>
 <ul>
 <li><code>android.hardware.usb.host</code> required=true; fitur inti.</li>
 </ul>
 <h2>Catatan</h2>
-<p>Sertakan video/screenshot alur update jika Play meminta bukti. Jangan mengklaim izin yang tidak dipakai.</p></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/PRICING_DISTRIBUTION.md</div><h1>Pricing dan distribusi</h1>
+<p>Tidak ada izin kamera, mikrofon, kontak, SMS, telepon, atau penyimpanan luas.</p></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/PRICING_DISTRIBUTION.md</div><h1>Pricing dan distribusi</h1>
 <ul>
 <li><strong>Harga:</strong> Gratis.</li>
 <li><strong>In-app purchases:</strong> Tidak.</li>
@@ -265,7 +263,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <h2>Catatan</h2>
 <ul>
 <li>Jika ingin membatasi ke Indonesia terlebih dahulu, pilih negara Indonesia; perbarui saat siap global.</li>
-<li>AAB 0.1.90 siap untuk internal testing.</li>
+<li>AAB 0.1.91 siap untuk internal testing.</li>
 <li>Jangan mengaktifkan production sebelum uji perangkat dan privacy URL aktif.</li>
 </ul></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/PRIVACY_URL.md</div><h1>Privacy policy URL</h1>
 <h2>URL yang direkomendasikan</h2>
@@ -293,7 +291,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 </ul></section><section class="doc"><div class="doclabel">06_PLAY_CONSOLE/REVIEW_CHECKLIST.md</div><h1>Checklist review Play Console</h1>
 <h2>Sebelum unggah</h2>
 <ul>
-<li>[ ] AAB 0.1.90 siap.</li>
+<li>[ ] AAB 0.1.91 siap.</li>
 <li>[ ] Nama/deskripsi final.</li>
 <li>[ ] Ikon 512 dan feature graphic 1024×500.</li>
 <li>[ ] Screenshot perangkat nyata (bukan mockup).</li>
@@ -303,7 +301,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <li>[ ] Target audience 13+.</li>
 <li>[ ] App access “No login”.</li>
 <li>[ ] Ads “No”.</li>
-<li>[ ] Permissions declaration <code>REQUEST_INSTALL_PACKAGES</code>.</li>
+<li>[ ] Tidak ada deklarasi izin pemasangan paket.</li>
 <li>[ ] Kontak developer aktif.</li>
 </ul>
 <h2>Internal testing</h2>
@@ -322,7 +320,7 @@ blockquote{border-left:2mm solid #5fd4f5;margin:3mm 0;padding:2mm 4mm;background
 <li>[ ] Semua temuan blocker diperbaiki.</li>
 <li>[ ] Privacy/Data safety konsisten.</li>
 <li>[ ] Screenshot final.</li>
-<li>[ ] Kebijakan <code>REQUEST_INSTALL_PACKAGES</code> diterima.</li>
+<li>[ ] Alur update Play Store/browser diverifikasi.</li>
 <li>[ ] Review checklist internal selesai.</li>
 </ul>
 <h2>Setelah tayang</h2>

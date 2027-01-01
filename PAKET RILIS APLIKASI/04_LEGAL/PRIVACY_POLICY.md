@@ -2,7 +2,7 @@
 
 **Berlaku efektif:** 31 Desember 2026  
 **Pengendali data:** ALTOMEDIA INDONESIA  
-**Aplikasi:** AltoDrum (`com.altomedia.altodrum`), versi 0.1.90  
+**Aplikasi:** AltoDrum (`com.altomedia.altodrum`), versi 0.1.91  
 **Kontak privasi:** altomediaindonesia@gmail.com  
 **URL publik:** https://kdsmedia.github.io/ALTODRUM/privacy-policy.html
 
@@ -59,8 +59,8 @@ Alamat MAC perangkat MIDI terakhir dapat disimpan lokal untuk menyambung ulang. 
 Aplikasi memakai `INTERNET` untuk:
 
 - memeriksa `version.json` di GitHub;
-- mengunduh APK pembaruan dari URL GitHub yang diizinkan;
-- memverifikasi SHA-256 sebelum pemasangan.
+- membuka Play Store atau tautan APK HTTPS;
+- pengguna memasang APK secara manual.
 
 Permintaan HTTPS tersebut mengirim alamat IP dan user-agent standar ke GitHub. GitHub adalah pihak ketiga independen dan dapat mencatat akses sesuai [Kebijakan Privasi GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). ALTOMEDIA tidak menerima atau menyimpan log tersebut.
 

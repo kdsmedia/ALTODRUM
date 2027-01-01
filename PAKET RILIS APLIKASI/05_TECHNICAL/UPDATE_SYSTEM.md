@@ -3,13 +3,12 @@
 ## Alur
 
 1. `Updater.check()` memanggil `version.json` HTTPS.
-2. Validasi `apk_url` harus diawali `https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/`.
+2. Validasi `apk_url` harus diawali `https://`.
 3. Bandingkan `version_code` dengan versi terpasang.
 4. Jika lebih baru, tampilkan dialog + changelog.
-5. Unduh APK ke `getExternalFilesDir(DOWNLOADS)`.
-6. Verifikasi SHA-256 dan package name.
-7. Buka pemasang Android (butuh izin sumber tidak dikenal).
-8. Pengguna mengonfirmasi instalasi.
+5. Tombol **Buka Play Store** membuka halaman Play; tombol **Unduh APK** membuka browser.
+6. Pengguna mengunduh dan memasang APK secara manual.
+7. Aplikasi tidak meminta `REQUEST_INSTALL_PACKAGES` dan tidak menjalankan pemasang.
 
 ## File metadata
 
@@ -21,13 +20,11 @@
 ## Keamanan
 
 - HTTPS.
-- SHA-256.
-- Package name check.
-- URL allowlist.
-- Tidak ada auto-install tanpa konfirmasi pengguna.
+- URL HTTPS allowlist.
+- Tidak ada unduhan/pemasangan otomatis dari aplikasi.
+- Pengguna memverifikasi sumber sebelum memasang APK.
 
 ## Risiko
 
-- `REQUEST_INSTALL_PACKAGES` dapat ditinjau Google Play.
 - Jika hosting GitHub berubah, `BASE` harus diperbarui.
 - Jangan memakai APK dari sumber tidak resmi.

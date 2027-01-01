@@ -12,7 +12,7 @@
 | `Trigger` | Threshold/ceiling/sensitivity/curve → velocity 1–127 |
 | `PacketParser` | Parser protokol v1 + CRC-8 |
 | `MidiStudio` | MIDI Out/In USB & Bluetooth, clock, program change |
-| `Updater` | Cek `version.json`, unduh APK, SHA-256, install |
+| `Updater` | Cek `version.json`; buka Play Store/browser untuk pembaruan |
 | `InfoMenu` | Dialog Tentang, Versi, Update, Kontak, Rating, Disclaimer |
 | `KitData` | 10 kit dan warna |
 

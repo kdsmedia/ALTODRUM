@@ -1,18 +1,18 @@
-Judul: Pengumuman Resmi Rilis AltoDrum 0.1.90
-Deskripsi: Pengumuman resmi AltoDrum 0.1.90: trigger USB lebih responsif, kick lebih terdengar, volume output, splash, MIDI Studio, dan tutorial wiring.
+Judul: Pengumuman Resmi Rilis AltoDrum 0.1.91
+Deskripsi: Pengumuman resmi AltoDrum 0.1.91: trigger USB lebih responsif, kick lebih terdengar, volume output, splash, MIDI Studio, dan tutorial wiring.
 Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
-Versi: AltoDrum 0.1.90
-Kata kunci: rilis AltoDrum, 0.1.90, pengumuman, drum elektronik Android, ESP32
+Versi: AltoDrum 0.1.91
+Kata kunci: rilis AltoDrum, 0.1.91, pengumuman, drum elektronik Android, ESP32
 
 RINGKASAN
 =========
-ALTOMEDIA INDONESIA mengumumkan AltoDrum 0.1.90, pembaruan yang berfokus pada respons trigger, karakter kick, volume output, dan pengalaman bermain.
+ALTOMEDIA INDONESIA mengumumkan AltoDrum 0.1.91, pembaruan yang berfokus pada respons trigger, karakter kick, volume output, dan pengalaman bermain.
 
 Ringkasan rilis
 ---------------
 
-AltoDrum 0.1.90 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.
+AltoDrum 0.1.91 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.
 
 Fitur yang disorot
 ------------------
@@ -53,7 +53,7 @@ Kick memakai band-pass 90–300 Hz, body 120–165 Hz, punch 200–255 Hz, click
 Verifikasi unduhan
 ------------------
 
-APK 0.1.90 memiliki SHA-256 43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78. AAB memiliki SHA-256 dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d. Periksa checksum sebelum memasang/mengunggah.
+APK 0.1.91 memiliki SHA-256 857249e42357bc00694df1c203941540f108d1ed6de36423e51e9adb6e375a1f. AAB memiliki SHA-256 0fd54ff26ee27c3711048d022b1a96d89da59186f4c1fcc079e929fe438d91b6. Periksa checksum sebelum memasang/mengunggah.
 
 Dampak bagi pengguna
 --------------------
@@ -65,6 +65,6 @@ Pengguna yang memakai MIDI Studio mendapat opsi USB/Bluetooth, program change, c
 Langkah berikutnya
 ------------------
 
-Uji build 0.1.90 di perangkat fisik, ambil screenshot asli, aktifkan privacy URL, dan jalankan closed testing. Setelah stabil, unggah ke production dan pantau Android vitals. Masukan pengguna akan menjadi dasar roadmap berikutnya.
+Uji build 0.1.91 di perangkat fisik, ambil screenshot asli, aktifkan privacy URL, dan jalankan closed testing. Setelah stabil, unggah ke production dan pantau Android vitals. Masukan pengguna akan menjadi dasar roadmap berikutnya.
 
 Sumber: https://kdsmedia.github.io/ALTODRUM/articles/10-pengumuman-resmi.html

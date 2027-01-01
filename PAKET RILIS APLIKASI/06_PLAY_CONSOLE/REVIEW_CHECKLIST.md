@@ -2,7 +2,7 @@
 
 ## Sebelum unggah
 
-- [ ] AAB 0.1.90 siap.
+- [ ] AAB 0.1.91 siap.
 - [ ] Nama/deskripsi final.
 - [ ] Ikon 512 dan feature graphic 1024×500.
 - [ ] Screenshot perangkat nyata (bukan mockup).
@@ -12,7 +12,7 @@
 - [ ] Target audience 13+.
 - [ ] App access “No login”.
 - [ ] Ads “No”.
-- [ ] Permissions declaration `REQUEST_INSTALL_PACKAGES`.
+- [ ] Tidak ada deklarasi izin pemasangan paket.
 - [ ] Kontak developer aktif.
 
 ## Internal testing
@@ -31,7 +31,7 @@
 - [ ] Semua temuan blocker diperbaiki.
 - [ ] Privacy/Data safety konsisten.
 - [ ] Screenshot final.
-- [ ] Kebijakan `REQUEST_INSTALL_PACKAGES` diterima.
+- [ ] Alur update Play Store/browser diverifikasi.
 - [ ] Review checklist internal selesai.
 
 ## Setelah tayang

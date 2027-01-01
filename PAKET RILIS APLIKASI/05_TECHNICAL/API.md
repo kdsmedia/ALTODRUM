@@ -15,7 +15,8 @@ Aplikasi **tidak** menyediakan REST/GraphQL API publik. Tidak ada backend ALTOME
 
 - `GET https://raw.githubusercontent.com/kdsmedia/ALTODRUM/main/ALTOMEDIA/version.json`
 - `GET` APK pada `apk_url` (harus diawali base URL yang sama).
-- Verifikasi `version_code` > installed, `sha256` APK, package name.
+- Verifikasi `version_code` > installed dan URL HTTPS.
+- Buka Play Store atau browser; pengguna memasang APK manual.
 - Tidak ada autentikasi; file publik.
 
 ## Integrasi 3 — Android MIDI API

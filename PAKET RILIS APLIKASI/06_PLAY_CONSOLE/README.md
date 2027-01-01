@@ -1,6 +1,6 @@
 # Panduan pengisian Google Play Console
 
-Dokumen ini berisi jawaban yang sesuai kondisi aplikasi **AltoDrum 0.1.90**. Tampilan Play Console dapat berubah; gunakan nama field/menu sebagai panduan.
+Dokumen ini berisi jawaban yang sesuai kondisi aplikasi **AltoDrum 0.1.91**. Tampilan Play Console dapat berubah; gunakan nama field/menu sebagai panduan.
 
 ## Urutan
 
@@ -33,4 +33,4 @@ Dokumen ini berisi jawaban yang sesuai kondisi aplikasi **AltoDrum 0.1.90**. Tam
 
 - Jangan mengisi “ya” untuk iklan/analytics jika tidak ada.
 - Jangan mengunggah screenshot mockup ke production; ganti dengan capture perangkat.
-- `REQUEST_INSTALL_PACKAGES` harus dijelaskan sebagai update resmi, bukan toko aplikasi.
+- Tidak ada izin pemasangan paket; update melalui Play Store/browser.

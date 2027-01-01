@@ -19,7 +19,7 @@ Fitur utama:
 • Efek master, drum, reverb, dan delay.
 • Trigger Setup: threshold, ceiling, sensitivity, curve, dan min/max velocity.
 • MIDI Studio: MIDI Out/In USB & Bluetooth, note per pad, learn, program change, clock, velocity curve, panic, dan monitor.
-• Update aplikasi dari GitHub dengan verifikasi SHA-256.
+• Pembaruan melalui Play Store atau browser; pengguna memasang APK manual.
 • Tampilan landscape, splash video, dan kontrol power.
 
 Cara memakai:

@@ -2,11 +2,11 @@
 
 ## Tersedia di paket
 
-- 0.1.90 APK/AAB/firmware.
+- 0.1.91 APK/AAB/firmware.
 
 ## Riwayat
 
-Build 0.1.76–0.1.90 tercatat di Git history dan CI artifacts. Build lama tidak disalin ke paket ini untuk menghindari duplikasi besar.
+Build 0.1.76–0.1.91 tercatat di Git history dan CI artifacts. Build lama tidak disalin ke paket ini untuk menghindari duplikasi besar.
 
 ## Rekomendasi arsip
 

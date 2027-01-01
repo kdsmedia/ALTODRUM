@@ -17,7 +17,7 @@ Yang **wajib** diuji sebelum rilis:
 - audio via jack headphone ke ampli,
 - latency dan kestabilan trigger 12 pad,
 - MIDI USB/Bluetooth,
-- update APK dan verifikasi SHA-256,
+- pembukaan Play Store/browser dan pemasangan manual,
 - berbagai ukuran layar landscape.
 
 ## 2. Screenshot Play Store adalah mockup
@@ -36,9 +36,9 @@ Halaman privacy policy tersedia di `08_WEBSITE/privacy-policy.html`. URL yang di
 
 Keystore produksi dan password tidak boleh berada di paket publik. Build CI menggunakan GitHub Secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Backup keystore harus dilakukan terpisah di tempat aman.
 
-## 6. `REQUEST_INSTALL_PACKAGES`
+## 6. Pembaruan tanpa izin pemasangan
 
-Aplikasi memakai izin ini untuk memasang APK pembaruan yang diunduh dari GitHub setelah verifikasi SHA-256. Google Play dapat meminta penjelasan/declaration. Jika kebijakan menolak self-update, hapus alur unduh APK dan arahkan pembaruan ke Play Store.
+Aplikasi **tidak meminta `REQUEST_INSTALL_PACKAGES`**. Pemeriksa pembaruan hanya menampilkan versi baru dan membuka Play Store atau browser untuk mengunduh APK. Pengguna memasang APK secara manual melalui pemasang Android. Tidak ada unduhan atau pemasangan otomatis dari dalam aplikasi.
 
 ## 7. Tidak ada server/database aplikasi
 

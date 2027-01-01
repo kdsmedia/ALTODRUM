@@ -6,14 +6,14 @@ PKG = ROOT / "PAKET RILIS APLIKASI"
 APP = "AltoDrum"
 DEV = "ALTOMEDIA INDONESIA"
 PKGNAME = "com.altomedia.altodrum"
-VER = "0.1.90"
-CODE = "90"
+VER = "0.1.91"
+CODE = "91"
 DATE = "31 Desember 2026"
 EMAIL = "altomediaindonesia@gmail.com"
 SITE = "https://kdsmedia.github.io/ALTODRUM/"
 PRIVACY = SITE + "privacy-policy.html"
-APK_SHA = "43bef3df00a47d29da3461d02a0bd466d7f6579409e6303d6404ac8bc7facc78"
-AAB_SHA = "dc2dec3107549d68afa70ee263fd4af8c989c3a21fb00fd8923c9913f27fa53d"
+APK_SHA = "857249e42357bc00694df1c203941540f108d1ed6de36423e51e9adb6e375a1f"
+AAB_SHA = "0fd54ff26ee27c3711048d022b1a96d89da59186f4c1fcc079e929fe438d91b6"
 
 
 def w(rel, text):
@@ -45,7 +45,7 @@ Fitur utama:
 • Efek master, drum, reverb, dan delay.
 • Trigger Setup: threshold, ceiling, sensitivity, curve, dan min/max velocity.
 • MIDI Studio: MIDI Out/In USB & Bluetooth, note per pad, learn, program change, clock, velocity curve, panic, dan monitor.
-• Update aplikasi dari GitHub dengan verifikasi SHA-256.
+• Pembaruan melalui Play Store atau browser; pengguna memasang APK manual.
 • Tampilan landscape, splash video, dan kontrol power.
 
 Cara memakai:
@@ -146,7 +146,7 @@ w("03_PLAY_STORE/listing/CONTACT.md", f"""
 
 Dukungan diberikan secara wajar melalui email. Sertakan:
 
-- versi aplikasi (0.1.90),
+- versi aplikasi (0.1.91),
 - tipe HP dan versi Android,
 - board ESP32/firmware,
 - langkah reproduksi,
@@ -195,7 +195,7 @@ Dokumen ini berisi jawaban yang sesuai kondisi aplikasi **{APP} {VER}**. Tampila
 
 - Jangan mengisi “ya” untuk iklan/analytics jika tidak ada.
 - Jangan mengunggah screenshot mockup ke production; ganti dengan capture perangkat.
-- `REQUEST_INSTALL_PACKAGES` harus dijelaskan sebagai update resmi, bukan toko aplikasi.
+- Tidak ada izin pemasangan paket; update melalui Play Store/browser.
 """)
 
 w("06_PLAY_CONSOLE/STORE_LISTING.md", f"""
@@ -386,13 +386,9 @@ w("06_PLAY_CONSOLE/PERMISSIONS_DECLARATION.md", f"""
 
 ## `REQUEST_INSTALL_PACKAGES`
 
-**Digunakan?** Ya.
+**Digunakan?** Tidak.
 
-**Tujuan:** memasang APK pembaruan resmi AltoDrum yang diunduh dari GitHub setelah verifikasi SHA-256 dan package name. Pengguna harus mengaktifkan izin “Install unknown apps” dan mengonfirmasi instalasi.
-
-**Bukan:** toko aplikasi, sideloading aplikasi pihak ketiga, atau instalasi otomatis tanpa persetujuan.
-
-**Jika ditolak Play:** hapus alur update APK mandiri dan arahkan pengguna ke Play Store. Perubahan ini memerlukan update aplikasi.
+Aplikasi tidak meminta izin pemasangan paket. Pembaruan dibuka melalui Play Store atau browser; pengguna memasang APK secara manual. Tidak ada deklarasi `REQUEST_INSTALL_PACKAGES` yang diperlukan.
 
 ## `BLUETOOTH_SCAN`
 
@@ -411,12 +407,12 @@ w("06_PLAY_CONSOLE/PERMISSIONS_DECLARATION.md", f"""
 
 ## `POST_NOTIFICATIONS`
 
-- Notifikasi update lokal.
-- Tidak ada push/FCM.
+- Tidak diminta.
+- Tidak ada notifikasi lokal/push/FCM.
 
 ## `INTERNET`
 
-- Cek/unduh update GitHub.
+- Cek `version.json` dan membuka tautan unduhan HTTPS.
 
 ## USB host
 
@@ -424,7 +420,7 @@ w("06_PLAY_CONSOLE/PERMISSIONS_DECLARATION.md", f"""
 
 ## Catatan
 
-Sertakan video/screenshot alur update jika Play meminta bukti. Jangan mengklaim izin yang tidak dipakai.
+Tidak ada izin kamera, mikrofon, kontak, SMS, telepon, atau penyimpanan luas.
 """)
 
 w("06_PLAY_CONSOLE/PRICING_DISTRIBUTION.md", f"""
@@ -442,7 +438,7 @@ w("06_PLAY_CONSOLE/PRICING_DISTRIBUTION.md", f"""
 ## Catatan
 
 - Jika ingin membatasi ke Indonesia terlebih dahulu, pilih negara Indonesia; perbarui saat siap global.
-- AAB 0.1.90 siap untuk internal testing.
+- AAB 0.1.91 siap untuk internal testing.
 - Jangan mengaktifkan production sebelum uji perangkat dan privacy URL aktif.
 """)
 
@@ -482,7 +478,7 @@ w("06_PLAY_CONSOLE/REVIEW_CHECKLIST.md", f"""
 
 ## Sebelum unggah
 
-- [ ] AAB 0.1.90 siap.
+- [ ] AAB 0.1.91 siap.
 - [ ] Nama/deskripsi final.
 - [ ] Ikon 512 dan feature graphic 1024×500.
 - [ ] Screenshot perangkat nyata (bukan mockup).
@@ -492,7 +488,7 @@ w("06_PLAY_CONSOLE/REVIEW_CHECKLIST.md", f"""
 - [ ] Target audience 13+.
 - [ ] App access “No login”.
 - [ ] Ads “No”.
-- [ ] Permissions declaration `REQUEST_INSTALL_PACKAGES`.
+- [ ] Tidak ada deklarasi izin pemasangan paket.
 - [ ] Kontak developer aktif.
 
 ## Internal testing
@@ -511,7 +507,7 @@ w("06_PLAY_CONSOLE/REVIEW_CHECKLIST.md", f"""
 - [ ] Semua temuan blocker diperbaiki.
 - [ ] Privacy/Data safety konsisten.
 - [ ] Screenshot final.
-- [ ] Kebijakan `REQUEST_INSTALL_PACKAGES` diterima.
+- [ ] Alur update Play Store/browser diverifikasi.
 - [ ] Review checklist internal selesai.
 
 ## Setelah tayang
