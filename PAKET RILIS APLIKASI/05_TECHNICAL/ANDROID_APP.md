@@ -24,7 +24,7 @@
 - Efek master/drum/reverb/delay.
 - Trigger Setup: threshold, ceiling, sensitivity, curve, min/max velocity.
 - MIDI Studio: MIDI Out/In USB & Bluetooth, note per pad, learn, program change, clock, velocity curve, panic, monitor.
-- Update APK dari GitHub dengan verifikasi SHA-256.
+- Pembaruan melalui Play Store/browser; pengguna memasang manual.
 - Splash video, tampilan landscape, kontrol power.
 
 ## Threading

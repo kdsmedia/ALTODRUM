@@ -76,7 +76,7 @@ Aplikasi tidak dirancang untuk anak di bawah 13 tahun. Aplikasi tidak mengumpulk
 
 ## 9. Keamanan
 
-- Update APK diverifikasi SHA-256 dan package name.
+- Aplikasi membuka Play Store/browser; pengguna memasang APK manual.
 - URL APK dibatasi pada host GitHub yang diizinkan.
 - Tidak ada password/akun di aplikasi.
 - Tidak ada keystore/password di aplikasi.

@@ -213,7 +213,7 @@ w("05_TECHNICAL/ANDROID_APP.md", f"""
 - Efek master/drum/reverb/delay.
 - Trigger Setup: threshold, ceiling, sensitivity, curve, min/max velocity.
 - MIDI Studio: MIDI Out/In USB & Bluetooth, note per pad, learn, program change, clock, velocity curve, panic, monitor.
-- Update APK dari GitHub dengan verifikasi SHA-256.
+- Pembaruan melalui Play Store/browser; pengguna memasang manual.
 - Splash video, tampilan landscape, kontrol power.
 
 ## Threading
@@ -419,8 +419,8 @@ w("05_TECHNICAL/SERVER.md", f"""
   - `ALTOMEDIA/update.json` (kompatibilitas)
   - `ALTOMEDIA/apk/AltoDrum.apk`
 - Host: `raw.githubusercontent.com` (HTTPS).
-- Aplikasi memeriksa update saat dibuka dan setiap 6 jam; juga manual dari PENGATURAN.
-- APK diverifikasi SHA-256 dan package name sebelum dipasang.
+- Aplikasi memeriksa update saat dibuka dan manual dari PENGATURAN; tidak ada pemeriksaan background.
+- Aplikasi membuka Play Store/browser; pengguna memasang APK manual. Tidak ada verifikasi/pemasangan dari aplikasi.
 
 ## Website/legal
 

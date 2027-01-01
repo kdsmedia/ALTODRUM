@@ -58,7 +58,7 @@ Jika memakai MIDI, buka MIDI STUDIO, aktifkan MIDI Out/In, pilih port USB/Blueto
 Pengaturan dan update
 ---------------------
 
-Menu PENGATURAN berisi Tentang, Versi, Periksa Pembaruan, Hubungi Admin, Beri Rating, dan Disclaimer. Periksa Pembaruan membandingkan `version.json`; unduhan diverifikasi SHA-256. Jangan pasang APK dari sumber tidak resmi.
+Menu PENGATURAN berisi Tentang, Versi, Periksa Pembaruan, Hubungi Admin, Beri Rating, dan Disclaimer. Periksa Pembaruan membandingkan `version.json`, lalu membuka Play Store/browser. Jangan pasang APK dari sumber tidak resmi.
 
 Tips
 ----

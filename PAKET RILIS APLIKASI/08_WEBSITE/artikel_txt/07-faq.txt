@@ -83,6 +83,6 @@ Pertanyaan update dan dukungan
 
 Apakah update otomatis? Tidak. Aplikasi memeriksa versi dan menampilkan dialog; pengguna harus menyetujui unduhan dan instalasi.
 
-Apakah data hilang saat update? Update APK normalnya mempertahankan data aplikasi. Tetap lakukan backup pengaturan penting secara manual. Clear data/uninstall akan menghapus pengaturan.
+Apakah data hilang saat update? Update aplikasi normalnya mempertahankan data aplikasi. Tetap lakukan backup pengaturan penting secara manual. Clear data/uninstall akan menghapus pengaturan.
 
 Sumber: https://kdsmedia.github.io/ALTODRUM/articles/07-faq.html

@@ -31,7 +31,7 @@ Fitur inti
 - Mixer per pad dan efek master, drum, reverb, delay.
 - Trigger Setup untuk threshold, ceiling, sensitivity, curve, dan batas velocity.
 - MIDI Studio untuk MIDI Out/In USB dan Bluetooth, learn, program change, clock, velocity curve, panic, dan monitor.
-- Update APK dari GitHub dengan verifikasi SHA-256.
+- Pembaruan melalui Play Store/browser; pengguna memasang manual.
 
 Fitur-fitur tersebut dijelaskan lebih rinci di artikel fitur dan keunggulan serta panduan setiap fitur.
 

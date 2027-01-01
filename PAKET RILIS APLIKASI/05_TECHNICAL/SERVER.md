@@ -11,8 +11,8 @@
   - `ALTOMEDIA/update.json` (kompatibilitas)
   - `ALTOMEDIA/apk/AltoDrum.apk`
 - Host: `raw.githubusercontent.com` (HTTPS).
-- Aplikasi memeriksa update saat dibuka dan setiap 6 jam; juga manual dari PENGATURAN.
-- APK diverifikasi SHA-256 dan package name sebelum dipasang.
+- Aplikasi memeriksa update saat dibuka dan manual dari PENGATURAN; tidak ada pemeriksaan background.
+- Aplikasi membuka Play Store/browser; pengguna memasang APK manual. Tidak ada verifikasi/pemasangan dari aplikasi.
 
 ## Website/legal
 

@@ -26,7 +26,7 @@ ARTICLES = [
    "<p>Aplikasi ini tidak menggantikan drum akustik profesional. Hasil suara dan respons bergantung pada kualitas piezo, mounting pad, rangkaian proteksi, kestabilan daya USB, dan latency HP. Karena itu dokumentasi menekankan pengujian satu kanal terlebih dahulu dan pengukuran tegangan sebelum semua pad dipasang.</p>"
   ]),
   ("Fitur inti", [
-   "<ul><li><strong>10 kit drum:</strong> Acoustic Rock, Hard Rock, Heavy Metal, Jazz, Pop, Funk, Electronic, Latin, Dangdut, dan Studio Custom.</li><li><strong>12 pad:</strong> Kick, Snare, Tom 1–3, Floor Tom, Close/Open Hi-Hat, Crash, Ride, Crash 2, dan Splash.</li><li><strong>Mixer per pad</strong> dan efek master, drum, reverb, delay.</li><li><strong>Trigger Setup</strong> untuk threshold, ceiling, sensitivity, curve, dan batas velocity.</li><li><strong>MIDI Studio</strong> untuk MIDI Out/In USB dan Bluetooth, learn, program change, clock, velocity curve, panic, dan monitor.</li><li><strong>Update APK</strong> dari GitHub dengan verifikasi SHA-256.</li></ul>",
+   "<ul><li><strong>10 kit drum:</strong> Acoustic Rock, Hard Rock, Heavy Metal, Jazz, Pop, Funk, Electronic, Latin, Dangdut, dan Studio Custom.</li><li><strong>12 pad:</strong> Kick, Snare, Tom 1–3, Floor Tom, Close/Open Hi-Hat, Crash, Ride, Crash 2, dan Splash.</li><li><strong>Mixer per pad</strong> dan efek master, drum, reverb, delay.</li><li><strong>Trigger Setup</strong> untuk threshold, ceiling, sensitivity, curve, dan batas velocity.</li><li><strong>MIDI Studio</strong> untuk MIDI Out/In USB dan Bluetooth, learn, program change, clock, velocity curve, panic, dan monitor.</li><li><strong>Pembaruan</strong> melalui Play Store/browser; pengguna memasang manual.</li></ul>",
    "<p>Fitur-fitur tersebut dijelaskan lebih rinci di <a href=\"__BASE__articles/03-fitur-keunggulan.html\">artikel fitur dan keunggulan</a> serta <a href=\"__BASE__articles/06-panduan-fitur.html\">panduan setiap fitur</a>.</p>"
   ]),
   ("Cara kerja singkat", [
@@ -118,7 +118,7 @@ ARTICLES = [
    "<p>MIDI bukan fitur wajib untuk bermain drum. Jika tidak digunakan, pengguna tidak perlu mengaktifkan Bluetooth atau memberikan izin MIDI.</p>"
   ]),
   ("Update dan privasi", [
-   "<p>Pembaruan APK memakai `version.json` di GitHub, HTTPS, dan verifikasi SHA-256. Aplikasi tidak memakai akun, iklan, analytics, atau server data. Pengaturan disimpan lokal. Ini mengurangi permukaan privasi dan biaya operasional.</p>",
+   "<p>Pembaruan memakai `version.json` di GitHub dan HTTPS. Aplikasi membuka Play Store atau browser; pengguna memasang APK manual. Aplikasi tidak memakai akun, iklan, analytics, atau server data. Pengaturan disimpan lokal. Ini mengurangi permukaan privasi dan biaya operasional.</p>",
    "<p>Pembaruan dibuka melalui Play Store atau browser; aplikasi tidak meminta izin pemasangan paket. Pengguna memasang APK secara manual.</p>"
   ]),
   ("Ringkasan keunggulan", [
@@ -166,7 +166,7 @@ ARTICLES = [
    "<p>Jika memakai MIDI, buka MIDI STUDIO, aktifkan MIDI Out/In, pilih port USB/Bluetooth, atur channel, note, clock, dan velocity curve. Gunakan learn untuk memetakan note. Jika tidak memakai MIDI, biarkan nonaktif.</p>"
   ]),
   ("Pengaturan dan update", [
-   "<p>Menu PENGATURAN berisi Tentang, Versi, Periksa Pembaruan, Hubungi Admin, Beri Rating, dan Disclaimer. Periksa Pembaruan membandingkan `version.json`; unduhan diverifikasi SHA-256. Jangan pasang APK dari sumber tidak resmi.</p>"
+   "<p>Menu PENGATURAN berisi Tentang, Versi, Periksa Pembaruan, Hubungi Admin, Beri Rating, dan Disclaimer. Periksa Pembaruan membandingkan `version.json`, lalu membuka Play Store/browser. Jangan pasang APK dari sumber tidak resmi.</p>"
   ]),
   ("Tips", [
    "<ul><li>Mulai volume rendah.</li><li>Uji satu pad sebelum 12 pad.</li><li>Gunakan kabel pendek/twisted untuk piezo.</li><li>Hindari ground loop.</li><li>Catat pengaturan yang cocok per pad.</li><li>Uji ulang setelah mengganti piezo/mounting.</li></ul>"
@@ -309,7 +309,7 @@ ARTICLES = [
  "slug": "08-pembaruan-riwayat-versi",
  "title": "Pembaruan dan Riwayat Versi AltoDrum",
  "seo": "Riwayat Versi dan Pembaruan AltoDrum 0.1.91",
- "desc": "Riwayat versi AltoDrum, perubahan 0.1.91, cara update APK, verifikasi SHA-256, dan kompatibilitas.",
+ "desc": "Riwayat versi AltoDrum, perubahan 0.1.91, cara update via Play Store/browser, dan kompatibilitas.",
  "keywords": "update AltoDrum, riwayat versi, changelog, 0.1.91, SHA-256",
  "focus": "pembaruan AltoDrum",
  "image": "screenshot-drum-kit.png",
@@ -400,7 +400,7 @@ ARTICLES = [
    "<p>AltoDrum 0.1.91 membawa perbaikan pada jalur trigger USB: event HIT kini diproses langsung di thread serial, sementara update visual tetap di UI. Buffer audio diperkecil menjadi 192 frame. Kick diberi band-pass 90–300 Hz, body 100–180 Hz, punch, click pendek, dan level +30%. Output drum memakai makeup gain 4× + soft limiter.</p>"
   ]),
   ("Fitur yang disorot", [
-   "<ul><li>10 kit, 12 pad, mixer, efek, trigger setup.</li><li>MIDI Studio USB/Bluetooth.</li><li>Splash video 5 detik full-screen.</li><li>Update APK dengan SHA-256.</li><li>Tidak ada iklan/akun/analytics.</li></ul>"
+   "<ul><li>10 kit, 12 pad, mixer, efek, trigger setup.</li><li>MIDI Studio USB/Bluetooth.</li><li>Splash video 5 detik full-screen.</li><li>Pembaruan lewat Play Store/browser.</li><li>Tidak ada iklan/akun/analytics.</li></ul>"
   ]),
   ("Cara mendapatkan", [
    "<p>APK tersedia di paket rilis/Play Store setelah publikasi. AAB disiapkan untuk Play Console. Baca tutorial instalasi dan wiring sebelum memasang hardware.</p>"
@@ -448,7 +448,7 @@ EXTRA = {
   ]),
   ("Pertanyaan update dan dukungan", [
    "<p><strong>Apakah update otomatis?</strong> Tidak. Aplikasi memeriksa versi dan menampilkan dialog; pengguna harus menyetujui unduhan dan instalasi.</p>",
-   "<p><strong>Apakah data hilang saat update?</strong> Update APK normalnya mempertahankan data aplikasi. Tetap lakukan backup pengaturan penting secara manual. Clear data/uninstall akan menghapus pengaturan.</p>"
+   "<p><strong>Apakah data hilang saat update?</strong> Update aplikasi normalnya mempertahankan data aplikasi. Tetap lakukan backup pengaturan penting secara manual. Clear data/uninstall akan menghapus pengaturan.</p>"
   ])
  ],
  "08-pembaruan-riwayat-versi": [

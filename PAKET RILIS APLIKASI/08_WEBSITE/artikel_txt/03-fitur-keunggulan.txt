@@ -47,7 +47,7 @@ MIDI bukan fitur wajib untuk bermain drum. Jika tidak digunakan, pengguna tidak 
 Update dan privasi
 ------------------
 
-Pembaruan APK memakai `version.json` di GitHub, HTTPS, dan verifikasi SHA-256. Aplikasi tidak memakai akun, iklan, analytics, atau server data. Pengaturan disimpan lokal. Ini mengurangi permukaan privasi dan biaya operasional.
+Pembaruan memakai `version.json` di GitHub dan HTTPS. Aplikasi membuka Play Store atau browser; pengguna memasang APK manual. Aplikasi tidak memakai akun, iklan, analytics, atau server data. Pengaturan disimpan lokal. Ini mengurangi permukaan privasi dan biaya operasional.
 
 Pembaruan dibuka melalui Play Store atau browser; aplikasi tidak meminta izin pemasangan paket. Pengguna memasang APK secara manual.
 

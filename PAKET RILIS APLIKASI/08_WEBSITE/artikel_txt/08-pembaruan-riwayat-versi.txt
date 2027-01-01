@@ -1,5 +1,5 @@
 Judul: Pembaruan dan Riwayat Versi AltoDrum
-Deskripsi: Riwayat versi AltoDrum, perubahan 0.1.91, cara update APK, verifikasi SHA-256, dan kompatibilitas.
+Deskripsi: Riwayat versi AltoDrum, perubahan 0.1.91, cara update via Play Store/browser, dan kompatibilitas.
 Tanggal: 31 Desember 2026
 Penulis: ALTOMEDIA INDONESIA
 Versi: AltoDrum 0.1.91

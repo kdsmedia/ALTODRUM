@@ -20,7 +20,7 @@ Fitur yang disorot
 - 10 kit, 12 pad, mixer, efek, trigger setup.
 - MIDI Studio USB/Bluetooth.
 - Splash video 5 detik full-screen.
-- Update APK dengan SHA-256.
+- Pembaruan lewat Play Store/browser.
 - Tidak ada iklan/akun/analytics.
 
 Cara mendapatkan
